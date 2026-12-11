@@ -4,7 +4,7 @@
 
 [검토본 내려받기](https://github.com/wp230/speech-ai-engineering/releases/tag/m1-preview)
 
-[전체 목차](목차.md)
+[전체 목차](목차.md) / [집필 마일스톤](https://github.com/wp230/speech-ai-engineering/milestones?state=all)
 
 [집필 가이드](집필과-검증.md)
 
@@ -18,7 +18,7 @@ Ubuntu 또는 WSL의 Linux 파일시스템에 저장소를 복제하고 uv와 Pa
 uv run --locked --group d2l d2lbook build html
 ```
 
-`_build/html/index.html`에서 읽는다. GitHub Actions의 D2L HTML 작업에서도 빌드한 사이트 전체를 내려받을 수 있다. 아래 Quarto 경로는 M1 검토본과 PDF 재현용이다.
+`_build/html/index.html`에서 읽는다. GitHub Actions의 D2L HTML 작업에서도 빌드한 사이트 전체를 내려받을 수 있다. PDF도 같은 Markdown 원고와 목차 순서를 사용한다.
 
 ## 대표 절
 
@@ -32,10 +32,11 @@ Quarto 1.11.9, uv, Noto Sans CJK KR 글꼴을 설치한 뒤 저장소 루트에�
 
 ```sh
 uv sync --locked --python 3.11
-uv run --locked quarto render
+uv run --locked python tools/review_pdf.py
 ```
 
-웹 검토본은 `_book/index.html`, 인쇄 검토본은 같은 폴더의 PDF다. 예측값을 바꿔 검산하려면 해당 장의 실행 셀을 수정하고 다시 렌더한다. 실험은 합성 데이터로 수행했다. 외부 독자의 독립 검토와 재활 전문가 감수는 대기 중이다.
+인쇄 검토본은 `_book/speech-ai-engineering.pdf`다. M1 당시의 원고는 m1-preview 태그에 있다. 예측값을 바꿔 검산하려면 해당 장의 실행 셀을 수정하고 다시 렌더한다. 실험은 합성 데이터로 수행했다. 외부 독자의 독립 검토와 재활 전문가 감수는 대기 중이다.
 
 
 웹 교재의 기본 CSS는 [smolix/d2l-neu의 원본](https://github.com/smolix/d2l-neu/blob/e1227f2b2fae26199e33f27219bfd80589c918c5/_d2l-style.css)을 사용한다. speech-book.css는 같은 프로젝트의 Quarto 테마를 Sphinx 구조에 맞게 옮긴 파일이다. 두 스타일의 출처는 smolix/d2l-neu 기여자이며 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따른다.
+

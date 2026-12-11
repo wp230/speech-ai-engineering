@@ -2,7 +2,14 @@
 name = "speech-ai-engineering"
 version = "0.1.0"
 requires-python = ">=3.11,<3.12"
-dependencies = ["numpy", "matplotlib", "torch", "jupyter", "pyyaml"]
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "torch",
+    "jupyter",
+    "pyyaml",
+    "librosa>=0.11,<0.12",
+]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
