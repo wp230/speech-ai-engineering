@@ -383,6 +383,33 @@ jobs:
                   digit, speaker, take = a[method+"_template"].split("_")
                   assert speaker != a["speaker"] and take == "0" and digit == a[method+"_digit"]
           PY
+      - name: Compare all eight transducer graph combinations on the runner
+        run: |
+          uv run --locked --group transducer python tools/zipformer_precision.py "$RUNNER_TEMP/transducer/model" "$RUNNER_TEMP/digits.zip" --fetch --csv "$RUNNER_TEMP/zipformer-precision.csv"
+          python - "$RUNNER_TEMP/zipformer-precision.csv" <<'PY'
+          import csv, sys
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          from text_scoring import score_text
+          def read(path):
+              with Path(path).open(encoding="utf-8", newline="") as src:
+                  return list(csv.DictReader(src))
+          windows = read("experiments/zipformer-precision.csv")
+          runner = read(sys.argv[1])
+          assert len(windows) == len(runner) == 180
+          assert [(r["file"],r["reference"]) for r in windows] == [(r["file"],r["reference"]) for r in runner]
+          for case, correct in zip(("FFF","FFQ","FQF","FQQ","QFF","QFQ","QQF","QQQ"), (58,58,58,58,54,54,55,54)):
+              assert sum(score_text(r[case]) == r["reference"] for r in windows) == correct
+              differences = [w["file"] for w,r in zip(windows,runner) if w[case] != r[case]]
+              print(case, "runner transcripts differing from Windows", differences)
+          timing = read("experiments/zipformer-cpu.csv")
+          assert len({(r["file"], r["pass"], r["version"]) for r in timing}) == len(timing) == 1440
+          assert all(int(r["encoder_ns"])+int(r["search_ns"])==int(r["total_ns"]) for r in timing)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipformer-cpu-transcripts
+          path: ${{ runner.temp }}/zipformer-precision.csv
       - name: Recalculate the Korean stop measurements and context-dependent errors
         run: |
           curl --fail --location --retry 3 -o "$RUNNER_TEMP/korean-stops.ut8" 'https://journals.plos.org/plosone/article/file?type=supplementary&id=info:doi/10.1371/journal.pone.0240682.s002'

@@ -25,9 +25,9 @@ HASHES = {
 }
 
 
-def fetch_weights(folder):
+def fetch_weights(folder, hashes=HASHES):
     folder.mkdir(parents=True, exist_ok=True)
-    for name, expected in HASHES.items():
+    for name, expected in hashes.items():
         dest = folder / name
         if dest.exists():
             continue  # trace verifies existing files before loading any model.
@@ -57,56 +57,83 @@ def path_score(blank, label, advance):
     return float(alpha[-1, -1])
 
 
-def trace(folder, audio_path, candidates, beam_width):
-    for name, expected in HASHES.items():
+def check_weights(folder, hashes):
+    for name, expected in hashes.items():
         if sha256((folder / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Unexpected model file: {name}")
+
+
+def read_pieces(folder):
     pieces = {}
     for line in (folder / "tokens.txt").read_text(encoding="utf-8").splitlines():
         piece, i = line.split()
-        pieces[piece] = int(i)
-    pieces = {piece: i for piece, i in pieces.items() if i < 500}
-    names = {i: piece for piece, i in pieces.items()}
-    for target in candidates:
-        if not target or len(target) > 32 or any(p not in pieces or p.startswith("<") for p in target):
-            raise ValueError("Use 1 to 32 known text pieces per target")
+        if int(i) < 500:  # The two FST disambiguation symbols have no joiner logits.
+            pieces[piece] = int(i)
+    return pieces
+
+
+def session(path):
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 1
     opts.inter_op_num_threads = 1
     opts.log_severity_level = 3
-    def session(role):
-        return ort.InferenceSession(str(folder / f"{role}-epoch-99-avg-1.onnx"), opts,
-                                    providers=["CPUExecutionProvider"])
-    encoder, decoder, joiner = [session(role) for role in ("encoder", "decoder", "joiner")]
-    fbank = filterbank(read_16k(audio_path))
-    encoded, lengths = encoder.run(None, {"x": fbank[None], "x_lens": np.array([len(fbank)], np.int64)})
-    frames = encoded[0, :int(lengths[0])]
-    predictions = {}
-    def prediction(context):
-        if context not in predictions:
-            out, = decoder.run(None, {"y": np.array([context], dtype=np.int64)})
-            predictions[context] = out[0]
-        return predictions[context]
+    return ort.InferenceSession(str(path), opts, providers=["CPUExecutionProvider"])
 
-    def joined(encoder_batch, decoder_batch):
-        logits, = joiner.run(None, {"encoder_out": encoder_batch, "decoder_out": decoder_batch})
+
+def encode(encoder, fbank):
+    encoded, lengths = encoder.run(None, {"x": fbank[None], "x_lens": np.array([len(fbank)], np.int64)})
+    return encoded[0, :int(lengths[0])]
+
+
+class TextDecoder:
+    def __init__(self, decoder, joiner, pieces):
+        self.decoder = decoder
+        self.joiner = joiner
+        self.predictions = {}
+        self.names = {i: piece for piece, i in pieces.items()}
+        self.blank = pieces["<blk>"]
+        self.unk = pieces["<unk>"]
+        self.initial = (-1, self.blank)
+
+    def prediction(self, context):
+        if context not in self.predictions:
+            out, = self.decoder.run(None, {"y": np.array([context], dtype=np.int64)})
+            self.predictions[context] = out[0]
+        return self.predictions[context]
+
+    def joined(self, encoder_batch, decoder_batch):
+        logits, = self.joiner.run(None, {"encoder_out": encoder_batch, "decoder_out": decoder_batch})
         return log_softmax(logits.astype(np.float64), axis=1)
 
-    blank, unk = pieces["<blk>"], pieces["<unk>"]
-    initial = (-1, blank)
-    context = initial
-    emitted = []
-    for t, frame in enumerate(frames):
-        best = int(joined(frame[None], prediction(context)[None])[0].argmax())
-        if best not in (blank, unk):
-            emitted.append([t, names[best]])
-            context = (context[1], best)
+    def greedy(self, frames):
+        context = self.initial
+        emitted = []
+        for t, frame in enumerate(frames):
+            best = int(self.joined(frame[None], self.prediction(context)[None])[0].argmax())
+            if best not in (self.blank, self.unk):
+                emitted.append([t, self.names[best]])
+                context = (context[1], best)
+        return emitted
 
+
+def trace(folder, audio_path, candidates, beam_width):
+    check_weights(folder, HASHES)
+    pieces = read_pieces(folder)
+    for target in candidates:
+        if not target or len(target) > 32 or any(p not in pieces or p.startswith("<") for p in target):
+            raise ValueError("Use 1 to 32 known text pieces per target")
+    encoder, decoder, joiner = [session(folder / f"{role}-epoch-99-avg-1.onnx")
+                                for role in ("encoder", "decoder", "joiner")]
+    fbank = filterbank(read_16k(audio_path))
+    frames = encode(encoder, fbank)
+    search = TextDecoder(decoder, joiner, pieces)
+    emitted = search.greedy(frames)
+    initial, blank, names = search.initial, search.blank, search.names
     active = {(): 0.0}
     allowed = [i for piece, i in pieces.items() if not piece.startswith("<")]
     for frame in frames:
-        batch = np.stack([prediction((initial + prefix)[-2:]) for prefix in active])
-        rows = joined(np.repeat(frame[None], len(batch), axis=0), batch)
+        batch = np.stack([search.prediction((initial + prefix)[-2:]) for prefix in active])
+        rows = search.joined(np.repeat(frame[None], len(batch), axis=0), batch)
         expanded = {}
         for (prefix, total), row in zip(active.items(), rows, strict=True):
             stay = total + row[blank]
@@ -122,8 +149,8 @@ def trace(folder, audio_path, candidates, beam_width):
     scores = {}
     def log_probs(context):
         if context not in scores:
-            batch = np.repeat(prediction(context)[None], len(frames), axis=0)
-            scores[context] = joined(frames, batch)
+            batch = np.repeat(search.prediction(context)[None], len(frames), axis=0)
+            scores[context] = search.joined(frames, batch)
         return scores[context]
 
     results = []
