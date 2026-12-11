@@ -287,6 +287,28 @@ jobs:
               "test IPi Unf rows true Len,Asp [[0, 108], [0, 98]]",
               "test IPi Fo rows true Len,Asp [[0, 118], [0, 117]]"]
           PY
+      - name: Check SpeechT5 stopping steps and attention weights
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("experiments/speecht5-stop.json").read_text())
+          paths = report["conditions"]
+          for threshold, frames in (("0.2",18),("0.5",18),("0.9",20)):
+              run = paths[threshold]
+              scores = [sum(row) for row in run["stop_scores"]]
+              assert 2*len(scores) == frames == run["mel_frames"]
+              assert max(scores[:-1]) < float(threshold) <= scores[-1]
+          assert paths["0.2"]["predicted_wav_sha256"] == paths["0.5"]["predicted_wav_sha256"]
+          assert paths["0.5"]["stop_scores"] == paths["0.9"]["stop_scores"][:-1]
+          trace = report["attention_at_default"]
+          assert trace["attention_shape"] == [6,12,9,5] and len(trace["tokens"]) == 5
+          assert trace["stop_scores"] == paths["0.5"]["stop_scores"]
+          for key in ("last_layer_head_0","last_layer_head_1"):
+              assert len(trace[key]) == 9
+              for weights in trace[key]:
+                  assert len(weights) == 5 and min(weights) >= 0 and abs(sum(weights)-1) < 1e-5
+          PY
       - name: Check rendered experiments
         run: |
           python tools/check_book.py --html _build/html
