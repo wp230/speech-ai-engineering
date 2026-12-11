@@ -54,6 +54,25 @@ jobs:
           assert frame["zero_runs_20ms"] == runs
           assert zero_runs(np.array([0, 0, 7, 0, 8, 0, 0]), 2) == [(0, 2), (5, 7)]
           PY
+      - name: Check echo tracking with simultaneous Korean speech
+        run: |
+          for id in 1525 1527; do
+            uv run --locked --group d2l python tools/fleurs_example.py "$RUNNER_TEMP/$id.wav" --pcm16 --example-id "$id"
+          done
+          PYTHONPATH=tools uv run --locked python - <<'PY'
+          import os
+          from pathlib import Path
+          import numpy as np
+          from echo_tracking import experiment, read_clip
+          folder = Path(os.environ["RUNNER_TEMP"])
+          playback, near = [read_clip(folder / f"{i}.wav") for i in (1525, 1527)]
+          for moved, expected in [
+              (False, [50.789, 14.903, 39.169, 50.789, 68.144, 82.290]),
+              (True, [50.789, 14.237, 39.167, 50.789, 2.972, 30.146]),
+          ]:
+              values = [db for _, _, db in experiment(playback, near, moved)]
+              np.testing.assert_allclose(values, expected, rtol=0, atol=.001)
+          PY
       - name: Check matched acoustic conditions
         run: |
           uv run --locked --group d2l python tools/room_conditions.py "$RUNNER_TEMP/reader.wav" "$RUNNER_TEMP/conditions"

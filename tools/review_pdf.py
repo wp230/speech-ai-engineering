@@ -28,6 +28,11 @@ def main():
               for title, entries in parts),
         ]
         config["book"]["output-file"] = "speech-ai-engineering"
+        # Orange Book anchors each part's miniature contents to the bottom of
+        # a single page. List chapters there and keep sections in the full TOC.
+        config["format"]["typst"]["include-before-body"] = [
+            {"text": '#state("outline-small-depth-state").update(1)'}
+        ]
         (project / "_quarto.yml").write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
         for name in ["index", *chapters]:
             source = TOC.sub("", index) if name == "index" else (manuscript / f"{name}.md").read_text(encoding="utf-8")

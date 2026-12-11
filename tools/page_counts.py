@@ -51,6 +51,17 @@ def report(pdf, parts):
         dividers.append(candidates[-1])
         previous = starts[int(chapters[-1][0])]
 
+    for divider in dividers:
+        page = pages[divider - 1]
+        for element in page.findall("text"):
+            if not "".join(element.itertext()).strip():
+                continue
+            top, left, height, width = (float(element.attrib[key])
+                                        for key in ("top", "left", "height", "width"))
+            if (min(top, left) < -1 or top + height > float(page.attrib["height"]) + 1
+                    or left + width > float(page.attrib["width"]) + 1):
+                raise ValueError(f"Part contents exceed the edge of PDF page {divider}")
+
     counts = []
     for (title, entries), stop in zip(parts, [*dividers[1:], len(pages)+1]):
         first = starts[int(entries[0][0])]
