@@ -1,4 +1,4 @@
-"""Compare enrollment and test utterances with an optional simulated channel."""
+"""Compare a speaker pair across a simulated and optionally a recorded channel."""
 import argparse
 from math import gcd
 
@@ -20,6 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("enroll", "same", "different"):
         parser.add_argument(key)
+    parser.add_argument("--other-mic", help="Same test utterance recorded by the second microphone")
     args = parser.parse_args()
     model = "microsoft/wavlm-base-plus-sv"
     revision = "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
@@ -28,15 +29,20 @@ def main():
     torch.set_num_threads(2)
     enroll, same, different = [signal(p) for p in (args.enroll, args.same, args.different)]
     channel = butter(4, [350, 2000], btype="bandpass", fs=16000, output="sos")
-    vectors = []
-    for sample in (enroll, same, different, sosfilt(channel, same).astype(np.float32)):
+    signals = {"enroll": enroll, "same": same, "different": different,
+               "same_filtered": sosfilt(channel, same).astype(np.float32)}
+    if args.other_mic:
+        signals["other_mic"] = signal(args.other_mic)
+    vectors = {}
+    for label, sample in signals.items():
         if len(sample) < 6400:
             parser.error("Use at least 0.4 seconds of speech per sample.")
         value = extractor(sample, sampling_rate=16000, return_tensors="pt")
         embedding = encoder(**value).embeddings
-        vectors.append(torch.nn.functional.normalize(embedding, dim=1))
-    for name, vector in zip(("same", "different", "same_filtered"), vectors[1:]):
-        print(name, round(float((vectors[0]*vector).sum()), 4))
+        vectors[label] = torch.nn.functional.normalize(embedding, dim=1)
+    enrollment = vectors.pop("enroll")
+    for name, vector in vectors.items():
+        print(name, round(float((enrollment*vector).sum()), 4))
 
 
 if __name__ == "__main__":
