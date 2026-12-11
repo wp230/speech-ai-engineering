@@ -269,6 +269,24 @@ jobs:
                   digit, speaker, take = a[method+"_template"].split("_")
                   assert speaker != a["speaker"] and take == "0" and digit == a[method+"_digit"]
           PY
+      - name: Recalculate the Korean stop measurements and context-dependent errors
+        run: |
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/korean-stops.ut8" 'https://journals.plos.org/plosone/article/file?type=supplementary&id=info:doi/10.1371/journal.pone.0240682.s002'
+          uv run --locked --group d2l python tools/korean_stop_cues.py "$RUNNER_TEMP/korean-stops.ut8" > "$RUNNER_TEMP/stop-results.txt"
+          python - "$RUNNER_TEMP/stop-results.txt" <<'PY'
+          from pathlib import Path
+          import sys
+          rows = Path(sys.argv[1]).read_text().splitlines()
+          assert rows[0] == "tokens 3687 matched pairs 1705 unpaired tokens 277"
+          assert rows[3] == "IPi Fo younger pairs 232 people 16 median ms,st 0.5 7.01 positive 8 16"
+          assert rows[5] == "IPm Unf younger pairs 237 people 16 median ms,st 29.12 1.2 positive 16 16"
+          assert rows[-5:] == [
+              "training tokens 714 threshold ms 13.243",
+              "test IPm Unf rows true Len,Asp [[121, 6], [0, 111]]",
+              "test IPm Fo rows true Len,Asp [[3, 111], [0, 117]]",
+              "test IPi Unf rows true Len,Asp [[0, 108], [0, 98]]",
+              "test IPi Fo rows true Len,Asp [[0, 118], [0, 117]]"]
+          PY
       - name: Check rendered experiments
         run: |
           python tools/check_book.py --html _build/html
