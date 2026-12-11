@@ -33,4 +33,63 @@ plt.show()
 
 두 입력의 최고점은 같은 눈금에 놓인다. 차이는 그 옆에 있다. 240 Hz에서 200 Hz 입력의 계수는 수치 오차 수준이고 210 Hz 입력에는 크기가 남는다. 유한한 구간을 직사각형으로 잘랐을 때 격자 사이의 순음은 여러 계수에 걸쳐 나타난다. 그림의 선은 눈금 사이를 읽기 쉽게 이은 것이다. [Harris, 1978, pp. 51–53](https://doi.org/10.1109/PROC.1978.10837)
 
-**연습** 210 Hz가 정확히 정수 눈금에 놓이도록 관찰 구간을 0.1초로 바꿔 보자. 실행하기 전에 표본 수, 눈금 간격, 최고점 인덱스를 적고 위 단언문을 새 조건에 맞춰 바꾸자.
+## 네 표본으로 회전의 뜻 확인하기
+
+위의 `basis @ wave`는 눈금 하나마다 모든 표본에 복소수 가중치를 곱해 더했다. 표본이 네 개라면 종이 위에서도 같은 계산을 할 수 있다. 실수축의 1에서 출발해 복소평면을 시계 방향으로 90도씩 돌면 $1,-i,-1,i$가 차례로 나온다. 이것이 $N=4$, $k=1$인 눈금의 가중치다. $k=0$이면 한 번도 돌지 않아 가중치가 전부 1이다. $k=2$이면 한 표본마다 반 바퀴 돌아 $1,-1,1,-1$이다.
+
+입력 $x=[1,0,-1,0]$은 코사인의 한 주기다. $k=0$의 합은 $1+0-1+0=0$이고, $k=1$에서는 세 번째 입력 −1에 가중치 −1이 곱해져 첫 입력의 1과 더해진다. 계수는 2다. $k=2$의 합은 다시 0이다. 나머지 $k=3$의 계수 2는 $k=1$과 켤레 관계에 있다. 네 계수에서 원래 배열로 되돌릴 수도 있다.
+
+```{.python .input}
+tiny = np.array([1., 0., -1., 0.])
+tiny_fft = np.fft.fft(tiny)
+np.testing.assert_allclose(tiny_fft, [0, 2, 0, 2], atol=1e-12)
+np.testing.assert_allclose(np.fft.ifft(tiny_fft).real, tiny, atol=1e-12)
+shifted = np.roll(tiny, 1)
+shifted_fft = np.fft.fft(shifted)
+np.testing.assert_allclose(shifted_fft, [0, -2j, 0, 2j], atol=1e-12)
+np.testing.assert_allclose(abs(tiny_fft), abs(shifted_fft))
+print(tiny.tolist(), shifted.tolist())
+```
+
+한 표본씩 원형으로 민 파형은 $[0,1,0,-1]$이다. $k=1$ 계수는 2에서 $-2i$가 되었다. 두 값은 방향은 다르고 길이는 같다. 따라서 복소 계수를 모두 보관한 변환은 이 이동을 보존하지만, 크기만 그린 그래프 두 장은 똑같다. 실제 파일을 지연시켜 앞에 무음을 붙이는 일은 끝 표본을 앞으로 돌려 놓는 이 원형 이동과 경계에서 다르다. 어떤 이동을 시험했는지도 결과 옆에 적어야 한다.
+
+## 계수 200을 진폭으로 읽으면 생기는 일
+
+진폭 1인 200 Hz 사인파가 이 장의 첫 그림에서 약 200까지 올라간다. 표본이 400개이고 정규화하지 않은 DFT를 썼기 때문이다. 정수 눈금에 맞는 실수 사인파는 양과 음의 주파수 쪽에 진폭의 절반씩 분포하고, 합을 구하면서 각각 $N/2$가 된다. 이 조건에서 한쪽 진폭 스펙트럼을 읽으려면 $2|X[k]|/N$을 쓴다. 0 Hz에는 짝이 없다. 짝수 $N$의 나이퀴스트 눈금도 자기 자신과 짝을 이루므로 이 둘에는 2를 곱하지 않는다. [NumPy rfft의 DC 및 나이퀴스트 성분 설명](https://numpy.org/doc/stable/reference/generated/numpy.fft.rfft.html)
+
+```{.python .input}
+calibration = .3 + .8*np.sin(2*np.pi*200*n/fs) + .1*(-1.)**n
+calibrated = np.abs(np.fft.rfft(calibration)) / samples
+calibrated[1:-1] *= 2  # 이 예제의 N=400은 짝수다.
+np.testing.assert_allclose(calibrated[[0, 5, -1]], [.3, .8, .1], atol=1e-12)
+print(calibrated[[0, 5, -1]].round(3))
+```
+
+0.3은 직류 성분, 0.8은 200 Hz의 진폭, 0.1은 양과 음이 표본마다 번갈아 나타나는 성분의 진폭이다. 전력, 진폭, 정규화하지 않은 계수의 크기는 숫자가 서로 다르다. Hann 창을 먼저 곱하면 사인파도 창에 의해 작아지므로 여기서 얻은 배율을 그대로 적용해 절대 크기를 보고하지 않는다. 이 책에서는 6장부터 각 그림이 전력인지 진폭인지와 창 종류를 함께 기록한다.
+
+## 주파수 눈금을 촘촘히 하면 관찰 시간이 늘어날까?
+
+400표본 뒤에 0을 1,200개 붙이면 FFT의 출력 눈금은 10 Hz 간격이 된다. 실제로 1,600표본을 녹음했을 때도 눈금 간격은 10 Hz다. 첫 번째 입력의 뒷부분에는 관측된 소리가 하나도 없는데, 두 결과를 같은 종류의 증거로 읽어도 될까?
+
+나란한 200 Hz와 220 Hz 순음을 같은 크기와 시작 위상으로 합쳐 보자. 0.025초에서는 두 주파수 차이에 해당하는 진동이 절반밖에 진행되지 않는다. 0.1초 관측에서는 두 번 진행된다. 다음 두 그래프는 축과 표시 눈금 수까지 맞춘다. 원래 있던 유효 표본 수로 나누어 그려 녹음 길이 차이가 세로축을 지배하지 않도록 했다.
+
+```{.python .input}
+extended_t = np.arange(1600)/fs
+pair = np.sin(2*np.pi*200*extended_t) + np.sin(2*np.pi*220*extended_t)
+plot_hz = np.fft.rfftfreq(1600, 1/fs)
+fig, axes = plt.subplots(2, 1, sharex=True, sharey=True, figsize=(6.2, 4.5))
+for ax, used in zip(axes, [400, 1600]):
+    one_side = 2*abs(np.fft.rfft(pair[:used], n=1600))/used
+    ax.plot(plot_hz, one_side, "o-", markersize=3)
+    ax.set(ylabel="Magnitude", title=f"{used} observed samples, 1600-point FFT")
+    ax.set_xlim(140, 280)
+axes[-1].set_xlabel("Frequency (Hz)")
+fig.tight_layout()
+plt.show()
+long_pair = np.abs(np.fft.rfft(pair)) / 800
+np.testing.assert_allclose(long_pair[[20, 21, 22]], [1, 0, 1], atol=1e-12)
+```
+
+0.1초 구간에서는 두 주파수가 각각 20번, 22번 눈금에 일치하고 그 사이 21번 눈금의 크기는 수치 오차 수준이다. 25 ms 구간의 뒤를 0으로 채운 그림에서는 원래 짧은 관찰의 퍼짐을 더 촘촘히 읽게 된다. 40 Hz가 10 Hz로 줄었다는 숫자 하나로 두 성분을 구별하는 능력까지 네 배 좋아졌다고 할 수 없다. 반대로 길게 관찰할수록 말소리가 그동안 바뀔 가능성도 높아진다. 어느 시점에 무슨 소리가 났는지를 알아보기 위해 6장에서는 짧은 관찰을 반복한다. [SciPy의 스펙트럼 분석 설명](https://docs.scipy.org/doc/scipy/tutorial/signal.html)
+
+**연습** 210 Hz가 정확히 정수 눈금에 놓이도록 실제 관찰 구간을 0.1초로 바꿔 보자. 실행하기 전에 표본 수, 눈금 간격, 최고점 인덱스를 적고 첫 실습의 단언문을 새 조건에 맞춰 바꾸자. 이번에는 원래 400표본만 쓰고 뒤를 0으로 채운 뒤 최고점의 위치뿐 아니라 이웃 눈금의 크기까지 대조한다.
