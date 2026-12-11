@@ -51,16 +51,25 @@ def report(pdf, parts):
         dividers.append(candidates[-1])
         previous = starts[int(chapters[-1][0])]
 
-    for divider in dividers:
+    for divider, (title, _) in zip(dividers, parts):
         page = pages[divider - 1]
+        numeral = title.split("부", 1)[0]
+        numeral_boxes = []
         for element in page.findall("text"):
-            if not "".join(element.itertext()).strip():
+            value = "".join(element.itertext()).strip()
+            if not value:
                 continue
             top, left, height, width = (float(element.attrib[key])
                                         for key in ("top", "left", "height", "width"))
             if (min(top, left) < -1 or top + height > float(page.attrib["height"]) + 1
                     or left + width > float(page.attrib["width"]) + 1):
                 raise ValueError(f"Part contents exceed the edge of PDF page {divider}")
+            if value == numeral and top < float(page.attrib["height"]) / 3:
+                numeral_boxes.append((left, left + width, top, top + height))
+        if len(numeral_boxes) == 2:
+            a, b = sorted(numeral_boxes)
+            if a[1] > b[0] and max(a[2], b[2]) < min(a[3], b[3]):
+                raise ValueError(f"Part number overlaps the title on PDF page {divider}")
 
     counts = []
     for (title, entries), stop in zip(parts, [*dividers[1:], len(pages)+1]):

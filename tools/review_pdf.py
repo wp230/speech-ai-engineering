@@ -31,7 +31,8 @@ def main():
         # Orange Book anchors each part's miniature contents to the bottom of
         # a single page. List chapters there and keep sections in the full TOC.
         config["format"]["typst"]["include-before-body"] = [
-            {"text": '#state("outline-small-depth-state").update(1)'}
+            {"text": '#state("outline-small-depth-state").update(1)\n'
+                     '#state("part-font-size-state").update(5em)'}
         ]
         (project / "_quarto.yml").write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
         for name in ["index", *chapters]:
