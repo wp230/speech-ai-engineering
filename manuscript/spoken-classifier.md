@@ -6,13 +6,14 @@
 
 ## 누가 무엇을 말했는가?
 
-아래 코드는 고정된 데이터 버전을 내려받아 세 숫자의 녹음을 고른다. 학습 도중에 평가 녹음을 들여다보지 않도록 jackson을 평가 화자로 미리 정한다. 실습의 첫 출력에서 화자별 파일 수가 서로 맞는지 확인하자.
+아래 코드는 고정된 데이터 버전을 내려받아 세 숫자의 녹음을 고른다. 학습 도중에 평가 녹음을 들여다보지 않도록 jackson을 평가 화자로 미리 정한다. 실습의 첫 출력에서 화자별 파일 수가 서로 맞는지 확인하자. 같은 버전의 ZIP을 이미 받았다면 환경 변수 `SPEECH_FSDD_ZIP`에 경로를 지정해 재사용할 수 있다. 두 경로 모두 같은 해시 검사를 거친다.
 
 ```{.python .input}
 from collections import Counter
 from hashlib import sha256
 from io import BytesIO
-from pathlib import PurePosixPath
+import os
+from pathlib import Path, PurePosixPath
 from urllib.request import urlopen
 from zipfile import ZipFile
 import wave
@@ -24,12 +25,16 @@ from torch import nn
 
 revision = "26eb9aaf76e81b692f806f9140c2d2777410d7a1"
 url = f"https://codeload.github.com/Jakobovski/free-spoken-digit-dataset/zip/{revision}"
-with urlopen(url, timeout=90) as response:
-    payload = response.read()
+if os.environ.get("SPEECH_FSDD_ZIP"):
+    payload = Path(os.environ["SPEECH_FSDD_ZIP"]).read_bytes()
+else:
+    with urlopen(url, timeout=90) as response:
+        payload = response.read()
 assert sha256(payload).hexdigest() == "beaca4fb849cad13103b2cffba913b3d7fdb5f15222da4ddd07187b3c38a757a"
 bank = librosa.filters.mel(sr=8000, n_fft=200, n_mels=24, htk=True, norm=None)
 window = np.hanning(200)
 features, labels, speakers = [], [], []
+recorded_frames = []
 with ZipFile(BytesIO(payload)) as archive:
     for name in sorted(archive.namelist()):
         path = PurePosixPath(name)
@@ -47,6 +52,7 @@ with ZipFile(BytesIO(payload)) as archive:
         frames = np.lib.stride_tricks.sliding_window_view(clip, 200)[::80]
         power = abs(np.fft.rfft(frames * window, axis=1))**2
         features.append(np.log(np.maximum(bank @ power.T, 1e-8)))
+        recorded_frames.append(max(0, 1 + (count - len(window)) // 80))
         labels.append(int(digit))
         speakers.append(speaker)
 print(sorted(Counter(speakers).items()))
@@ -144,3 +150,61 @@ Windows CPU에서 같은 시드로 얻은 결과는 아래와 같다. 시험 녹
 화자 한 명의 점수는 34.7%에서 66.7%까지 달랐다. 고정 Linux 빌드에서 앞서 본 51/150과 Windows에서 얻은 jackson의 52/150도 한 건 차이가 났다. 두 실행에서 정답 2를 모두 0으로 보낸 현상은 공통이었다. 따라서 이 실습은 플랫폼을 바꾸었을 때 모든 예측이 일치한다고 가정하지 않는다. 먼저 시험 집합과 행의 합이 같은지, 그다음 어느 칸의 값이 달라졌는지 확인한다.
 
 합친 행렬의 마지막 행은 Windows에서 $(92,64,144)$였다. 여섯 화자의 ‘two’ 300건 중 144건을 맞혔다. jackson에서 전부 틀렸다는 관측을 모든 화자로 넓혔다면 이 144건을 설명할 수 없었을 것이다. 반대로 전체 평균만 적으면 한 사람에게 특정 숫자를 전혀 제공하지 못한 실패가 감춰진다. 어느 화자에게 어떤 오류가 집중됐는지 더 살피려면 합하기 전의 여섯 행렬로 돌아간다. 이 여섯 사람을 보고 새로운 모델을 선택했다면 마지막에는 다시 손대지 않은 화자의 자료가 필요하다.
+
+## CNN이 없어도 풀리는 부분부터 재 보기
+
+900건 중 474건을 맞혔다는 숫자에는 비교 기준이 더 필요하다. 아무 입력도 보지 않고 매번 같은 숫자를 내면 이 데이터에서는 300건을 맞힌다. 그렇다면 녹음에서 시간 순서를 전부 지워도 얼마나 맞힐 수 있을까? 학습이 빠르고 예측 근거를 꺼내 볼 수 있는 분류기를 하나 만들어 CNN과 같은 화자 분할에 놓자.
+
+한 발화의 로그 Mel 행렬에서 각 대역을 시간에 따라 평균내면 24개 값이 남는다. 훈련 자료에서 같은 숫자를 읽은 사람들의 벡터를 다시 평균하면 숫자마다 중심 벡터 하나를 얻는다. 시험 발화를 같은 방식으로 요약해 세 중심까지의 제곱거리 $d_j=\sum_b (x_b-\mu_{jb})^2$를 구하고 가장 가까운 숫자 $j$를 선택한다. 여기에는 시간 순서와 프레임별 변화가 직접 들어갈 자리가 없다.
+
+낮은 대역과 높은 대역 두 개만 있는 경우를 손으로 풀어 보자. 숫자 A의 중심이 $(2,0)$, B의 중심이 $(0,2)$이고 관측은 $(1.5,0.5)$다. A까지 제곱거리는 $0.25+0.25=0.5$, B까지는 $2.25+2.25=4.5$다. 이제 24차원에서도 덧셈 항만 늘어난다. 거리의 단위는 로그 대역 값의 제곱이므로 이 실습에서 얻은 중심 간 거리를 사람 사이의 생리적 차이로 해석할 수는 없다.
+
+### 녹음이 끝난 뒤의 여백
+
+1초로 채운 특징 전체를 평균내면 실제 녹음 길이에 따라 로그 바닥값인 프레임이 섞인다. 이를 확인하려고 두 번 계산한다. 한 번은 98개 모든 프레임을 평균내고, 다른 한 번은 원본 파일의 표본만으로 창이 완성된 프레임까지만 평균낸다. 뒤의 계산에도 원래 파일 안에 녹음된 정적 구간은 남는다. 사람의 음성이 실제로 시작하고 끝난 지점을 추정하는 17장의 VAD와는 측정 대상이 다르다.
+
+```{.python .input}
+assert min(recorded_frames) > 0
+all_means = np.stack([f.mean(axis=1) for f in features])
+recorded_means = np.stack([f[:, :n].mean(axis=1)
+                           for f, n in zip(features, recorded_frames)])
+digit_ids = np.array(labels)
+speaker_names = np.array(speakers)
+
+def centroid_predictions(vectors, held_name):
+    is_test = speaker_names == held_name
+    centers = np.stack([vectors[~is_test & (digit_ids == digit)].mean(axis=0)
+                        for digit in range(3)])
+    distance = ((vectors[is_test, None, :] - centers[None, :, :])**2).sum(axis=2)
+    return distance.argmin(axis=1), digit_ids[is_test]
+
+correct_by_rule = [0, 0]
+for name in sorted(set(speakers)):
+    correct = []
+    for rule, vectors in enumerate([all_means, recorded_means]):
+        guesses, truth = centroid_predictions(vectors, name)
+        assert len(guesses) == 150
+        hits = int(np.count_nonzero(guesses == truth))
+        correct_by_rule[rule] += hits
+        correct.append(hits)
+    print(name, *correct)
+print("total / 900", correct_by_rule)
+```
+
+**결과를 읽는 순서** 첫 번째 열과 두 번째 열에서 달라진 것은 평균에 넣은 프레임의 범위다. 두 경우 모두 각 시험 화자의 150개 녹음을 세 중심을 만드는 데서 제외했다. 한 사람이 어느 조건에서 많이 개선되고 다른 사람이 악화됐다면 두 현상을 함께 기록한다. 두 열의 차이만으로 그 원인이 화자의 발음인지, 파일 길이인지, 마이크나 배경인지 판정할 수는 없다. 같은 발화에 녹음 종료 뒤 여백만 다른 사본을 만들어 비교하면 다음 실험에서 한 가지 원인을 분리할 수 있다.
+
+Windows CPU에서 전체 평균으로 맞힌 수는 409/900, 원본에 완전히 포함된 창만 평균내면 353/900이었다. 그런데 화자별로는 방향이 같지 않았다. nicolas는 91/150에서 50/150으로 줄었고 yweweler는 50/150에서 72/150으로 늘었다. 전체 평균 방식이 이 표에서 더 많은 파일을 맞혔다는 것만으로 여백이 낭독한 숫자의 안정적인 단서라고 말하기 어렵다. 새 기기가 녹음 끝을 다른 방식으로 자르면 그 단서도 바뀔 수 있다. 같은 분할에서 CNN은 474/900을 맞혔다. 이 비교에는 특징을 모으는 방식과 학습 방법이 함께 달라졌으므로 65건의 차이를 시간 순서 하나의 효과로 돌릴 수 없다.
+
+**여백만 늘리는 검산** 한 대역에서 원래 로그 특징이 $a$인 프레임 하나를 관찰했다고 하자. 이후에 로그 바닥값 $b$인 프레임 세 개를 붙이면 전체 평균은 $(a+3b)/4$가 되고, 관측 프레임만 센 평균은 계속 $a$다. 이 예를 실제 24개 대역에 동시에 적용해 보자.
+
+```{.python .input}
+observed = features[0][:, :recorded_frames[0]]
+floor_frames = np.full((observed.shape[0], 3), np.log(1e-8))
+extended = np.concatenate((observed, floor_frames), axis=1)
+observed_avg = observed.mean(axis=1)
+expected_avg = (observed_avg * observed.shape[1] + 3*np.log(1e-8)) / extended.shape[1]
+np.testing.assert_allclose(extended.mean(axis=1), expected_avg)
+np.testing.assert_allclose(extended[:, :observed.shape[1]].mean(axis=1), observed_avg)
+```
+
+이 검산은 원음에 새 소리를 더하지 않고 특징 행렬 뒤에 완전히 빈 프레임만 붙였다. 원음의 끝에 0표본을 더한 뒤 STFT부터 다시 계산하면 신호와 여백이 섞이는 경계 창도 새로 생길 수 있다. 6장의 창 범위를 기록해 둬야 두 실험을 같은 것으로 혼동하지 않는다.
