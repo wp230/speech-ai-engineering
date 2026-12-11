@@ -121,6 +121,18 @@ jobs:
               "features=1 components=1 correct=66/104", "features=1 components=2 correct=66/104",
               "features=2 components=1 correct=83/104", "features=2 components=2 correct=87/104"]
           PY
+      - name: Check held-out vowel trajectories against chapters 2 and 8
+        run: |
+          uv run --locked --group d2l python tools/vowel_trajectories.py "$RUNNER_TEMP/h95.zip" > "$RUNNER_TEMP/trajectories.txt"
+          python - "$RUNNER_TEMP/trajectories.txt" <<'PY'
+          from pathlib import Path
+          import sys
+          lines = Path(sys.argv[1]).read_text().splitlines()
+          assert lines[0].startswith("skipped 14 ") and lines[0].endswith("train/test 1345 309")
+          assert lines[1:5] == ["middle correct 167 / 309", "change correct 141 / 309",
+                                "middle_and_change correct 249 / 309", "three_positions correct 207 / 309"]
+          assert [int(row.split()[4]) for row in lines[5:9]] == [147, 102, 20, 40]
+          PY
       - name: Check held-out speaker trials against chapter 21
         run: |
           PYTHONPATH=tools python - <<'PY'
