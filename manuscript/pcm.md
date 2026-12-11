@@ -63,3 +63,38 @@ assert as_pcm[3] == -32768
 ```
 
 위쪽 두 값이 같은 숫자로 저장된 것은 포화의 증거다. 실제 녹음에서 최대치 한 표본만 발견했다면 그 사실만으로 어느 단계에서 잘렸는지 알기 어렵다. 연속된 표본이 같은 극값에 머무는 구간을 찾고, 마이크 이득을 낮춰 같은 과제를 다시 녹음한 뒤 파형을 대조한다. 온라인 음성 인식기의 입력을 디버깅할 때에도 먼저 원음 파일에서 이 흔적을 보고 나서 모델 출력을 비교한다.
+
+## 표본율을 절반으로 바꾸는 세 가지 코드
+
+16 kHz에서 녹음한 1초 파일을 8 kHz 입력으로 바꿔 달라는 요청이 들어왔다. 파일 헤더에 적힌 숫자만 고치면 16,000표본은 그대로 있고 재생기는 1초에 8,000개씩 읽는다. 이제 길이는 2초다. 200 Hz였던 순음은 100 Hz로 들릴 것이다. 녹음 시간과 음높이를 보존하려면 출력 표본 수도 줄여야 한다.
+
+배열의 짝수 번째 표본만 남기면 길이는 정확히 1초가 된다. 하지만 새로운 표본율로 표현할 수 있는 최고 주파수는 4 kHz다. 입력에 7 kHz 성분이 있다면 어떻게 될까? 짝수 표본만 꺼내고 난 뒤에는 $\sin(2\pi\,7000n/8000)=-\sin(2\pi\,1000n/8000)$이다. 7 kHz 성분이 원래의 1 kHz와 같은 눈금에 나타나며, 이 예의 시작 위상에서는 부호가 반대다. 한 번 겹치고 나면 출력만으로 어느 소스에서 온 1 kHz인지 구별할 수 없다.
+
+그래서 세 번째 방법은 새 표본율에서 남길 수 있는 대역을 먼저 골라낸 뒤 간격을 바꾼다. SciPy의 `resample_poly`는 유리수 배율로 표본율을 바꿀 때 저역통과 필터를 적용한다. 경계의 채움 방식과 필터 길이도 결과에 영향을 준다. 다음 검산은 양끝 10 ms를 제외한다. [SciPy의 다상 필터 기반 재표본화 설명](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.resample_poly.html)
+
+```{.python .input}
+from scipy.signal import resample_poly
+
+source_rate, target_rate = 16000, 8000
+source_time = np.arange(source_rate)/source_rate
+low = .2*np.sin(2*np.pi*1000*source_time)
+high = .8*np.sin(2*np.pi*7000*source_time)
+source_signal = low + high
+skipped = source_signal[::2]
+filtered = resample_poly(source_signal, up=1, down=2)
+unit_tone = np.sin(2*np.pi*1000*np.arange(target_rate)/target_rate)
+middle = slice(80, -80)
+
+def component_at_1khz(signal):
+    ref = unit_tone[middle]
+    return np.dot(signal[middle], ref) / np.dot(ref, ref)
+
+assert len(skipped) == len(filtered) == target_rate
+np.testing.assert_allclose(component_at_1khz(skipped), -.6, atol=1e-10)
+np.testing.assert_allclose(component_at_1khz(filtered), .2, atol=.002)
+print(round(component_at_1khz(skipped), 4), round(component_at_1khz(filtered), 4))
+```
+
+마지막 두 수는 출력에 들어 있는 1 kHz 사인파의 **부호 있는 계수**다. 단순 추출에서는 원래의 $+0.2$와 접혀 온 $-0.8$이 합쳐져 $-0.6$이 된다. 필터를 거친 출력에서는 1 kHz 성분이 약 $+0.2$로 남는다. 두 배열의 길이와 헤더는 같지만 내용은 다르다. 길이가 맞다는 검사 하나로 ASR 입력 변환을 검증할 수 없는 이유다. 5장의 DFT에서는 같은 아이디어로 여러 주파수의 계수를 한꺼번에 구한다.
+
+**검산 문제** 44.1 kHz의 2초 모노 녹음을 16 kHz 모델에 넣으려 한다. 원본과 출력에 각각 몇 표본이 있어야 하는가? 44,100과 16,000의 최대공약수로 나눈 정수 비를 구해 `up`과 `down`의 순서를 정한다. 같은 WAV를 헤더 변경, 단순 추출, 저역통과 뒤 변환으로 처리했을 때 각각 어떤 검사에서 차이가 드러날지도 한 줄씩 적는다.
