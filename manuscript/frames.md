@@ -111,3 +111,53 @@ print("frames", len(received), "final start", received[-1][0])
 이 1초 신호에서는 98개 열이 생기고 마지막 시작은 15,520번이다. 이 창이 읽는 마지막 표본은 15,919번이다. 녹음 끝에 남은 80개는 어느 완전한 새 창도 만들지 못한다. 마지막 호출이 끝났을 때 메모리에는 이 80개 외에 직전 창과 겹쳤던 표본도 남아 있으므로, 단순히 버퍼 길이를 출력해서 ‘분석에서 빠진 시간’이라고 부르면 틀린다. 끝을 0으로 채워 열을 하나 더 만드는 규약도 가능하다. 그때는 새 열에서 실제 녹음이 차지한 표본 수를 함께 적어야 한다.
 
 **검산** 같은 녹음을 단 한 번에 전달해도 위의 98개 시작 번호와 복소 스펙트럼이 유지되어야 한다. 반대로 각 호출을 독립된 파일로 여기고 끝의 미완성 창을 버리면, 도착 크기가 우연히 달라졌다는 이유만으로 다른 특징을 얻게 된다. 25장에서 네트워크 패킷을 자를 때도 이 두 경계를 구분한다.
+
+## 조각난 창을 이어 붙이면 원음이 돌아올까?
+
+독자가 “국물”을 녹음하고 첫 음절과 두 번째 음절의 경계를 표시했다. 다른 사람이 그 표시를 확인하려면 경계 앞뒤를 다시 들을 수 있어야 한다. 만약 원음 대신 STFT만 보관했다면 무엇을 되돌릴 수 있을까? 앞에서 만든 `received`의 각 항목에는 시작 표본 번호와 **복소수** 스펙트럼이 들어 있다. 한 창을 역변환하면 그 창의 가중치가 곱해진 400개 표본이 나온다. 여기까지는 5장의 네 표본 역변환과 같은 연산이다.
+
+먼저 창 두 개만 손으로 합쳐 보자. 어떤 시각의 원래 표본이 0.8이고 두 창의 가중치가 각각 0.25와 0.75라면 역변환 뒤 그 시각의 값은 0.2와 0.6이다. 이번에는 두 창의 가중치 합이 우연히 1이어서 더하면 0.8이 된다. 가중치가 0.5와 0.75라면 합이 1.25이고 결과가 1.0으로 부풀어 오른다. 창을 겹치게 배열했다는 사실만으로 원래 크기가 보존되지는 않는다.
+
+다음 구현에서는 합성할 때도 분석 창과 같은 창을 한 번 더 곱한다. 앞의 0.25와 0.75 예에서 분자는 $0.2\times0.25+0.6\times0.75=0.5$다. 그 위치의 가중치 제곱합 $0.25^2+0.75^2=0.625$로 나누면 다시 0.8이다. 이 규칙을 전체 시간축에 적용하려면 원음과 같은 길이의 배열 두 개를 만든다. 하나에는 겹쳐진 표본을, 다른 하나에는 그 위치에서 실제로 더한 가중치의 제곱을 쌓는다. [SciPy의 STFT 복원 조건과 식](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.check_NOLA.html)
+
+```{.python .input}
+def recover_frames(spectra, window, length):
+    weighted = np.zeros(length)
+    weight_sum = np.zeros(length)
+    for start, spectrum in spectra:
+        interval = slice(start, start + len(window))
+        from_fft = np.fft.irfft(spectrum, n=len(window))
+        weighted[interval] += from_fft * window
+        weight_sum[interval] += window**2
+    reliable = weight_sum > 1e-12
+    result = np.full(length, np.nan)
+    result[reliable] = weighted[reliable] / weight_sum[reliable]
+    return result, reliable
+
+recovered, valid = recover_frames(received, np.hanning(400), len(x))
+np.testing.assert_allclose(recovered[valid], x[valid], atol=1e-10)
+np.testing.assert_array_equal(np.flatnonzero(~valid),
+                              np.r_[0, 15919:16000])
+print("recovered", valid.sum(), "unobserved", (~valid).sum())
+```
+
+복원 가능한 위치는 15,918개다. 시작점 0번과 마지막 완전한 창의 끝점 15,919번에는 Hann 가중치가 0이고, 15,920번부터 끝까지 80개는 완전한 창에 한 번도 들어가지 않았다. 출력에 `NaN`을 남기면 ‘자료에서 정할 수 없는 표본’과 ‘관측한 값이 우연히 0인 표본’을 구분할 수 있다. 부동소수점 계산에서는 0에 아주 가까운 수로 나누는 일도 피해야 하므로 코드가 허용한 분모의 하한까지 명시했다.
+
+그렇다면 녹음 양 끝도 필요할 때에는 어떻게 해야 할까? 분석 전에 양쪽에 400개씩 0을 덧대자. 0을 넣은 길이를 기록해 두었다가 복원한 뒤 원본의 위치만 자른다. 원본의 0번 표본은 이제 확장된 배열의 400번에 있어서 창 가장자리 외에 다른 창의 안쪽에서도 관측된다.
+
+```{.python .input}
+margin = 400
+padded = np.pad(x, (margin, margin))
+padded_frames = stream_spectrum([padded], 400, 160)
+padded_back, padded_valid = recover_frames(padded_frames, np.hanning(400),
+                                           len(padded))
+original_region = slice(margin, margin + len(x))
+assert padded_valid[original_region].all()
+np.testing.assert_allclose(padded_back[original_region], x, atol=1e-12)
+
+opposite = list(stream_spectrum([-x], 400, 160))
+np.testing.assert_allclose(abs(opposite[20][1]), abs(received[20][1]))
+np.testing.assert_allclose(opposite[20][1], -received[20][1])
+```
+
+마지막 두 줄은 무엇을 저장할지 결정하는 데 쓰는 반례다. 모든 표본의 부호를 뒤집은 녹음은 입력 배열이 달라도 모든 창에서 같은 크기 스펙트럼을 갖는다. 따라서 크기만 남긴 스펙트로그램으로는 적어도 이 두 배열을 구별할 수 없다. 7장에서는 전력을 Mel 대역별로 합하면서 어떤 세부 차이가 더 사라지는지도 보게 된다. 33장의 발화 보조 실습이 나중에 원음의 정확한 구간을 들려줄 수 있는 이유는 그 특징을 거꾸로 풀어서가 아니라 원래 녹음과 표본 좌표를 함께 가지고 있기 때문이다.

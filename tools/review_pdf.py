@@ -7,30 +7,30 @@ import tempfile
 
 import yaml
 
+from book_contents import TOC, read_parts
+
 
 def main():
     root = Path(__file__).resolve().parents[1]
     manuscript = root / "manuscript"
     index = (manuscript / "index.md").read_text(encoding="utf-8")
-    toc = re.search(r"^```toc\n(.*?)^```$", index, re.MULTILINE | re.DOTALL)
-    if toc is None:
-        raise ValueError("Missing table of contents in manuscript/index.md")
-    chapters = []
-    for line in toc[1].splitlines():
-        entry = line.strip()
-        if entry and not entry.startswith(":"):
-            chapters.append(entry.rsplit("<", 1)[-1].removesuffix(">"))
+    parts = read_parts(index)
+    chapters = [slug for _, entries in parts for _, slug in entries]
 
     with tempfile.TemporaryDirectory() as temp:
         project = Path(temp)
         shutil.copytree(manuscript / "figures", project / "figures")
         config = yaml.safe_load((root / "_quarto.yml").read_text(encoding="utf-8"))
         config["book"]["subtitle"] = "디지털 신호처리에서 발화 보조와 재활공학까지"
-        config["book"]["chapters"] = [f"{name}.qmd" for name in ["index", *chapters]]
+        config["book"]["chapters"] = [
+            "index.qmd",
+            *({"part": title, "chapters": [f"{slug}.qmd" for _, slug in entries]}
+              for title, entries in parts),
+        ]
         config["book"]["output-file"] = "speech-ai-engineering"
         (project / "_quarto.yml").write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
         for name in ["index", *chapters]:
-            source = index[:toc.start()] + index[toc.end():] if name == "index" else (manuscript / f"{name}.md").read_text(encoding="utf-8")
+            source = TOC.sub("", index) if name == "index" else (manuscript / f"{name}.md").read_text(encoding="utf-8")
             # The book template numbers chapters. Keep the front matter out of
             # its counter and avoid printing the Markdown chapter number twice.
             if name == "index":

@@ -98,3 +98,39 @@ print(round(component_at_1khz(skipped), 4), round(component_at_1khz(filtered), 4
 마지막 두 수는 출력에 들어 있는 1 kHz 사인파의 **부호 있는 계수**다. 단순 추출에서는 원래의 $+0.2$와 접혀 온 $-0.8$이 합쳐져 $-0.6$이 된다. 필터를 거친 출력에서는 1 kHz 성분이 약 $+0.2$로 남는다. 두 배열의 길이와 헤더는 같지만 내용은 다르다. 길이가 맞다는 검사 하나로 ASR 입력 변환을 검증할 수 없는 이유다. 5장의 DFT에서는 같은 아이디어로 여러 주파수의 계수를 한꺼번에 구한다.
 
 **검산 문제** 44.1 kHz의 2초 모노 녹음을 16 kHz 모델에 넣으려 한다. 원본과 출력에 각각 몇 표본이 있어야 하는가? 44,100과 16,000의 최대공약수로 나눈 정수 비를 구해 `up`과 `down`의 순서를 정한다. 같은 WAV를 헤더 변경, 단순 추출, 저역통과 뒤 변환으로 처리했을 때 각각 어떤 검사에서 차이가 드러날지도 한 줄씩 적는다.
+
+## 비트 수를 늘리면 작은 소리가 돌아올까?
+
+작은 소리의 표본 하나를 0.001이라고 하자. 부호 있는 8비트 PCM을 흉내 내기 위해 128을 곱하고 가장 가까운 정수로 반올림하면 0이 된다. 16비트에서는 32,768을 곱한 값이 32.768이므로 33으로 저장된다. 둘 다 같은 시각을 관찰했는데 한 파일에서는 이 표본이 무음과 같은 정수가 되었다. 앞 절에서 표본율을 바꿀 때는 가로축의 간격을 다뤘다. 이번에는 세로축의 눈금 간격을 바꾼다.
+
+부호 있는 $B$비트 정수를 $2^{B-1}$로 나눠 읽는 규약에서 이웃한 두 눈금의 간격은 $\Delta=2^{1-B}$다. 가장 가까운 눈금에 맞추면 두 눈금 사이의 가운데에서 오차가 가장 크다. 입력이 양 끝에서 포화되지 않는 범위에 있으면 그 오차의 절댓값은 $\Delta/2$ 이하다. 여기서 $\Delta/2$는 개별 표본 오차의 **상한**이다. 녹음 전체에서 실제로 생기는 오차의 RMS는 입력이 눈금 사이 어디에 놓였는지에 따라 달라진다. [Smith, The Scientist and Engineer’s Guide to Digital Signal Processing, 3장 Quantization](https://www.dspguide.com/ch3/1.htm)
+
+같은 1초짜리 200 Hz 순음 두 개를 만든다. 하나의 진폭은 0.5, 다른 하나는 0.001이다. 아래 코드를 실행하기 전에 조용한 순음을 8비트로 바꿨을 때 출력에 서로 다른 정수가 몇 개 남을지 적어 보자. 실험은 비트 수의 효과를 보기 위해 부호 있는 균일 양자화를 사용한다. 실제 8비트 PCM WAV의 바이트를 이 예제처럼 곧바로 부호 있는 정수로 읽으면 영점이 어긋난다. [SciPy의 WAV 자료형과 8비트 영점](https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.wavfile.read.html)
+
+```{.python .input}
+def quantize_signed(values, bits):
+    scale = 2 ** (bits - 1)
+    codes = np.clip(np.rint(values * scale), -scale, scale - 1)
+    return codes.astype(np.int64), codes / scale
+
+demo_phase = 2 * np.pi * 200 * np.arange(16000) / 16000
+for amplitude in [0.5, 0.001]:
+    reference = amplitude * np.sin(demo_phase)
+    for bits in [8, 16]:
+        codes, decoded = quantize_signed(reference, bits)
+        error = decoded - reference
+        assert np.max(abs(error)) <= 2 ** (-bits) + 1e-15
+        print(amplitude, bits, np.unique(codes).size,
+              f"{np.sqrt(np.mean(error**2)):.7f}")
+    if amplitude == 0.001:
+        quiet_codes, quiet_8 = quantize_signed(reference, 8)
+        assert np.all(quiet_codes == 0)
+        _, enlarged = quantize_signed(quiet_8, 16)
+        assert np.all(enlarged == 0) and np.any(decoded != 0)
+```
+
+진폭 0.001은 8비트 눈금 간격의 절반인 0.00390625보다 작다. 따라서 순음의 양쪽 봉우리와 영점 사이에 있는 모든 표본이 0으로 모인다. 이때 오차 신호는 원래 순음에 마이너스 부호를 붙인 것이다. 반올림 오차를 무작위 잡음이라고 가정하면 이 예에서 오차가 시간에 따라 어떤 모양인지 설명할 수 없다. 같은 순음을 16비트로 처음 기록했을 때와, 8비트 결과를 16비트로 다시 저장했을 때를 비교해 보자. 뒤 파일에는 0을 정밀하게 기록할 공간만 더 생겼다.
+
+**녹음이 조용할 때의 점검 순서** 낮은 목소리가 모델에 잘 전달되지 않는다고 하자. 원본 파일에서 조용한 구간을 같은 길이로 잘라 최소값, 최대값, 서로 다른 정수의 개수를 구한다. 그 구간의 모든 값이 0이라면 뒤에서 이득을 키워도 원래 파형은 돌아오지 않는다. 여러 눈금이 남아 있다면 이득을 높인 사본과 원본을 같은 세로축으로 그린다. 이때 배경 소음도 함께 커지는지, 큰 모음에서 새로 포화가 생기는지를 따로 표시한다. 이 절의 순음만으로 실제 마이크의 잡음 바닥이나 인식기의 성공 여부를 예측할 수는 없다.
+
+**풀이가 있는 문제** 진폭 0.001인 순음이 적어도 한 개의 양의 눈금에 닿으려면 위 규약에서 몇 비트가 필요한가? 정점이 표본 시각과 일치한다고 가정한다. 9비트의 반 눈금은 $1/512$로 0.001보다 크다. 10비트의 반 눈금은 $1/1024$로 0.001보다 작다. 따라서 이 조건에서는 10비트부터 양의 코드가 생긴다. 5장으로 넘어가기 전에 9와 10을 코드에 넣어 확인해 보자.

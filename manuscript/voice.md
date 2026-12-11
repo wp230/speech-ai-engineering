@@ -106,3 +106,37 @@ uv run --locked python tools/compare_vowels.py my-vowels --wav a.wav i.wav --cen
 그림에서 왼쪽 반복 간격을 먼저 손으로 잰 뒤 `measurements.json`의 F0와 비교한다. 반복 간격과 포락선 봉우리가 모두 크게 달라졌다면 모음과 음높이를 동시에 바꾼 셈이다. 한 번 더 녹음해 비슷한 높이를 유지할 때에도 봉우리 차이가 남는지 본다. 18장에서는 이 녹음의 추정기를 바꾸고, 실제 소리가 있는데도 모음 측정값을 보류해야 하는 시각을 찾아낸다.
 
 **연습** 한 사람이 ‘아’와 ‘이’를 각각 길게 소리 내어 녹음한다. 스펙트럼에서 배음 간격이 얼마나 유지되는지 보고, 가장 큰 배음이 바뀌는지 기록한다. 18장에서 이 녹음에 추정기를 적용한다.
+
+## 필터가 그대로인데 가장 큰 배음이 옮겨갔다
+
+분석기가 한 모음에서 600 Hz를, 다음 모음에서는 750 Hz를 가장 강한 성분으로 골랐다. 성도의 공명이 150 Hz 올라갔다고 보고해도 될까? 앞에서 사용한 음원과 필터를 이번에는 각각 두 값으로 바꿔 보자. 이 실험에서 필터의 중심은 우리가 정한 값이므로 추정값과 정답을 대조할 수 있다. 실제 성도의 여러 공명 가운데 하나만 떼어 생각하는 실험이다.
+
+중심이 680 Hz인 매끄러운 봉우리를 그린 뒤 100 Hz 간격으로 점을 찍는다. 680에 가장 가까운 배음은 700이다. 이제 같은 종이 위에 150 Hz 간격으로 점을 찍으면 양옆 후보는 600과 750이다. 750이 680에서 70 Hz 떨어져서 80 Hz 떨어진 600보다 조금 가깝다. 연속 곡선의 꼭대기는 그대로다. 눈에 보이는 가장 높은 **점**은 움직였다. 실제 음원에서는 배음들의 입력 크기도 서로 다를 수 있으므로 이 대응이 더욱 복잡해진다. [UNSW 음향 연구실의 성도 공명과 배음 설명](https://www.phys.unsw.edu.au/jw/voice.html)
+
+```{.python .input}
+def response_at(frequency, center):
+    return np.exp(-0.5 * ((frequency - center) / 95) ** 2)
+
+grid_hz = np.arange(350, 1251)
+fig, panels = plt.subplots(2, 2, sharex=True, sharey=True, figsize=(7, 4))
+for row, center in enumerate([680, 920]):
+    for col, fundamental in enumerate([100, 150]):
+        lines = np.arange(fundamental, 1251, fundamental)
+        gains = response_at(lines, center)
+        strongest = lines[np.argmax(gains)]
+        assert strongest == [[700, 750], [900, 900]][row][col]
+        panel = panels[row, col]
+        panel.plot(grid_hz, response_at(grid_hz, center), color="0.55")
+        panel.vlines(lines, 0, gains, color="#246393")
+        panel.plot(strongest, gains.max(), "o", color="#a34227")
+        panel.set(title=f"center {center} Hz, spacing {fundamental} Hz",
+                  xlim=(350, 1250), ylim=(0, 1.08))
+for panel in panels[-1]:
+    panel.set_xlabel("Frequency (Hz)")
+fig.tight_layout()
+plt.show()
+```
+
+윗줄을 왼쪽에서 오른쪽으로 읽으면 같은 중심에서 관측 봉우리가 달라지는 반례를 얻는다. 아랫줄에서는 배음 간격을 바꿔도 두 조건 모두 900 Hz가 가장 강하다. 따라서 가장 높은 점의 위치 하나로 음원 주파수가 유지됐는지도 결정할 수 없다. 반대로 한 열 안에서 위아래를 비교하면 배음 간격은 같고 어느 대역의 배음들이 함께 커졌는지가 달라진다. 실제 녹음을 비교할 때 한 점과 그 주위 배음의 분포를 따로 기록하는 이유다.
+
+**내 녹음에서 대조할 두 구간** 한 번의 호흡 안에 편한 높이의 ‘아’와 조금 높은 ‘아’를 차례로 내고, 각 모음의 가운데에서 길이가 같은 구간을 하나씩 고른다. 두 구간에서 인접한 배음 네 개의 주파수를 읽어 이웃 간격 세 개를 적는다. 그 옆에 가장 큰 배음의 위치와 그 양옆 배음의 높이를 기록한다. 표본이 짧아 봉우리가 뭉쳤다면 5장의 관찰 시간을 바꿔 다시 읽는다. 간격과 대역의 변화가 동시에 생기면 입 모양이 일정했는지 녹음만으로 확정하기 어렵다. 그때 보고할 수 있는 결과는 ‘가장 강한 배음이 어느 눈금에서 어느 눈금으로 옮겨갔다’는 관찰까지다.

@@ -19,45 +19,81 @@
 
 ```toc
 :maxdepth: 1
+:caption: I부 인간의 음성과 언어
 
 1장 파형과 주기 <sound-wave>
 2장 음원과 성도 <voice>
 3장 발음 전사 <transcription>
+```
+
+```toc
+:maxdepth: 1
+:caption: II부 디지털 신호처리
+
 4장 PCM 표본 <pcm>
 5장 주파수와 FFT <fft>
 6장 STFT <frames>
 7장 로그 Mel <mel>
+```
+
+```toc
+:maxdepth: 1
+:caption: III부 딥러닝의 수학적 기초
+
 8장 선형 점수 <linear-scores>
 9장 손실과 기울기 <gradient>
 10장 음성 분류기 <spoken-classifier>
 11장 어텐션 <attention>
+```
+
+```toc
+:maxdepth: 1
+:caption: IV부 음성 인식의 원리
+
 12장 문장 받아쓰기 <asr-task>
 13장 CTC 정렬 <ctc>
 14장 인코더와 토큰 <encoder>
 15장 실제 인식기 비교 <recognizers>
 16장 적응 학습과 CER <cer>
+```
+
+```toc
+:maxdepth: 1
+:caption: V부 음성 분석과 발화 평가
+
 17장 음성 구간과 정렬 <align>
 18장 F0와 공명 <acoustics>
 19장 음소 오류 후보 <phone-errors>
 20장 발화 속도 <rate>
+```
+
+```toc
+:maxdepth: 1
+:caption: VI부 개인화 음성 AI와 음성 합성
+
 21장 화자 유사도 <speakers>
 22장 세션별 발화 기록 <profile>
 23장 특징에서 파형으로 <synthesis>
 24장 읽기 음성과 원음 <voice-choice>
+```
+
+```toc
+:maxdepth: 1
+:caption: VII부 음성 AI 시스템 엔지니어링
+
 25장 실시간 전사 <stream>
 26장 추론 대기 <queue>
 27장 모델 양자화 <precision>
 28장 서비스 지연 <latency>
+```
+
+```toc
+:maxdepth: 1
+:caption: VIII부 발화 보조 및 재활공학
+
 29장 운동성 말장애 <motor-speech>
 30장 발화 보조 <aac>
 31장 연습 기록 <practice>
 32장 연구 결과 읽기 <research>
 33장 마리음 통합 실습 <marieum>
 ```
-
-
-
-
-
-
-

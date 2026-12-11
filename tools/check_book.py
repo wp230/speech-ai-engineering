@@ -6,6 +6,8 @@ import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 
+from book_contents import read_parts
+
 
 class ChapterPage(HTMLParser):
     def __init__(self):
@@ -44,9 +46,13 @@ def main():
     args = parser.parse_args()
     base = Path(__file__).resolve().parents[1] / "manuscript"
     index = (base / "index.md").read_text(encoding="utf-8")
-    entries = re.findall(r"^(\d+)장 [^\n]+ <([\w-]+)>$", index, re.M)
-    if [int(n) for n,_ in entries] != list(range(1, 34)):
-        raise ValueError("The source index must list chapters 1 through 33 in order")
+    parts = read_parts(index)
+    entries = [entry for _, group in parts for entry in group]
+    if args.html:
+        index_page = (args.html / "index.html").read_text(encoding="utf-8")
+        for title, _ in parts:
+            if title not in index_page:
+                raise ValueError(f"Missing rendered part caption: {title}")
     if args.pdf:
         raw = subprocess.check_output(["pdftotext", "-enc", "UTF-8", str(args.pdf), "-"]).decode("utf-8")
         # Ignore the contents pages; verify chapter text in actual reading order.
