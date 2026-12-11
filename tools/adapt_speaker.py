@@ -14,16 +14,44 @@ from transformers import AutoProcessor, WhisperForConditionalGeneration
 from transformers.modeling_outputs import BaseModelOutput
 
 from compare_asr import WHISPER
-from text_scoring import error_count, normalized
+from text_scoring import WORDS, error_count, normalized, score_text
 from fleurs_example import EXAMPLES, recordings
 
-WORDS = "zero one two three four five six seven eight nine".split()
 DIGEST = "beaca4fb849cad13103b2cffba913b3d7fdb5f15222da4ddd07187b3c38a757a"
 
 
-def score_text(text):
-    words = re.findall(r"[a-z]+|[0-9]", text.lower())
-    return "".join(WORDS[int(word)] if word.isdigit() else word for word in words)
+def english_decoder():
+    torch.manual_seed(19)
+    torch.set_num_threads(2)
+    name, revision = WHISPER
+    processor = AutoProcessor.from_pretrained(name, revision=revision)
+    model = WhisperForConditionalGeneration.from_pretrained(name, revision=revision).eval()
+    processor.tokenizer.set_prefix_tokens(language="english", task="transcribe", predict_timestamps=False)
+    model.requires_grad_(False)
+    block = model.model.decoder.layers[-1]
+    block.requires_grad_(True)
+    return processor, model, block
+
+
+@torch.no_grad()
+def encode(processor, model, audio):
+    inputs = processor(audio, sampling_rate=16000, return_attention_mask=True, return_tensors="pt")
+    hidden = model.model.encoder(inputs.input_features).last_hidden_state
+    return hidden, inputs.attention_mask
+
+
+@torch.no_grad()
+def generate_text(processor, model, hidden, mask, language, max_tokens):
+    ids = model.generate(encoder_outputs=BaseModelOutput(last_hidden_state=hidden),
+                         attention_mask=mask, language=language, task="transcribe",
+                         do_sample=False, max_new_tokens=max_tokens)
+    return processor.batch_decode(ids, skip_special_tokens=True)[0].strip()
+
+
+def number_loss(processor, model, word, hidden):
+    labels = processor.tokenizer(" "+word, return_tensors="pt").input_ids[:,1:]
+    return model(encoder_outputs=BaseModelOutput(last_hidden_state=hidden),
+                 labels=labels, use_cache=False).loss
 
 
 def main():
@@ -36,15 +64,7 @@ def main():
     contents = args.archive.read_bytes()
     if hashlib.sha256(contents).hexdigest() != DIGEST:
         parser.error("Use the unmodified chapter 10 archive")
-    torch.manual_seed(19)
-    torch.set_num_threads(2)
-    name, revision = WHISPER
-    processor = AutoProcessor.from_pretrained(name, revision=revision)
-    model = WhisperForConditionalGeneration.from_pretrained(name, revision=revision).eval()
-    processor.tokenizer.set_prefix_tokens(language="english", task="transcribe", predict_timestamps=False)
-    model.requires_grad_(False)
-    block = model.model.decoder.layers[-1]
-    block.requires_grad_(True)
+    processor, model, block = english_decoder()
     train, test = [], []
     with zipfile.ZipFile(io.BytesIO(contents)) as archive, torch.no_grad():
         for member in sorted(archive.namelist()):
@@ -57,10 +77,8 @@ def main():
                 continue
             audio, rate = sf.read(io.BytesIO(archive.read(member)), dtype="float32")
             assert rate == 8000
-            inputs = processor(resample_poly(audio, 2, 1), sampling_rate=16000,
-                               return_attention_mask=True, return_tensors="pt")
-            hidden = model.model.encoder(inputs.input_features).last_hidden_state
-            entry = (file, WORDS[digit], hidden, inputs.attention_mask)
+            hidden, mask = encode(processor, model, resample_poly(audio, 2, 1))
+            entry = (file, WORDS[digit], hidden, mask)
             (train if take < 3 else test).append(entry)
     assert (len(train),len(test)) == (30,20)
 
@@ -69,10 +87,7 @@ def main():
         results = []
         model.eval()
         for file, word, hidden, mask in test:
-            ids = model.generate(encoder_outputs=BaseModelOutput(last_hidden_state=hidden),
-                                 attention_mask=mask, language="en", task="transcribe",
-                                 do_sample=False, max_new_tokens=16)
-            text = processor.batch_decode(ids, skip_special_tokens=True)[0].strip()
+            text = generate_text(processor, model, hidden, mask, "en", 16)
             results.append((file, word, text, error_count(word, score_text(text))))
         return results
 
@@ -101,9 +116,7 @@ def main():
     for _ in range(2):
         for ix in torch.randperm(len(train)).tolist():
             _, word, hidden, _ = train[ix]
-            labels = processor.tokenizer(" "+word, return_tensors="pt").input_ids[:,1:]
-            loss = model(encoder_outputs=BaseModelOutput(last_hidden_state=hidden),
-                         labels=labels, use_cache=False).loss
+            loss = number_loss(processor, model, word, hidden)
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()

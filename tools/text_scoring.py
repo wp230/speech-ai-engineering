@@ -1,4 +1,5 @@
 """Text normalization and character edit distance used in the ASR experiments."""
+import re
 import unicodedata
 
 
@@ -14,3 +15,11 @@ def error_count(reference, hypothesis):
             row.append(min(row[-1]+1, prev[j]+1, prev[j-1]+(a != b)))
         prev = row
     return prev[-1]
+
+
+WORDS = "zero one two three four five six seven eight nine".split()
+
+
+def score_text(text):
+    words = re.findall(r"[a-z]+|[0-9]", text.lower())
+    return "".join(WORDS[int(word)] if word.isdigit() else word for word in words)

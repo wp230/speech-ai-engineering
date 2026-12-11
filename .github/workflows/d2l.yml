@@ -187,6 +187,19 @@ jobs:
               changes = swap_frames(logp, blank, targets[:2], cols)
               assert np.flatnonzero(changes < 0).tolist() == [frame]
           PY
+      - name: Verify Whisper checkpoint selection and held-out transcription scores
+        run: |
+          PYTHONPATH=tools python - <<'PY'
+          import json
+          from pathlib import Path
+          from adaptation_report import report
+          data = json.loads(Path("experiments/whisper-adaptation.json").read_text())
+          assert data["selected"] == 1
+          assert report(data) == {
+              "registered_seen": (10,38,18,0,0), "registered_held": (10,42,33,6,0),
+              "other_seen": (50,190,94,10,0), "other_held": (50,210,142,28,2),
+              "korean": (5,353,104,98,0)}
+          PY
       - name: Check rendered experiments
         run: |
           python tools/check_book.py --html _build/html

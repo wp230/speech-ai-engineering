@@ -1,0 +1,2126 @@
+{
+  "model": [
+    "openai/whisper-tiny",
+    "169d4a4341b33bc18d8881c4b69c2e104e1cc0af"
+  ],
+  "seed": 19,
+  "lr": 0.0001,
+  "epochs": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "torch_version": "2.15.0+cpu",
+  "transformers_version": "4.53.3",
+  "trainable": 2365824,
+  "total": 37760640,
+  "registration": [
+    "0_jackson_0.wav",
+    "0_jackson_1.wav",
+    "0_jackson_2.wav",
+    "1_jackson_0.wav",
+    "1_jackson_1.wav",
+    "1_jackson_2.wav",
+    "2_jackson_0.wav",
+    "2_jackson_1.wav",
+    "2_jackson_2.wav",
+    "3_jackson_0.wav",
+    "3_jackson_1.wav",
+    "3_jackson_2.wav",
+    "4_jackson_0.wav",
+    "4_jackson_1.wav",
+    "4_jackson_2.wav"
+  ],
+  "curve": [
+    {
+      "epoch": 0,
+      "updates": 0,
+      "registration_loss": 1.150069785118103,
+      "development_edits": 14,
+      "development": [
+        {
+          "file": "0_jackson_40.wav",
+          "reference": "zero",
+          "text": "Zero.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_jackson_41.wav",
+          "reference": "zero",
+          "text": "Zero.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "1_jackson_40.wav",
+          "reference": "one",
+          "text": "One.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_jackson_41.wav",
+          "reference": "one",
+          "text": "One.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_40.wav",
+          "reference": "two",
+          "text": "Thank you.",
+          "edits": 6,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_41.wav",
+          "reference": "two",
+          "text": "Thank you.",
+          "edits": 6,
+          "chars": 3
+        },
+        {
+          "file": "3_jackson_40.wav",
+          "reference": "three",
+          "text": "Three.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_jackson_41.wav",
+          "reference": "three",
+          "text": "Three.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "4_jackson_40.wav",
+          "reference": "four",
+          "text": "for.",
+          "edits": 1,
+          "chars": 4
+        },
+        {
+          "file": "4_jackson_41.wav",
+          "reference": "four",
+          "text": "for.",
+          "edits": 1,
+          "chars": 4
+        }
+      ]
+    },
+    {
+      "epoch": 1,
+      "updates": 15,
+      "registration_loss": 0.0009703749344528963,
+      "development_edits": 0,
+      "development": [
+        {
+          "file": "0_jackson_40.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_jackson_41.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "1_jackson_40.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_jackson_41.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_40.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_41.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "3_jackson_40.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_jackson_41.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "4_jackson_40.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_jackson_41.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        }
+      ]
+    },
+    {
+      "epoch": 2,
+      "updates": 30,
+      "registration_loss": 0.00017869813794580598,
+      "development_edits": 0,
+      "development": [
+        {
+          "file": "0_jackson_40.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_jackson_41.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "1_jackson_40.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_jackson_41.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_40.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_41.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "3_jackson_40.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_jackson_41.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "4_jackson_40.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_jackson_41.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        }
+      ]
+    },
+    {
+      "epoch": 4,
+      "updates": 60,
+      "registration_loss": 0.00011042730911867694,
+      "development_edits": 0,
+      "development": [
+        {
+          "file": "0_jackson_40.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_jackson_41.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "1_jackson_40.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_jackson_41.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_40.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_41.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "3_jackson_40.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_jackson_41.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "4_jackson_40.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_jackson_41.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "0": {
+      "korean": [
+        {
+          "file": "1616",
+          "reference": "이제 과학적 데이터가 거대한 규모의 이 탄소 경제는 지난 이백만 년 동안 인류의 진화를 도왔던 안정적인 상태에서 생물권을 몰아냈음을 보여줍니다",
+          "text": "이제 과학적 데이터가 거대한 규모의 이 탄소경제는 지난 200만 년 동안 인류의 진화를 도왔던 안정적이 상태해서 생물권을 보란 말씀을 보여줍니다.",
+          "edits": 9,
+          "chars": 60
+        },
+        {
+          "file": "1648",
+          "reference": "가나안에는 큰 숲이 없었기 때문에 나무가 무척 비쌌다",
+          "text": "간화하는 큰 습피 없었기 때문에 나무가 붙잡히 있었다",
+          "edits": 11,
+          "chars": 22
+        },
+        {
+          "file": "1631",
+          "reference": "고대 신왕국 이집트인들은 조상의 기념비적인 건축물을 보고 경탄했고 이것은 그 당시 기준으로 1000년은 족히 넘은 건축물이었습니다",
+          "text": "고대 신앙극 일입뜨들은 조상의 기념 비작인 간증물을 보고 경탄했고 이것은 그 당시 기준으로 1년엔 좋기나문 간증물이었습니다.",
+          "edits": 19,
+          "chars": 57
+        },
+        {
+          "file": "1525",
+          "reference": "이 도시는 전통적인 터키의 모습보다 지중해 유럽의 분위기를 더 많이 가지고 있지만 넓은 대로 정면이 유리로 장식된 건물 현대적인 쇼핑센터들 사이에 띄엄띄엄 전통적인 붉은 기와 지붕과 18세기 시장 그리고 오래된 모스크와 교회들이 있습니다",
+          "text": "이 도시는 정통적인 턱퓨 모스 보다 지중의 유럽의 분위기를 더 많이 가지고 있지만 넓은대로 정면이 유리로 장식된 건물 현대적인 쇼핑센터들 사이에 티엄티엄, 정통적인 붉은 기와 집은과 18세기 시장 그리고 오래된 모스쿠학 교회들이 있습니다.",
+          "edits": 13,
+          "chars": 100
+        },
+        {
+          "file": "1527",
+          "reference": "폴란드 남자 시각 장애인 스키 선수 마키 크레젤maciej krezel과 가이드 안나 오가진스카anna ogarzynska가 슈퍼대회전super g에서 13위로 경기를 마쳤다. 한국의 박종석은 남자 좌식스키 슈퍼대회전super g에서 24위를 차지했다",
+          "text": "폴란드 남자 시각장의 스킳선수, 마키 크레즐과 가이드, 안나, 오가진 스카가 슈퍼 대회전에서 13일 오 경기를 맞혔다. 한국의 박종석은 남자 자식 스킳터 대회전에서 24일 차지했다.",
+          "edits": 52,
+          "chars": 114
+        }
+      ],
+      "other_held": [
+        {
+          "file": "5_george_48.wav",
+          "reference": "five",
+          "text": "Bye.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "5_george_49.wav",
+          "reference": "five",
+          "text": "Bye.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "5_lucas_48.wav",
+          "reference": "five",
+          "text": "Five.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_lucas_49.wav",
+          "reference": "five",
+          "text": "Five.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_nicolas_48.wav",
+          "reference": "five",
+          "text": "Are you?",
+          "edits": 6,
+          "chars": 4
+        },
+        {
+          "file": "5_nicolas_49.wav",
+          "reference": "five",
+          "text": "Bye.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "5_theo_48.wav",
+          "reference": "five",
+          "text": "Bye.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "5_theo_49.wav",
+          "reference": "five",
+          "text": "5.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_yweweler_48.wav",
+          "reference": "five",
+          "text": "Bye.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "5_yweweler_49.wav",
+          "reference": "five",
+          "text": "Five.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "6_george_48.wav",
+          "reference": "six",
+          "text": "Take",
+          "edits": 4,
+          "chars": 3
+        },
+        {
+          "file": "6_george_49.wav",
+          "reference": "six",
+          "text": "fix.",
+          "edits": 1,
+          "chars": 3
+        },
+        {
+          "file": "6_lucas_48.wav",
+          "reference": "six",
+          "text": "Thanks.",
+          "edits": 6,
+          "chars": 3
+        },
+        {
+          "file": "6_lucas_49.wav",
+          "reference": "six",
+          "text": "Six.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "6_nicolas_48.wav",
+          "reference": "six",
+          "text": "Thank you.",
+          "edits": 8,
+          "chars": 3
+        },
+        {
+          "file": "6_nicolas_49.wav",
+          "reference": "six",
+          "text": "Thank you.",
+          "edits": 8,
+          "chars": 3
+        },
+        {
+          "file": "6_theo_48.wav",
+          "reference": "six",
+          "text": "Thanks for watching.",
+          "edits": 15,
+          "chars": 3
+        },
+        {
+          "file": "6_theo_49.wav",
+          "reference": "six",
+          "text": "you.",
+          "edits": 3,
+          "chars": 3
+        },
+        {
+          "file": "6_yweweler_48.wav",
+          "reference": "six",
+          "text": "Thanks.",
+          "edits": 6,
+          "chars": 3
+        },
+        {
+          "file": "6_yweweler_49.wav",
+          "reference": "six",
+          "text": "Take.",
+          "edits": 4,
+          "chars": 3
+        },
+        {
+          "file": "7_george_48.wav",
+          "reference": "seven",
+          "text": "Fairly.",
+          "edits": 6,
+          "chars": 5
+        },
+        {
+          "file": "7_george_49.wav",
+          "reference": "seven",
+          "text": "Kevin.",
+          "edits": 2,
+          "chars": 5
+        },
+        {
+          "file": "7_lucas_48.wav",
+          "reference": "seven",
+          "text": "Seven.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "7_lucas_49.wav",
+          "reference": "seven",
+          "text": "7",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "7_nicolas_48.wav",
+          "reference": "seven",
+          "text": "Okay.",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "7_nicolas_49.wav",
+          "reference": "seven",
+          "text": "and",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "7_theo_48.wav",
+          "reference": "seven",
+          "text": "7.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "7_theo_49.wav",
+          "reference": "seven",
+          "text": "7.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "7_yweweler_48.wav",
+          "reference": "seven",
+          "text": "different.",
+          "edits": 6,
+          "chars": 5
+        },
+        {
+          "file": "7_yweweler_49.wav",
+          "reference": "seven",
+          "text": "7.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_george_48.wav",
+          "reference": "eight",
+          "text": "Hey.",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "8_george_49.wav",
+          "reference": "eight",
+          "text": "Okay.",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "8_lucas_48.wav",
+          "reference": "eight",
+          "text": "8.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_lucas_49.wav",
+          "reference": "eight",
+          "text": "8.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_nicolas_48.wav",
+          "reference": "eight",
+          "text": "Bye.",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "8_nicolas_49.wav",
+          "reference": "eight",
+          "text": "Hey.",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "8_theo_48.wav",
+          "reference": "eight",
+          "text": "8.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_theo_49.wav",
+          "reference": "eight",
+          "text": "8.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_yweweler_48.wav",
+          "reference": "eight",
+          "text": "8.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_yweweler_49.wav",
+          "reference": "eight",
+          "text": "page.",
+          "edits": 4,
+          "chars": 5
+        },
+        {
+          "file": "9_george_48.wav",
+          "reference": "nine",
+          "text": "No.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "9_george_49.wav",
+          "reference": "nine",
+          "text": "Bye.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "9_lucas_48.wav",
+          "reference": "nine",
+          "text": "9",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_lucas_49.wav",
+          "reference": "nine",
+          "text": "nine.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_nicolas_48.wav",
+          "reference": "nine",
+          "text": "Bye.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "9_nicolas_49.wav",
+          "reference": "nine",
+          "text": "Bye.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "9_theo_48.wav",
+          "reference": "nine",
+          "text": "9.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_theo_49.wav",
+          "reference": "nine",
+          "text": "9.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_yweweler_48.wav",
+          "reference": "nine",
+          "text": "Don't.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "9_yweweler_49.wav",
+          "reference": "nine",
+          "text": "Don't.",
+          "edits": 3,
+          "chars": 4
+        }
+      ],
+      "other_seen": [
+        {
+          "file": "0_george_48.wav",
+          "reference": "zero",
+          "text": "Zero.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_george_49.wav",
+          "reference": "zero",
+          "text": "video.",
+          "edits": 4,
+          "chars": 4
+        },
+        {
+          "file": "0_lucas_48.wav",
+          "reference": "zero",
+          "text": "See you, bro.",
+          "edits": 6,
+          "chars": 4
+        },
+        {
+          "file": "0_lucas_49.wav",
+          "reference": "zero",
+          "text": "Zero.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_nicolas_48.wav",
+          "reference": "zero",
+          "text": "you",
+          "edits": 4,
+          "chars": 4
+        },
+        {
+          "file": "0_nicolas_49.wav",
+          "reference": "zero",
+          "text": "you",
+          "edits": 4,
+          "chars": 4
+        },
+        {
+          "file": "0_theo_48.wav",
+          "reference": "zero",
+          "text": "year.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "0_theo_49.wav",
+          "reference": "zero",
+          "text": "zero.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_yweweler_48.wav",
+          "reference": "zero",
+          "text": "You're a real hero.",
+          "edits": 11,
+          "chars": 4
+        },
+        {
+          "file": "0_yweweler_49.wav",
+          "reference": "zero",
+          "text": "Zero.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "1_george_48.wav",
+          "reference": "one",
+          "text": "One.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_george_49.wav",
+          "reference": "one",
+          "text": "one.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_lucas_48.wav",
+          "reference": "one",
+          "text": "One.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_lucas_49.wav",
+          "reference": "one",
+          "text": "one.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_nicolas_48.wav",
+          "reference": "one",
+          "text": "one.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_nicolas_49.wav",
+          "reference": "one",
+          "text": "one.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_theo_48.wav",
+          "reference": "one",
+          "text": "one.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_theo_49.wav",
+          "reference": "one",
+          "text": "one.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_yweweler_48.wav",
+          "reference": "one",
+          "text": "on.",
+          "edits": 1,
+          "chars": 3
+        },
+        {
+          "file": "1_yweweler_49.wav",
+          "reference": "one",
+          "text": "one.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_george_48.wav",
+          "reference": "two",
+          "text": "to.",
+          "edits": 1,
+          "chars": 3
+        },
+        {
+          "file": "2_george_49.wav",
+          "reference": "two",
+          "text": "to.",
+          "edits": 1,
+          "chars": 3
+        },
+        {
+          "file": "2_lucas_48.wav",
+          "reference": "two",
+          "text": "Two.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_lucas_49.wav",
+          "reference": "two",
+          "text": "Two.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_nicolas_48.wav",
+          "reference": "two",
+          "text": "Boom!",
+          "edits": 3,
+          "chars": 3
+        },
+        {
+          "file": "2_nicolas_49.wav",
+          "reference": "two",
+          "text": "Who?",
+          "edits": 2,
+          "chars": 3
+        },
+        {
+          "file": "2_theo_48.wav",
+          "reference": "two",
+          "text": "Thank you.",
+          "edits": 6,
+          "chars": 3
+        },
+        {
+          "file": "2_theo_49.wav",
+          "reference": "two",
+          "text": "Thank you.",
+          "edits": 6,
+          "chars": 3
+        },
+        {
+          "file": "2_yweweler_48.wav",
+          "reference": "two",
+          "text": "too.",
+          "edits": 1,
+          "chars": 3
+        },
+        {
+          "file": "2_yweweler_49.wav",
+          "reference": "two",
+          "text": "too.",
+          "edits": 1,
+          "chars": 3
+        },
+        {
+          "file": "3_george_48.wav",
+          "reference": "three",
+          "text": "today.",
+          "edits": 4,
+          "chars": 5
+        },
+        {
+          "file": "3_george_49.wav",
+          "reference": "three",
+          "text": "you",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "3_lucas_48.wav",
+          "reference": "three",
+          "text": "Three.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_lucas_49.wav",
+          "reference": "three",
+          "text": "Three.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_nicolas_48.wav",
+          "reference": "three",
+          "text": "Please.",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "3_nicolas_49.wav",
+          "reference": "three",
+          "text": "Please.",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "3_theo_48.wav",
+          "reference": "three",
+          "text": "3.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_theo_49.wav",
+          "reference": "three",
+          "text": "3.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_yweweler_48.wav",
+          "reference": "three",
+          "text": "Three.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_yweweler_49.wav",
+          "reference": "three",
+          "text": "free.",
+          "edits": 2,
+          "chars": 5
+        },
+        {
+          "file": "4_george_48.wav",
+          "reference": "four",
+          "text": "phone.",
+          "edits": 4,
+          "chars": 4
+        },
+        {
+          "file": "4_george_49.wav",
+          "reference": "four",
+          "text": "For",
+          "edits": 1,
+          "chars": 4
+        },
+        {
+          "file": "4_lucas_48.wav",
+          "reference": "four",
+          "text": "4.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_lucas_49.wav",
+          "reference": "four",
+          "text": "So",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "4_nicolas_48.wav",
+          "reference": "four",
+          "text": "you",
+          "edits": 2,
+          "chars": 4
+        },
+        {
+          "file": "4_nicolas_49.wav",
+          "reference": "four",
+          "text": "you.",
+          "edits": 2,
+          "chars": 4
+        },
+        {
+          "file": "4_theo_48.wav",
+          "reference": "four",
+          "text": "for.",
+          "edits": 1,
+          "chars": 4
+        },
+        {
+          "file": "4_theo_49.wav",
+          "reference": "four",
+          "text": "for.",
+          "edits": 1,
+          "chars": 4
+        },
+        {
+          "file": "4_yweweler_48.wav",
+          "reference": "four",
+          "text": "more.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "4_yweweler_49.wav",
+          "reference": "four",
+          "text": "or",
+          "edits": 2,
+          "chars": 4
+        }
+      ],
+      "registered_held": [
+        {
+          "file": "5_jackson_48.wav",
+          "reference": "five",
+          "text": "Bye.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "5_jackson_49.wav",
+          "reference": "five",
+          "text": "Bye.",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "6_jackson_48.wav",
+          "reference": "six",
+          "text": "Thanks.",
+          "edits": 6,
+          "chars": 3
+        },
+        {
+          "file": "6_jackson_49.wav",
+          "reference": "six",
+          "text": "6",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "7_jackson_48.wav",
+          "reference": "seven",
+          "text": "Subscribe",
+          "edits": 8,
+          "chars": 5
+        },
+        {
+          "file": "7_jackson_49.wav",
+          "reference": "seven",
+          "text": "Subscribe in.",
+          "edits": 8,
+          "chars": 5
+        },
+        {
+          "file": "8_jackson_48.wav",
+          "reference": "eight",
+          "text": "Hey.",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "8_jackson_49.wav",
+          "reference": "eight",
+          "text": "8.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "9_jackson_48.wav",
+          "reference": "nine",
+          "text": "NINE.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_jackson_49.wav",
+          "reference": "nine",
+          "text": "9",
+          "edits": 0,
+          "chars": 4
+        }
+      ],
+      "registered_seen": [
+        {
+          "file": "0_jackson_48.wav",
+          "reference": "zero",
+          "text": "Zero.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_jackson_49.wav",
+          "reference": "zero",
+          "text": "Zero.",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "1_jackson_48.wav",
+          "reference": "one",
+          "text": "One.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_jackson_49.wav",
+          "reference": "one",
+          "text": "one.",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_48.wav",
+          "reference": "two",
+          "text": "Thank you.",
+          "edits": 6,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_49.wav",
+          "reference": "two",
+          "text": "Thank you.",
+          "edits": 6,
+          "chars": 3
+        },
+        {
+          "file": "3_jackson_48.wav",
+          "reference": "three",
+          "text": "three.",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_jackson_49.wav",
+          "reference": "three",
+          "text": "The ring.",
+          "edits": 4,
+          "chars": 5
+        },
+        {
+          "file": "4_jackson_48.wav",
+          "reference": "four",
+          "text": "for.",
+          "edits": 1,
+          "chars": 4
+        },
+        {
+          "file": "4_jackson_49.wav",
+          "reference": "four",
+          "text": "for.",
+          "edits": 1,
+          "chars": 4
+        }
+      ]
+    },
+    "1": {
+      "korean": [
+        {
+          "file": "1616",
+          "reference": "이제 과학적 데이터가 거대한 규모의 이 탄소 경제는 지난 이백만 년 동안 인류의 진화를 도왔던 안정적인 상태에서 생물권을 몰아냈음을 보여줍니다",
+          "text": "이제 과학적 데이터가 거대한 규모의 이 탄소경제는 지난 200만 년 동안 인류의 진화를 도왔던 안정적이 상태해서 생물권을 보란 말씀을 보여줍니다",
+          "edits": 9,
+          "chars": 60
+        },
+        {
+          "file": "1648",
+          "reference": "가나안에는 큰 숲이 없었기 때문에 나무가 무척 비쌌다",
+          "text": "간화하는 큰 슈피 없었기 때문에 나무가 붙잡히 있었다",
+          "edits": 11,
+          "chars": 22
+        },
+        {
+          "file": "1631",
+          "reference": "고대 신왕국 이집트인들은 조상의 기념비적인 건축물을 보고 경탄했고 이것은 그 당시 기준으로 1000년은 족히 넘은 건축물이었습니다",
+          "text": "고대 신한국 일찍들은 조상의 기념 비적인 간증물을 보고 경탄했고 이것은 그 당시 기준으로 1년엔 좋기남은 간증물이었습니다",
+          "edits": 16,
+          "chars": 57
+        },
+        {
+          "file": "1525",
+          "reference": "이 도시는 전통적인 터키의 모습보다 지중해 유럽의 분위기를 더 많이 가지고 있지만 넓은 대로 정면이 유리로 장식된 건물 현대적인 쇼핑센터들 사이에 띄엄띄엄 전통적인 붉은 기와 지붕과 18세기 시장 그리고 오래된 모스크와 교회들이 있습니다",
+          "text": "이 도시는 정통적인 턱퀴모스 보다 지중의 유럽의 분위기를 더 많이 가지고 있지만 넓은대로 정면이 유리로 장식된 건물 현대적인 쇼핑센터들 사이에 티엄티엄 전통적인 붉은 기와 집은과 18세기 시장 그리고 오래된 모스크학 교회들이 있습니다",
+          "edits": 11,
+          "chars": 100
+        },
+        {
+          "file": "1527",
+          "reference": "폴란드 남자 시각 장애인 스키 선수 마키 크레젤maciej krezel과 가이드 안나 오가진스카anna ogarzynska가 슈퍼대회전super g에서 13위로 경기를 마쳤다. 한국의 박종석은 남자 좌식스키 슈퍼대회전super g에서 24위를 차지했다",
+          "text": "폴란드 남자 시각장의 스킳선수 마키 크레젤과 가이드 안 나 오가진 스카가 슈퍼 대회전에서 13일 오 경기를 맞혔다 한국의 박종석은 남자 자식 스킳 대회전에서 24일 차지했다",
+          "edits": 51,
+          "chars": 114
+        }
+      ],
+      "other_held": [
+        {
+          "file": "5_george_48.wav",
+          "reference": "five",
+          "text": "five",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_george_49.wav",
+          "reference": "five",
+          "text": "five",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_lucas_48.wav",
+          "reference": "five",
+          "text": "five",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_lucas_49.wav",
+          "reference": "five",
+          "text": "five",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_nicolas_48.wav",
+          "reference": "five",
+          "text": "four",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "5_nicolas_49.wav",
+          "reference": "five",
+          "text": "five",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_theo_48.wav",
+          "reference": "five",
+          "text": "five",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_theo_49.wav",
+          "reference": "five",
+          "text": "five",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_yweweler_48.wav",
+          "reference": "five",
+          "text": "five",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_yweweler_49.wav",
+          "reference": "five",
+          "text": "five",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "6_george_48.wav",
+          "reference": "six",
+          "text": "six",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "6_george_49.wav",
+          "reference": "six",
+          "text": "six",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "6_lucas_48.wav",
+          "reference": "six",
+          "text": "six",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "6_lucas_49.wav",
+          "reference": "six",
+          "text": "six",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "6_nicolas_48.wav",
+          "reference": "six",
+          "text": "three",
+          "edits": 5,
+          "chars": 3
+        },
+        {
+          "file": "6_nicolas_49.wav",
+          "reference": "six",
+          "text": "three",
+          "edits": 5,
+          "chars": 3
+        },
+        {
+          "file": "6_theo_48.wav",
+          "reference": "six",
+          "text": "six",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "6_theo_49.wav",
+          "reference": "six",
+          "text": "six",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "6_yweweler_48.wav",
+          "reference": "six",
+          "text": "six",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "6_yweweler_49.wav",
+          "reference": "six",
+          "text": "three",
+          "edits": 5,
+          "chars": 3
+        },
+        {
+          "file": "7_george_48.wav",
+          "reference": "seven",
+          "text": "seven",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "7_george_49.wav",
+          "reference": "seven",
+          "text": "two",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "7_lucas_48.wav",
+          "reference": "seven",
+          "text": "seven",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "7_lucas_49.wav",
+          "reference": "seven",
+          "text": "seven",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "7_nicolas_48.wav",
+          "reference": "seven",
+          "text": "seven",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "7_nicolas_49.wav",
+          "reference": "seven",
+          "text": "two",
+          "edits": 5,
+          "chars": 5
+        },
+        {
+          "file": "7_theo_48.wav",
+          "reference": "seven",
+          "text": "seven",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "7_theo_49.wav",
+          "reference": "seven",
+          "text": "seven",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "7_yweweler_48.wav",
+          "reference": "seven",
+          "text": "seven",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "7_yweweler_49.wav",
+          "reference": "seven",
+          "text": "seven",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_george_48.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_george_49.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_lucas_48.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_lucas_49.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_nicolas_48.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_nicolas_49.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_theo_48.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_theo_49.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_yweweler_48.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_yweweler_49.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "9_george_48.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_george_49.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_lucas_48.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_lucas_49.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_nicolas_48.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_nicolas_49.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_theo_48.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_theo_49.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_yweweler_48.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_yweweler_49.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        }
+      ],
+      "other_seen": [
+        {
+          "file": "0_george_48.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_george_49.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_lucas_48.wav",
+          "reference": "zero",
+          "text": "three",
+          "edits": 4,
+          "chars": 4
+        },
+        {
+          "file": "0_lucas_49.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_nicolas_48.wav",
+          "reference": "zero",
+          "text": "two",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "0_nicolas_49.wav",
+          "reference": "zero",
+          "text": "two",
+          "edits": 3,
+          "chars": 4
+        },
+        {
+          "file": "0_theo_48.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_theo_49.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_yweweler_48.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_yweweler_49.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "1_george_48.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_george_49.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_lucas_48.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_lucas_49.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_nicolas_48.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_nicolas_49.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_theo_48.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_theo_49.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_yweweler_48.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_yweweler_49.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_george_48.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_george_49.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_lucas_48.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_lucas_49.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_nicolas_48.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_nicolas_49.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_theo_48.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_theo_49.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_yweweler_48.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_yweweler_49.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "3_george_48.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_george_49.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_lucas_48.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_lucas_49.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_nicolas_48.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_nicolas_49.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_theo_48.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_theo_49.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_yweweler_48.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_yweweler_49.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "4_george_48.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_george_49.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_lucas_48.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_lucas_49.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_nicolas_48.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_nicolas_49.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_theo_48.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_theo_49.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_yweweler_48.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_yweweler_49.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        }
+      ],
+      "registered_held": [
+        {
+          "file": "5_jackson_48.wav",
+          "reference": "five",
+          "text": "five",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "5_jackson_49.wav",
+          "reference": "five",
+          "text": "five",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "6_jackson_48.wav",
+          "reference": "six",
+          "text": "six",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "6_jackson_49.wav",
+          "reference": "six",
+          "text": "six",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "7_jackson_48.wav",
+          "reference": "seven",
+          "text": "five",
+          "edits": 3,
+          "chars": 5
+        },
+        {
+          "file": "7_jackson_49.wav",
+          "reference": "seven",
+          "text": "five",
+          "edits": 3,
+          "chars": 5
+        },
+        {
+          "file": "8_jackson_48.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "8_jackson_49.wav",
+          "reference": "eight",
+          "text": "eight",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "9_jackson_48.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "9_jackson_49.wav",
+          "reference": "nine",
+          "text": "nine",
+          "edits": 0,
+          "chars": 4
+        }
+      ],
+      "registered_seen": [
+        {
+          "file": "0_jackson_48.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "0_jackson_49.wav",
+          "reference": "zero",
+          "text": "zero",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "1_jackson_48.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "1_jackson_49.wav",
+          "reference": "one",
+          "text": "one",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_48.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "2_jackson_49.wav",
+          "reference": "two",
+          "text": "two",
+          "edits": 0,
+          "chars": 3
+        },
+        {
+          "file": "3_jackson_48.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "3_jackson_49.wav",
+          "reference": "three",
+          "text": "three",
+          "edits": 0,
+          "chars": 5
+        },
+        {
+          "file": "4_jackson_48.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        },
+        {
+          "file": "4_jackson_49.wav",
+          "reference": "four",
+          "text": "four",
+          "edits": 0,
+          "chars": 4
+        }
+      ]
+    }
+  },
+  "selected": 1
+}
