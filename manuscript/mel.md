@@ -115,3 +115,56 @@ print("seconds in conversation", absolute.round(5))
 원본 385.22508–385.24322초다. 구간 전체가 연구진이 받침 ㅇ(`ng`)으로 표시한 385.21053–385.27622초 안에 든다. 저장한 `frame.wav`와 원본 FLAC의 위 400표본을 각각 정수로 읽어 대조했을 때 모두 같았다. 이 확인에는 원음 표본 외에 연구진의 독립적인 음소 표지가 필요하다. Mel 행렬에서 ㅇ을 읽어 내거나 로그 Mel 값만으로 원래 위상을 복원한 결과는 아니다.
 
 **다음 열 예측하기** 선택 시각을 바로 뒤 음소 ㅁ의 시작 근처로 옮겨 보자. 한 열의 시작이 새 음소보다 이르고 끝이 새 음소보다 늦다면 그 프레임에는 두 음소의 표본이 섞인다. 음소별 분류기에 학습 표지를 줄 때 이 열을 앞 음소, 뒤 음소, 또는 경계 보류 중 어디에 넣을지 먼저 정하고 결과를 비교한다.
+
+## Mel 대역 스물네 개를 열세 개의 MFCC로 적으면
+
+하나의 프레임에 있는 24개 값은 낮은 대역부터 높은 대역까지 정렬되어 있다. 이 순서를 따라가며 곡선을 그려 보자. 낮은 대역부터 높은 대역까지 모두 밝은 프레임이 있다. 다른 프레임은 낮은 쪽이 밝고 높은 쪽이 어둡다. 세 번째는 이웃 대역끼리 번갈아 밝고 어둡다. 세 프레임의 차이를 ‘전체 높이’, ‘완만한 변화’, ‘빠른 굴곡’에 해당하는 좌표로 적을 수 있을까?
+
+이산 코사인 변환(DCT)은 정해진 코사인 모양과 관측한 곡선의 내적을 차례로 계산한다. 길이 $M$인 대역 벡터에서 0번 모양은 상수다. 1번은 한쪽 끝에서 반대쪽 끝까지 천천히 바뀌고, 번호가 커질수록 대역 사이에서 더 자주 부호가 바뀐다. 여기서 ‘빠르다’는 **한 프레임 안의 대역 번호**를 따라 변하는 속도다. 말하는 동안 초당 몇 번 떨렸는지를 재는 5장의 Hz와 구분하자. [SciPy DCT의 Type II 정의와 정규화](https://docs.scipy.org/doc/scipy/reference/generated/scipy.fft.dct.html)
+
+대역이 둘뿐인 경우는 손으로 계산할 수 있다. 두 로그 대역 값을 $(a,b)$라고 두자. 정규 직교 기저에서 두 계수는 $(a+b)/\sqrt{2}$와 $(a-b)/\sqrt{2}$다. 두 값이 함께 1만큼 높아지면 첫 계수만 $\sqrt{2}$만큼 커지고, 두 값이 서로 바뀌면 둘째 계수의 부호만 바뀐다. 첫 계수만 보관했다면 $(1,3)$과 $(3,1)$의 구별이 사라진다. 이제 같은 계산을 실제 24대역에 적용한다.
+
+```{.python .input}
+band_index = np.arange(bands)
+order = np.arange(bands)[:, None]
+dct_matrix = np.sqrt(2 / bands) * np.cos(
+    np.pi * (band_index + 0.5) * order / bands
+)
+dct_matrix[0] /= np.sqrt(2)
+np.testing.assert_allclose(dct_matrix @ dct_matrix.T, np.eye(bands),
+                           atol=1e-13)
+
+# 앞의 자연로그 전력을 dB 전력으로 바꾼다. 기준 전력은 1이다.
+log_power_db = features * (10 / np.log(10))
+coefficients = dct_matrix @ log_power_db
+mfcc13 = librosa.feature.mfcc(S=log_power_db, n_mfcc=13,
+                              dct_type=2, norm="ortho")
+np.testing.assert_allclose(coefficients[:13], mfcc13, atol=1e-10)
+np.testing.assert_allclose(dct_matrix.T @ coefficients, log_power_db,
+                           atol=1e-10)
+```
+
+여기서는 앞에서 계산한 로그 Mel 행렬을 직접 넘겼다. 라이브러리에 파형부터 넘기면 기본 창 길이, Mel 필터, 기준과 바닥값에 따라 앞 단계부터 다른 실험이 될 수 있다. 24개 좌표를 24개 모두 사용하면 원래의 **로그 대역 값**을 되찾을 수 있다. 이것으로 6장의 복소 스펙트럼이나 원음까지 돌아오지는 않는다. 이미 대역을 합치는 단계와 전력을 구하는 단계에서 서로 다른 입력이 같은 출력으로 모였기 때문이다. [librosa MFCC의 입력 S와 DCT 옵션](https://librosa.org/doc/0.11.0/generated/librosa.feature.mfcc.html)
+
+### 지운 좌표의 효과를 따로 보기
+
+열세 개만 보관하면 나머지 열한 개의 좌표를 0으로 두는 셈이다. 두 로그 대역 곡선을 일부러 달리 만들어 보자. 첫 곡선은 앞에서 선택한 녹음의 가운데 프레임이다. 다른 곡선을 만들 때는 첫 곡선에 17번 코사인 모양을 더한다. 정규 직교한다는 말은 서로 다른 두 모양의 내적이 0이라는 뜻이다. 따라서 17번 모양을 아무리 뚜렷하게 그려도 0번부터 12번 좌표에는 차이가 거의 보이지 않을 것이다.
+
+```{.python .input}
+first_curve = log_power_db[:, k]
+second_curve = first_curve + 12 * dct_matrix[17]
+first_coords = dct_matrix @ first_curve
+second_coords = dct_matrix @ second_curve
+np.testing.assert_allclose(first_coords[:13], second_coords[:13], atol=1e-10)
+np.testing.assert_allclose(second_coords[17] - first_coords[17], 12)
+approximation = dct_matrix[:13].T @ first_coords[:13]
+lost_energy = np.sum((first_curve - approximation) ** 2)
+np.testing.assert_allclose(lost_energy, np.sum(first_coords[13:] ** 2),
+                           atol=1e-10)
+print("bands", bands, "retained", len(first_coords[:13]),
+      "discarded norm", round(np.sqrt(lost_energy), 3))
+```
+
+출력의 마지막 수는 해당 프레임을 13개 계수로 근사했을 때 잃은 로그 대역 벡터의 유클리드 길이다. 다른 프레임을 택하면 이 수는 달라진다. 그 숫자가 작다는 것만으로 사람이 두 소리를 같게 듣는다거나 인식기의 전사가 유지된다고 결론 내릴 수는 없다. 이 실험에서 직접 검산한 것은 어떤 대역 차이를 열세 좌표가 표현할 수 있는지다.
+
+**내 녹음에 적용하기** 유성 모음과 마찰음으로 들리는 구간에서 각각 한 프레임을 고른다. 원래의 24대역 곡선과 4개, 13개, 24개 좌표로 돌아온 곡선을 같은 축에 그린다. 가장 먼저 사라지는 굴곡의 대역 번호와 원음의 표본 범위를 같이 남긴다. 모든 대역에 6 dB를 더한 뒤 다시 계산해서 어느 계수에 차이가 모이는지도 확인한다. 이 규약에서는 0번 계수에 $6\sqrt{24}$가 더해져야 한다.

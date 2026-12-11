@@ -15,8 +15,23 @@ class ChapterPage(HTMLParser):
         self.in_heading = False
         self.heading = []
         self.images = []
+        self.in_navigation = False
+        self.in_caption = False
+        self.groups = {}
+        self.caption = ""
 
     def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        classes = attributes.get("class", "").split()
+        if tag == "nav" and "mdl-navigation" in classes:
+            self.in_navigation = True
+        if self.in_navigation and tag == "span" and "caption-text" in classes:
+            self.in_caption = True
+            self.caption = ""
+        if self.in_navigation and tag == "a" and self.caption and "reference" in classes:
+            href = attributes.get("href", "").split("#")[0]
+            if href:
+                self.groups[self.caption].append(href)
         if tag == "h1":
             self.in_heading = True
         if tag == "img":
@@ -25,10 +40,18 @@ class ChapterPage(HTMLParser):
                 self.images.append(src)
 
     def handle_endtag(self, tag):
+        if tag == "nav":
+            self.in_navigation = False
+            self.caption = ""
+        if tag == "span" and self.in_caption:
+            self.in_caption = False
+            self.groups[self.caption] = []
         if tag == "h1":
             self.in_heading = False
 
     def handle_data(self, data):
+        if self.in_caption:
+            self.caption += data
         if self.in_heading:
             self.heading.append(data)
 
@@ -50,14 +73,17 @@ def main():
     entries = [entry for _, group in parts for entry in group]
     if args.html:
         index_page = (args.html / "index.html").read_text(encoding="utf-8")
-        for title, _ in parts:
-            if title not in index_page:
-                raise ValueError(f"Missing rendered part caption: {title}")
+        navigation = ChapterPage()
+        navigation.feed(index_page)
+        expected = [(title, [f"{slug}.html" for _, slug in group]) for title, group in parts]
+        if list(navigation.groups.items()) != expected:
+            raise ValueError("The sidebar must list all chapters under their source part captions")
     if args.pdf:
         raw = subprocess.check_output(["pdftotext", "-enc", "UTF-8", str(args.pdf), "-"]).decode("utf-8")
         # Ignore the contents pages; verify chapter text in actual reading order.
         text = compact(raw)
         offset = 0
+    first_chapters = {group[0][1]: title for title, group in parts}
     for n, slug in entries:
         source = (base / f"{slug}.md").read_text(encoding="utf-8")
         title, _, body = source.partition("\n")
@@ -81,6 +107,10 @@ def main():
             position = text.find(expected, offset)
             if position < 0:
                 raise ValueError(f"Missing printed chapter or opening paragraph: {slug}")
+            if slug in first_chapters:
+                caption = compact(first_chapters[slug])
+                if caption not in text[offset:position]:
+                    raise ValueError(f"Missing printed part before {slug}")
             offset = position + len(expected)
     print(f"Verified {len(entries)} chapters in reading order")
 

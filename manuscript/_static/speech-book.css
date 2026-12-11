@@ -58,3 +58,12 @@
   font-family: var(--book-font);
 }
 .page-content .highlight pre span { font-family: var(--book-mono); }
+
+.globaltoc .mdl-navigation .caption {
+  display: block;
+  margin: 14px 0 3px;
+  padding: 0 16px;
+  color: #42576b;
+  font: 600 13px/1.6 var(--book-font);
+  white-space: nowrap;
+}
