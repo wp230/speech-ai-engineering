@@ -7,7 +7,7 @@
 ```toc
 :maxdepth: 1
 
-5장 · 주파수와 FFT <fft>
-13장 · CTC 정렬 <ctc>
-20장 · 발화 속도 <rate>
+5장 주파수와 FFT <fft>
+13장 CTC 정렬 <ctc>
+20장 발화 속도 <rate>
 ```

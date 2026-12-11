@@ -1,8 +1,12 @@
 # 음성 AI 엔지니어링
 
-권현석 · 디지털 신호처리에서 발화 보조와 재활공학까지
+권현석 저, 디지털 신호처리에서 발화 보조와 재활공학까지
 
-[검토본 내려받기](https://github.com/wp230/speech-ai-engineering/releases/tag/m1-preview) · [전체 목차](목차.md) · [집필 가이드](집필과-검증.md)
+[검토본 내려받기](https://github.com/wp230/speech-ai-engineering/releases/tag/m1-preview)
+
+[전체 목차](목차.md)
+
+[집필 가이드](집필과-검증.md)
 
 ## d2lbook과 Sphinx로 집필하기
 
