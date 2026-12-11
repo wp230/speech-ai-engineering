@@ -1,6 +1,7 @@
 """Download the Korean validation example used in chapter 15."""
 import argparse
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 from urllib.request import urlopen
@@ -32,8 +33,21 @@ def recordings(indices):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New WAV path")
+    parser.add_argument("--pcm16", action="store_true",
+                        help="Write mono PCM16 for the waveform and browser labs")
     args = parser.parse_args()
     _, reference, wav = next(recordings([1]))
+    if args.pcm16:
+        import numpy as np
+        from scipy.io import wavfile
+
+        rate, samples = wavfile.read(BytesIO(wav))
+        if samples.dtype.kind != "f" or samples.ndim != 1 or not np.isfinite(samples).all():
+            raise ValueError("Expected the pinned mono floating-point FLEURS recording.")
+        codes = np.clip(np.rint(samples.astype(np.float64) * 32768), -32768, 32767)
+        buffer = BytesIO()
+        wavfile.write(buffer, rate, codes.astype(np.int16))
+        wav = buffer.getvalue()
     with args.output.open("xb") as target:
         target.write(wav)
     print(reference)

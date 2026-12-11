@@ -13,6 +13,22 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: sudo apt-get update -qq && sudo apt-get install -y pandoc
       - run: uv run --locked --group d2l d2lbook build html
+      - name: Run the first-reader audio exercise
+        run: |
+          uv run --locked --group d2l python tools/fleurs_example.py --pcm16 "$RUNNER_TEMP/reader.wav"
+          uv run --locked --group d2l python tools/inspect_recording.py "$RUNNER_TEMP/reader.wav" "$RUNNER_TEMP/reader-frame"
+          python - <<'PY'
+          import json
+          import os
+          import wave
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          frame = json.loads((root / "reader-frame/frame.json").read_text())
+          assert (frame["start_sample"], frame["stop_sample"]) == (37280, 37680)
+          with wave.open(str(root / "reader.wav")) as source, wave.open(str(root / "reader-frame/frame.wav")) as clip:
+              source.setpos(frame["start_sample"])
+              assert clip.getnframes() == 400 and source.readframes(400) == clip.readframes(400)
+          PY
       - name: Check rendered experiments
         run: |
           python tools/check_book.py --html _build/html
