@@ -13,9 +13,10 @@ jobs:
           test -s _build/html/index.html
           test -s _build/html/fft.html
           grep -q '0.792' _build/html/ctc.html
-          grep -q '4.29 syll/s' _build/html/rate.html
+          sed 's/<[^>]*>//g' _build/html/rate.html | grep -F '4.29 syll/s'
           test -n "$(find _build/html/_images -name '*.png' -print -quit)"
       - uses: actions/upload-artifact@v4
         with:
           name: speech-ai-d2l-html
           path: _build/html
+
