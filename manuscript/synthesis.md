@@ -89,3 +89,37 @@ uv run --locked --group asr python tools/vocoder_pair.py 2_jackson_0.wav two two
 첫 행의 차이가 가장 큰 중심은 $29\times256/16000=0.464$초다. 원음과 재합성음을 번갈아 들을 때 이 시각 앞뒤부터 살필 수 있다. 둘째 행의 평균이 더 작다고 해서 텍스트로 합성한 소리가 원래 ‘two’와 더 비슷하다고 결론 내릴 수 있을까? 첫 행의 비교 대상은 녹음에서 측정한 32프레임, 둘째 행의 비교 대상은 모델이 예측한 18프레임이다. 평가의 기준 자체가 두 행에서 달라졌다. 원래 화자의 소리와 비슷한지, 사용자가 전달하려던 단어가 들리는지는 각 질문에 맞는 청취 자료가 있어야 판단할 수 있다.
 
 **연습** 어떤 보코더에서 평균 절대차가 같은 출력 두 개가 나왔다. 하나는 열 프레임에 작은 오차가 고르게 퍼져 있고 다른 하나는 첫 자음 한 프레임에 오차가 몰려 있다. 청취 순서와 되감기 위치를 정하려면 파일 평균 외에 무엇을 남겨야 하는가? 프레임 번호, 중심 시각, 원음 파일 식별자로부터 다시 들을 수 있는 절차를 써 보자.
+
+## 합성한 요청을 다른 인식기가 받아쓰면
+
+사용자가 편집기에 *i want tea*라고 입력했다. 소리가 나왔고 파일 길이도 예상 범위다. 그 다음 엔지니어가 혼자 책상에서 확인할 수 있는 것은 무엇일까? 생성된 WAV를 합성기와 별도로 학습된 인식기에 다시 넣으면 어느 출력에서 의도한 단어를 찾기 어려웠는지 시험할 수 있다. 여기에는 아직 대화 상대가 참여하지 않았다. 사람이 무엇을 들었는지 알려면 같은 파일에 실제로 들은 답을 따로 받아야 한다.
+
+이번에는 세 요청을 고른다. 음료 이름 하나만 있는 요청, 부정이 붙은 요청, 수량이 들어간 요청이다. 14장에서 받은 영어 Zipformer와 15장에서 사용한 다국어 Whisper tiny로 다시 읽을 수 있도록 영어로 쓴다. 앞 절과 동일한 SpeechT5, 보코더, 상수 화자 벡터와 시드 11을 사용한다. 두 인식기에는 어느 문장을 넣어 합성했는지 알려주지 않는다.
+
+```sh
+uv run --locked --group asr python tools/vocoder_pair.py 2_jackson_0.wav "i want tea" tea
+uv run --locked --group asr python tools/vocoder_pair.py 2_jackson_0.wav "i do not want tea" not-tea
+uv run --locked --group asr python tools/vocoder_pair.py 2_jackson_0.wav "i want two cups" two-cups
+```
+
+세 명령 모두에 같은 원음 파일 이름이 있다. 결과 중 `measured.wav`는 그 원음에서 측정한 Mel을 재합성했으므로 여전히 숫자 ‘two’가 기준이다. 반면 `predicted.wav`는 명령에서 바꾼 텍스트로 생성했다. 파일 이름이 둘 다 WAV라는 이유로 측정 경로까지 *i want tea*로 채점하면, 실제로 넣은 적 없는 문장을 모델이 틀렸다는 보고서가 만들어진다.
+
+```sh
+uv run --locked --group asr --group transducer python tools/tts_readback.py zipformer --item "i want tea" tea/predicted.wav
+```
+
+`--item "기준 문장" 파일`을 여러 번 붙여 한 번에 계산할 수도 있다. 기준 문장은 두 인식기가 결과를 모두 낸 뒤 편집 수를 계산할 때 사용한다. Zipformer는 폭 4의 접두열 탐색을 쓰고 Whisper는 영어 받아쓰기로 언어를 지정하고 탐색 폭을 1로 고정한다. 아래 표는 기기에 저장한 파형을 다시 연 결과다.
+
+| 원래 생성 요청 | 길이 | Zipformer 출력 | Whisper 출력 |
+|---|---:|---|---|
+| i want tea | 0.512초 | ONE DAY | on TV. |
+| i do not want tea | 0.960초 | I DO NOT WANT HE | I do not want to eat. |
+| i want two cups | 0.896초 | OR TWO CUPS | I want two cups. |
+
+둘째 행에서 두 인식기 모두 부정을 나타내는 *not*을 냈다. 한편 음료의 이름 *tea*는 두 전사에서 모두 사라졌다. 셋째 행에서는 수량과 단위인 *two cups*가 두 모델 모두에 남지만, 그 앞부분은 다르게 인식했다. 두 모델의 일치 여부와 기준 단어의 보존 여부를 각각 표시하면 어느 구간을 다시 들어볼지 정하기 쉽다.
+
+### 원음에서도 틀리는 검사기
+
+원래 녹음 `2_jackson_0.wav`를 첫 대조군으로 넣어 보자. 자유 전사에서 Zipformer는 HERE, Whisper는 Thank you.를 냈다. 같은 ‘two’ 녹음에서 측정한 Mel을 보코더로 재합성한 `tea/measured.wav`에서는 각각 HERE와 You가 나왔다. 보코더를 전혀 거치지 않은 원음에서도 ‘two’가 나오지 않았다. 따라서 어떤 모델이 합성음을 잘못 받아썼다는 사실만으로 보코더가 그 단어를 훼손했다고 원인을 정할 수 없다. 반대로 Whisper가 셋째 문장을 정확히 냈어도 사용자가 그 목소리를 선호하는지는 이 실행에서 관측한 적이 없다.
+
+**직접 채점하기** 영어 글자의 대소문자와 문장부호를 무시하고 단어 단위로 16장의 편집 거리를 센다. 기준 *i do not want tea*와 Whisper의 *i do not want to eat*은 마지막 한 단어를 바꾸고 한 단어를 삽입하면 된다. 세 합성 문장의 기준 길이는 3, 5, 4단어다. 전체 12단어에서 Zipformer의 편집은 $3+1+2=6$, Whisper는 $3+2+0=5$다. 50%와 약 41.7%라는 두 수만 남겼을 때 어느 요청의 수량이 보존됐는지 복원할 수 있을까? 개인화된 출력을 선택하는 24장에서는 총점과 별도로 요청마다 확인할 단어를 남긴다. [입력 파일 해시와 두 모델의 원전사 기록](https://github.com/wp230/speech-ai-engineering/blob/main/experiments/tts-readback.json)

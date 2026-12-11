@@ -1,0 +1,83 @@
+{
+  "seed": 11,
+  "zipformer_beam_width": 4,
+  "whisper_language": "en",
+  "whisper_beam_width": 1,
+  "utterances": [
+    {
+      "reference": "two",
+      "reference_words": 1,
+      "wav_sha256": "214bac0c813b584410e3cb8cace2673d256b3fd735810bd516b2bfd0c2298620",
+      "samples_16k": 7980,
+      "transcripts": {
+        "zipformer": "HERE",
+        "whisper": "Thank you."
+      },
+      "word_edits": {
+        "zipformer": 1,
+        "whisper": 2
+      },
+      "file": "2_jackson_0.wav"
+    },
+    {
+      "reference": "two",
+      "reference_words": 1,
+      "wav_sha256": "342b6debf815d65978526d448f23c9df3371bbe0656647d95fb335a93b687b6f",
+      "samples_16k": 8192,
+      "transcripts": {
+        "zipformer": "HERE",
+        "whisper": "You"
+      },
+      "word_edits": {
+        "zipformer": 1,
+        "whisper": 1
+      },
+      "file": "tea/measured.wav"
+    },
+    {
+      "reference": "i want tea",
+      "reference_words": 3,
+      "wav_sha256": "1906d30d626856d69c7c30626ee0da27ed64b9cb549308d2f843531dcc604fa9",
+      "samples_16k": 8192,
+      "transcripts": {
+        "zipformer": "ONE DAY",
+        "whisper": "on TV."
+      },
+      "word_edits": {
+        "zipformer": 3,
+        "whisper": 3
+      },
+      "file": "tea/predicted.wav"
+    },
+    {
+      "reference": "i do not want tea",
+      "reference_words": 5,
+      "wav_sha256": "6efbc878af8160628d2fc598b486dfe1ff4acfdb45811339a5361931d9f5385c",
+      "samples_16k": 15360,
+      "transcripts": {
+        "zipformer": "I DO NOT WANT HE",
+        "whisper": "I do not want to eat."
+      },
+      "word_edits": {
+        "zipformer": 1,
+        "whisper": 2
+      },
+      "file": "not-tea/predicted.wav"
+    },
+    {
+      "reference": "i want two cups",
+      "reference_words": 4,
+      "wav_sha256": "d8033f8247a582f9d58b0f9c8ba39e6851abf2e80c5014228c9a9a96844c5567",
+      "samples_16k": 14336,
+      "transcripts": {
+        "zipformer": "OR TWO CUPS",
+        "whisper": "I want two cups."
+      },
+      "word_edits": {
+        "zipformer": 2,
+        "whisper": 0
+      },
+      "file": "two-cups/predicted.wav"
+    }
+  ]
+}

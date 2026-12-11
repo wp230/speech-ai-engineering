@@ -1,0 +1,69 @@
+{
+  "enrollment_sha256": [
+    "09fb12ff218399a4e4eab6c592eb36bbe4743db9ce5249742129bc3add734ca1",
+    "ba2e4af63d84218f75e13bf71e0608909ce8ee05449510bd7aa71792fb7d09b6"
+  ],
+  "condition_order": [
+    "constant",
+    "enrollment_1",
+    "enrollment_2"
+  ],
+  "readback": [
+    {
+      "reference": "i want two cups",
+      "reference_words": 4,
+      "wav_sha256": "d8033f8247a582f9d58b0f9c8ba39e6851abf2e80c5014228c9a9a96844c5567",
+      "samples_16k": 14336,
+      "transcripts": {
+        "zipformer": "OR TWO CUPS",
+        "whisper": "I want two cups."
+      },
+      "word_edits": {
+        "zipformer": 2,
+        "whisper": 0
+      }
+    },
+    {
+      "reference": "i want two cups",
+      "reference_words": 4,
+      "wav_sha256": "54bbd4d199d90c537302a4580fcdab4c22844594616ec0cb8f37a9b9748deab4",
+      "samples_16k": 16384,
+      "transcripts": {
+        "zipformer": "I WANT TWO CUPS",
+        "whisper": "I want two cups."
+      },
+      "word_edits": {
+        "zipformer": 0,
+        "whisper": 0
+      }
+    },
+    {
+      "reference": "i want two cups",
+      "reference_words": 4,
+      "wav_sha256": "e5b7b9b783a185818756e695e32030d6a505589e1171e84ec4744b1181b0960e",
+      "samples_16k": 16384,
+      "transcripts": {
+        "zipformer": "I WANT TWO CUPS",
+        "whisper": "I want two cups."
+      },
+      "word_edits": {
+        "zipformer": 0,
+        "whisper": 0
+      }
+    }
+  ],
+  "verification_cosines": [
+    [
+      0.6640294194221497,
+      0.7418652772903442,
+      0.7386808395385742
+    ],
+    [
+      0.7670058012008667,
+      0.8819324970245361,
+      0.8686177730560303
+    ]
+  ],
+  "different_pcm16_samples": 16359,
+  "rms_difference": 0.084502943844614
+}

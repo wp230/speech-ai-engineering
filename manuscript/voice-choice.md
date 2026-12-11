@@ -53,6 +53,54 @@ uv run --locked --group asr python tools/vocoder_pair.py 2_jackson_0.wav two two
 
 같은 시드와 영어 입력을 유지했다. 실제 등록 벡터 둘의 코사인 유사도는 0.9479였고, 두 파형은 길이부터 달랐다. 같은 사람도 다른 문장을 읽어 얻은 유한한 녹음 두 개에서 완전히 같은 조건을 얻지는 못했다. 세 실행에서 `measured.wav`의 바이트는 모두 같았다. 실제 녹음에서 추출한 Mel을 보코더에 넣는 경로에는 등록 벡터가 관여하지 않기 때문이다. 조건을 바꿨는데 이 파일까지 달라졌다면 입력 원음, 특징 추출, 보코더 또는 실행 환경도 바뀌었는지 먼저 확인한다.
 
+### 같은 요청을 두 등록 음성으로 만들면
+
+사용자가 “컵 두 개를 원한다”는 새 문장을 만든다고 하자. 보관해 둔 녹음에는 그 문장이 없다. 입력 문장을 정확히 읽는가, 등록한 음성과 얼마나 비슷한가, 사용자가 이 음성을 택하는가는 각각 다른 질문이다. 첫 둘에는 기계로 관측할 수 있는 양이 있고 셋째에는 사용자의 응답이 필요하다. 이번에는 앞 실습보다 긴 *i want two cups*로 앞의 두 질문을 실제로 나란히 시험한다.
+
+23장에서 만든 상수 조건 `two-cups/predicted.wav`를 기준으로 둔다. 동일한 텍스트와 모델 버전, 시드, 보코더를 사용하고 이 장에서 만든 화자 벡터만 바꾼다. 두 등록은 같은 사람의 서로 다른 독일어 녹음이다. 참조 화자가 영어 목표 문장을 말한 원음은 이 실험에 없다.
+
+```sh
+uv run --locked --group asr python tools/vocoder_pair.py 2_jackson_0.wav "i want two cups" cups-first --speaker-vector voice-1.npy
+uv run --locked --group asr python tools/vocoder_pair.py 2_jackson_0.wav "i want two cups" cups-second --speaker-vector voice-2.npy
+```
+
+세 WAV를 23장의 받아쓰기 도구로 비교한다. 첫 번째 등록과 두 번째 등록을 사용한 파형은 길이가 16,384표본으로 같지만 정수 PCM을 대조하면 16,359표본이 서로 다르다. 그럼에도 두 인식기는 등록 조건 두 개에서 모두 네 단어를 맞혔다. 즉, 이 경우에는 파형이 달라졌는데도 인식 문장은 보존됐다.
+
+| 합성 조건 | 16 kHz 길이 | Zipformer의 단어 편집 수 / 4 | Whisper의 단어 편집 수 / 4 |
+|---|---:|---:|---:|
+| 23장의 상수 벡터 | 0.896초 | 2 | 0 |
+| 첫 등록 녹음에서 얻은 벡터 | 1.024초 | 0 | 0 |
+| 둘째 등록 녹음에서 얻은 벡터 | 1.024초 | 0 | 0 |
+
+표에서 0은 요청한 영어 네 단어에 대해 해당 인식기의 전사가 일치했다는 뜻이다. 모두 맞힌 두 음성 중 어느 쪽이 더 본인 목소리처럼 들릴까? 이번에는 21장의 WavLM 화자 검증기를 연다. 각 등록 **원음**과 각 합성 WAV를 이 검증기에 따로 넣고 단위 벡터로 정규화한 다음 내적을 구한다. 합성기에 넘긴 512차원 SpeechBrain 조건 벡터와 검증기가 새로 추출한 WavLM 벡터 사이의 내적은 계산하지 않는다. 서로 다른 학습에서 정한 좌표이기 때문이다.
+
+```python
+from pathlib import Path
+import sys
+import torch
+
+sys.path.insert(0, "tools")
+from speaker_pairs import load_encoder, normalized_embedding, signal
+
+files = ["enrollment-1.wav", "enrollment-2.wav", "two-cups/predicted.wav",
+         "cups-first/predicted.wav", "cups-second/predicted.wav"]
+torch.set_num_threads(2)
+with torch.inference_mode():
+    front, verifier = load_encoder()
+    vectors = torch.cat([normalized_embedding(signal(Path(p)), front, verifier)
+                         for p in files])
+    print(vectors[:2] @ vectors[2:].T)
+```
+
+| 검증 기준 원음 | 상수 조건 출력 | 첫 등록 조건 출력 | 둘째 등록 조건 출력 |
+|---|---:|---:|---:|
+| 첫 등록 원음 | 0.6640 | 0.7419 | 0.7387 |
+| 둘째 등록 원음 | 0.7670 | 0.8819 | 0.8686 |
+
+둘째 원음을 기준으로 읽어 보자. 그 원음에서 직접 얻은 조건으로 만든 합성음의 값은 0.8686인데, **첫째** 원음에서 얻은 조건으로 만든 합성음은 0.8819다. 등록 파일을 그대로 조건 추출에 사용해도 별도의 검증기에서 자기 조건이 반드시 1등이 되는 것은 아니다. 두 원음은 같은 사람에게서 왔고, 참조는 독일어, 생성한 문장은 영어이며, 측정에 사용한 발화 수도 적다. 이 작은 차이를 근거로 등록 파일 하나를 자동 폐기하거나 사용자의 선택을 대신할 수 없다. [등록 원음 해시와 측정 결과](https://github.com/wp230/speech-ai-engineering/blob/main/experiments/voice-condition.json)
+
+**시연 기록** 받아쓰기의 단어 편집 수, 비교에 사용한 원음 이름, 화자 검증 점수를 각각 적는다. 그다음 편집기에서 두 출력을 순서를 가린 채 들어 보고 사용할 쪽을 선택한다. 참여자가 아직 없다면 마지막 항목은 관측 대기로 둔다. 기계 점수는 어떤 두 출력을 사람에게 들려줬는지 추적하는 자료로도 쓸 수 있다.
+
 ### 무엇을 들려줄지 고르고 등록을 지우기
 
 30장의 로컬 화면에서 **합성 결과 두 개 비교하기**를 연다. 조건 1에는 `two-first/predicted.wav`, 조건 2에는 `two-second/predicted.wav`를 고른다. ‘순서 섞어 듣기’를 누르면 어떤 등록 조건인지 표시하지 않고 A와 B를 재생할 수 있다. 들린 차이를 적고 다시 사용할 출력 하나 또는 ‘판단 보류’를 고른 뒤 ‘조건 확인’을 누른다. 파일 이름이 둘 다 같아도 조건 번호로 어느 등록에서 왔는지 대조할 수 있다. ‘비교 지우기’는 이번 청취 메모와 브라우저에서 연 오디오 참조를 비운다.

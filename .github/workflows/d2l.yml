@@ -194,6 +194,33 @@ jobs:
           np.testing.assert_allclose(manual_filterbank(wave), native, atol=.001, rtol=0)
           PY
 
+      - name: Recompute reference-word scores for synthesized messages
+        run: |
+          python - <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          from text_scoring import error_count
+          def words(text):
+              return re.findall(r"[a-z]+(?:'[a-z]+)?|[0-9]+", text.casefold())
+          def check(row):
+              ref = words(row["reference"])
+              assert len(ref) == row["reference_words"]
+              assert row["word_edits"] == {name:error_count(ref, words(text)) for name,text in row["transcripts"].items()}
+          rows = json.loads(Path("experiments/tts-readback.json").read_text())["utterances"]
+          for row in rows:
+              check(row)
+          assert [row["samples_16k"] for row in rows[2:]] == [8192, 15360, 14336]
+          assert [sum(row["word_edits"][k] for row in rows[2:]) for k in ("zipformer","whisper")] == [6, 5]
+          other = json.loads(Path("experiments/voice-condition.json").read_text())
+          comparison = other["readback"]
+          for row in comparison:
+              check(row)
+          assert comparison[0]["wav_sha256"] == rows[-1]["wav_sha256"]
+          assert len({row["wav_sha256"] for row in comparison}) == 3
+          assert [r["samples_16k"] for r in comparison] == [14336, 16384, 16384]
+          assert all(r["word_edits"] == {"zipformer":0,"whisper":0} for r in comparison[1:])
+          PY
       - name: Check serving measurements
         run: python tools/check_serving_experiments.py
       - name: Check vowel likelihoods on held-out speakers
