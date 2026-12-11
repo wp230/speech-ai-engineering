@@ -48,6 +48,32 @@ jobs:
               effective_snr = 10 * np.log10(np.sum(signals[speech]**2) / np.sum(noise**2))
               assert abs(effective_snr - 10) < .01
           PY
+      - name: Rescore archived Korean transcripts
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          from fleurs_example import EXAMPLES
+          from text_scoring import error_count, normalized
+          report = json.loads(Path("experiments/room-asr.json").read_text(encoding="utf-8"))
+          rows = report["utterances"]
+          assert [(u["id"], u["download_sha256"]) for u in rows] == EXAMPLES
+          expected = {"dry": [106,111,99], "room": [218,170,176],
+                      "noise": [141,157,186], "both": [275,341,247]}
+          assert sum(u["reference_characters"] for u in rows) == 353
+          totals = {name: [0,0,0] for name in expected}
+          for u in rows:
+              reference = normalized(u["reference"])
+              assert len(reference) == u["reference_characters"]
+              assert set(u["conditions"]) == set(expected)
+              for name, result in u["conditions"].items():
+                  for j, key in enumerate(("ctc", "beam_1", "beam_3")):
+                      edits = error_count(reference, normalized(result["hypotheses"][key]))
+                      assert edits == result["edits"][key]
+                      totals[name][j] += edits
+          assert totals == expected
+          PY
       - name: Check rendered experiments
         run: |
           python tools/check_book.py --html _build/html

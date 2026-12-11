@@ -192,7 +192,7 @@ print("bands", bands, "retained", len(first_coords[:13]),
 uv run --locked python tools/room_conditions.py example-ko.wav rooms --snr-db 10
 ```
 
-서론에서 만든 `example-ko.wav` 또는 독자의 문장 경로를 첫 인수에 넣고 새 폴더 이름을 두 번째에 준다. 기본 음성 실습 환경으로 실행할 수 있다. 네 WAV는 같은 시점에서 시작해 같은 수의 표본으로 끝난다. `conditions.json`에는 입력 해시, 표본 수, 꼬리의 에너지 비율이 있고 `conditions.png`에는 해당 파일로 만든 그림이 있다. 배경 원본의 길이는 5초다. 그보다 긴 문장에서는 같은 배경을 처음부터 반복하므로 반복 경계에서 생긴 변화와 실제 환경의 변화를 구분해야 한다.
+서론에서 만든 `example-ko.wav` 또는 독자의 문장 경로를 첫 인수에 넣고 새 폴더 이름을 두 번째에 준다. 기본 음성 실습 환경으로 실행할 수 있다. 네 WAV는 같은 시점에서 시작해 같은 수의 표본으로 끝난다. `conditions.json`에는 입력 해시, 표본 수, 꼬리의 에너지 비율이 있다. `snr_db`는 요청한 값이고 `pcm16_snr_db`는 저장한 정수에서 각 배경을 다시 빼서 구한 값이다. 너무 작은 소리가 양자화로 사라져 유한한 비를 구할 수 없으면 해당 측정값은 `null`이다. `conditions.png`에는 해당 파일로 만든 그림이 있다. 배경 원본의 길이는 5초다. 그보다 긴 문장에서는 같은 배경을 처음부터 반복하므로 반복 경계에서 생긴 변화와 실제 환경의 변화를 구분해야 한다.
 
 ![실측 방 응답과 같은 한국어 문장 네 조건의 프레임 RMS](figures/fleurs-room-conditions.png)
 

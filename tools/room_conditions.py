@@ -96,10 +96,18 @@ def main():
     impulse = load_asset("impulse")[8080:10400]
     noise = load_asset("babb")
     versions, info = prepare_conditions(dry, impulse, noise, args.snr_db)
+    codes = {name: np.rint(signal * 32768).astype(np.int16)
+             for name, signal in versions.items()}
+    info["pcm16_snr_db"] = {}
+    for speech, mixture in [("dry", "noise"), ("room", "both")]:
+        signal = codes[speech].astype(np.float64)
+        actual_noise = codes[mixture].astype(np.float64) - signal
+        signal_rms, noise_rms = rms(signal), rms(actual_noise)
+        measured = 20 * np.log10(signal_rms / noise_rms) if min(signal_rms, noise_rms) > 0 else None
+        info["pcm16_snr_db"][mixture] = measured
     args.output.mkdir(parents=True, exist_ok=False)
-    for name, signal in versions.items():
-        codes = np.rint(signal * 32768).astype(np.int16)
-        sf.write(args.output / f"{name}.wav", codes, RATE, subtype="PCM_16")
+    for name, samples16 in codes.items():
+        sf.write(args.output / f"{name}.wav", samples16, RATE, subtype="PCM_16")
     save_comparison(args.output / "conditions.png", impulse, versions)
     info["input_rate"] = rate
     info["input_sha256"] = sha256(args.audio.read_bytes()).hexdigest()

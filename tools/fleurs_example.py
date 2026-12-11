@@ -35,8 +35,11 @@ def main():
     parser.add_argument("output", type=Path, help="New WAV path")
     parser.add_argument("--pcm16", action="store_true",
                         help="Write mono PCM16 for the waveform and browser labs")
+    example_ids = [identifier for identifier, _ in EXAMPLES]
+    parser.add_argument("--example-id", type=int, choices=example_ids, default=1648,
+                        help="Pinned Korean validation utterance (default: 1648)")
     args = parser.parse_args()
-    _, reference, wav = next(recordings([1]))
+    _, reference, wav = next(recordings([example_ids.index(args.example_id)]))
     if args.pcm16:
         import numpy as np
         from scipy.io import wavfile
