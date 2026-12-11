@@ -21,9 +21,11 @@
 14장 인코더와 토큰 <encoder>
 15장 실제 인식기 비교 <recognizers>
 16장 적응 학습과 CER <cer>
+17장 음성 구간과 정렬 <align>
 20장 발화 속도 <rate>
 28장 서비스 지연 <latency>
 ```
+
 
 
 
