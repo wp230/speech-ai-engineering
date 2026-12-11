@@ -13,9 +13,11 @@ fieldset {margin:0 0 1em;padding:1em;border:1px solid #d5dce1} label {display:bl
 <main><h1>내 문장 전달하기</h1>
 <fieldset><legend>원음</legend>
 <label>녹음 파일 선택 (모노 16비트 WAV, 최대 30초) <input type="file" id="file" accept=".wav,audio/wav"></label>
+<label><input id="liveMode" type="checkbox"> 녹음 중 중간 전사 보기 (최대 15초)</label>
 <button id="record">녹음 시작</button> <button id="finish" disabled>녹음 끝내기</button>
 <audio id="audio" controls></audio><a id="download" download="my-sentence.wav" hidden>원음 WAV 저장</a> <button id="recognize" disabled>전사하기</button></fieldset>
 <p id="status" role="status"></p>
+<output id="partial" aria-label="중간 전사"></output>
 <h2>원음 분석</h2><output id="metrics">녹음을 선택하세요.</output>
 <p>모델이 들은 문장</p><output id="original"></output>
 <h2>상대에게 전달할 문장</h2>
@@ -49,6 +51,41 @@ fieldset {margin:0 0 1em;padding:1em;border:1px solid #d5dce1} label {display:bl
 <button id="saveSession">현재 측정 기록</button>
 <ol id="sessions"></ol>
 </main>
+<script id="pcmProcessor" type="text/plain">
+class CapturePCM extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.block = new Int16Array(320);
+    this.used = 0;
+    this.count = 0;
+    this.done = false;
+    this.port.onmessage = () => this.finish();
+  }
+  flush() {
+    if (!this.used) return;
+    const data = this.block.slice(0, this.used);
+    this.port.postMessage(data.buffer, [data.buffer]);
+    this.used = 0;
+  }
+  finish() {
+    if (this.done) return;
+    this.done = true;
+    this.flush();
+    this.port.postMessage("end");
+  }
+  process(inputs) {
+    if (this.done) return false;
+    for (const x of inputs[0][0] || []) {
+      this.block[this.used++] = Math.max(-32768, Math.min(32767, Math.round(x*32768)));
+      this.count++;
+      if (this.used === this.block.length) this.flush();
+      if (this.count === 240000) { this.finish(); return false; }
+    }
+    return true;
+  }
+}
+registerProcessor("capture-pcm", CapturePCM);
+</script>
 <script>
 const get = id => document.getElementById(id);
 let currentUrl = null;
@@ -60,7 +97,7 @@ const canSpeak = "speechSynthesis" in window;
 function updateSpeak() { get("speak").disabled = !canSpeak || !get("message").value.trim(); }
 get("message").oninput = () => { revision++; updateSpeak(); };
 get("stop").onclick = () => { if (canSpeak) speechSynthesis.cancel(); };
-function selectFile(file) {
+function selectFile(file, keepDraft = false) {
   selected = file;
   measurement=null; get("consent").checked=false;
   version++;
@@ -78,7 +115,8 @@ function selectFile(file) {
   get("original").textContent = "";
   get("metrics").textContent = file ? "전사 후 측정값을 확인할 수 있습니다." : "녹음을 선택하세요.";
   get("status").textContent = "";
-  get("message").value = ""; updateSpeak();
+  if (!keepDraft) get("message").value = "";
+  get("partial").textContent = ""; updateSpeak();
 };
 get("file").onchange = () => selectFile(get("file").files[0]);
 let recorder, timer;
@@ -99,8 +137,113 @@ function monoWav(buffer) {
   }
   return new Blob([bytes],{type:"audio/wav"});
 }
+let stopLive = null;
+async function recordLive() {
+  const partial = get("partial"), status = get("status");
+  const rate = 16000, chunks = [];
+  let total = 0, squaredSum = 0, peak = 0;
+  let microphone, ctx, node, source, socket, timeout, recordingDeadline;
+  let captured = false, final = null;
+  const draftAtStart = revision;
+  get("record").disabled = get("file").disabled = get("liveMode").disabled = true;
+  status.textContent = "스트리밍 서버에 연결 중입니다.";
+  function preserveCapture() {
+    if (captured || !total) return;
+    captured = true;
+    const buffer = ctx.createBuffer(1, total, rate);
+    const channel = buffer.getChannelData(0);
+    let offset = 0;
+    for (const chunk of chunks) {
+      for (const value of chunk) channel[offset++] = value / 32768;
+    }
+    get("file").value = "";
+    selectFile(monoWav(buffer), true);
+    get("recognize").disabled = true;
+    measurement = {duration:total/rate, sample_rate:rate, rms:Math.sqrt(squaredSum/total), peak};
+    get("metrics").textContent = measurement.duration.toFixed(3) + "초, 16000 Hz, RMS " +
+      measurement.rms.toFixed(4) + ", 피크 " + peak.toFixed(4);
+  }
+  try {
+    ctx = new AudioContext({sampleRate:rate});
+    const port = Number(location.port) + 1;
+    socket = new WebSocket("ws://127.0.0.1:" + port);
+    await new Promise((resolve, reject) => {
+      socket.onopen = resolve;
+      socket.onerror = () => reject(Error(port + "번 포트에서 25장 스트리밍 서버를 실행하세요."));
+    });
+    microphone = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1}});
+    const module = new Blob([get("pcmProcessor").textContent], {type:"text/javascript"});
+    const url = URL.createObjectURL(module);
+    try { await ctx.audioWorklet.addModule(url); } finally { URL.revokeObjectURL(url); }
+    source = ctx.createMediaStreamSource(microphone);
+    node = new AudioWorkletNode(ctx, "capture-pcm", {channelCount:1, channelCountMode:"explicit"});
+    await ctx.resume();
+    if (socket.readyState !== WebSocket.OPEN) throw Error("녹음 시작 전에 스트리밍 연결이 닫혔습니다.");
+    selectFile(null, true);
+    const receiveFinal = new Promise((resolve, reject) => {
+      socket.onclose = () => reject(Error("최종 전사 전에 연결이 닫혔습니다."));
+      socket.onerror = () => reject(Error("스트리밍 연결을 확인하세요."));
+      socket.onmessage = event => {
+        const update = JSON.parse(event.data);
+        if (update.kind === "partial") partial.textContent = update.text;
+        if (update.kind === "final") resolve(update);
+      };
+      node.port.onmessage = event => {
+        if (event.data === "end") {
+          clearTimeout(recordingDeadline);
+          get("finish").disabled = true;
+          microphone.getTracks().forEach(track => track.stop());
+          source.disconnect();
+          preserveCapture();
+          if (!total) { reject(Error("녹음된 표본이 없습니다.")); return; }
+          if (socket.readyState !== WebSocket.OPEN) { reject(Error("스트리밍 연결이 닫혔습니다.")); return; }
+          socket.send("end");
+          status.textContent = "최종 전사를 기다리는 중입니다.";
+          timeout = setTimeout(() => reject(Error("최종 전사 대기 시간이 지났습니다.")), 120000);
+        } else {
+          const chunk = new Int16Array(event.data);
+          chunks.push(chunk);
+          total += chunk.length;
+          for (const value of chunk) {
+            const x = value / 32768;
+            squaredSum += x*x; peak = Math.max(peak, Math.abs(x));
+          }
+          if (socket.readyState === WebSocket.OPEN) socket.send(chunk);
+        }
+      };
+    });
+    stopLive = () => { get("finish").disabled = true; node.port.postMessage("stop"); };
+    get("finish").disabled = false;
+    status.textContent = "녹음 중입니다. 중간 전사는 갱신됩니다.";
+    microphone.getAudioTracks()[0].onended = stopLive;
+    recordingDeadline = setTimeout(stopLive, 16000);
+    source.connect(node).connect(ctx.destination);
+    final = await receiveFinal;
+    if (!captured || final.samples !== total) throw Error("보낸 표본 수와 최종 응답이 다릅니다.");
+    get("original").textContent = final.text;
+    if (revision === draftAtStart && !get("message").value.trim()) get("message").value = final.text;
+    partial.textContent = "";
+    updateSpeak();
+    status.textContent = "최종 전사가 도착했습니다. 전달할 문장을 확인하세요.";
+  } catch (error) {
+    preserveCapture();
+    status.textContent = error.message;
+  } finally {
+    clearTimeout(timeout);
+    clearTimeout(recordingDeadline);
+    stopLive = null;
+    if (node) { node.port.onmessage = null; node.disconnect(); }
+    microphone?.getTracks().forEach(track => track.stop());
+    if (socket) socket.close();
+    if (ctx) await ctx.close();
+    get("finish").disabled = true;
+    get("recognize").disabled = !selected;
+    get("record").disabled = get("file").disabled = get("liveMode").disabled = false;
+  }
+}
 get("record").disabled = !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder;
 get("record").onclick = async () => {
+  if (get("liveMode").checked) { await recordLive(); return; }
   let stream;
   get("record").disabled=true; get("file").disabled=true;
   try {
@@ -135,7 +278,10 @@ get("record").onclick = async () => {
     get("status").textContent="마이크를 열 수 없습니다. 권한을 확인하거나 WAV 파일을 선택하세요.";
   }
 };
-get("finish").onclick=()=>{ if(recorder?.state==="recording") recorder.stop(); };
+get("finish").onclick=()=>{
+  if (stopLive) stopLive();
+  else if (recorder?.state === "recording") recorder.stop();
+};
 get("recognize").onclick = async () => {
   const request = ++version, edit = revision;
   get("recognize").disabled = true;
