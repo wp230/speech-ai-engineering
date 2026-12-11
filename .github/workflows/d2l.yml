@@ -1,0 +1,21 @@
+name: D2L HTML
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  book:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+      - run: sudo apt-get update -qq && sudo apt-get install -y pandoc
+      - run: uv run --locked --group d2l d2lbook build html
+      - name: Check rendered experiments
+        run: |
+          test -s _build/html/index.html
+          test -s _build/html/fft.html
+          grep -q '0.792' _build/html/ctc.html
+          grep -q '4.29 syll/s' _build/html/rate.html
+          test -n "$(find _build/html/_images -name '*.png' -print -quit)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: speech-ai-d2l-html
+          path: _build/html
