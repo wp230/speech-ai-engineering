@@ -1,0 +1,50 @@
+/*
+ * Sphinx adaptation of the smolix/d2l-neu theme by its contributors.
+ * Upstream revision e1227f2b2fae26199e33f27219bfd80589c918c5
+ * https://github.com/smolix/d2l-neu/blob/e1227f2b2fae26199e33f27219bfd80589c918c5/_d2l-theme.scss
+ * Theme adaptation licensed under CC BY-SA 4.0.
+ * https://creativecommons.org/licenses/by-sa/4.0/
+ */
+:root {
+  --book-font: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+  --book-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+.mdl-layout { font-family: var(--book-font); color: #3a4049; }
+.mdl-layout .mdl-layout__header { background: #2196f3; box-shadow: none; color: white; }
+.mdl-layout__header .mdl-layout__header-row { height: 52px; }
+.mdl-layout__header .header-links:has(nav:empty),
+.mdl-layout__header .header-links:not(:has(a)) { display: none; }
+.mdl-layout .mdl-layout__drawer { background: white; border-color: #e7e9ec; }
+.globaltoc a.reference.current { color: #1976d2; border-left: 3px solid #2196f3; }
+@media (min-width: 1025px) {
+  .mdl-layout--fixed-drawer > .mdl-layout__drawer { width: 280px; }
+  .mdl-layout--fixed-drawer > .mdl-layout__content { margin-left: 280px; }
+  .mdl-layout--fixed-drawer > .mdl-layout__header { margin-left: 280px; width: calc(100% - 280px); }
+}
+.document .page-content {
+  box-sizing: border-box; width: 100%; max-width: 1100px; margin-inline: auto;
+  padding: 24px clamp(16px, 3vw, 32px) 64px; font-family: var(--book-font);
+  word-break: keep-all; overflow-wrap: anywhere; color: #3a4049;
+}
+.page-content p, .page-content li { font: 400 15px/1.65 var(--book-font); }
+.page-content h1, .page-content h2, .page-content h3 {
+  font-family: var(--book-font); font-weight: 600; color: #15181c; line-height: 1.25;
+}
+.page-content h1 { font-size: 34px; border-bottom: 2px solid #bbdefb; padding-bottom: .3rem; }
+.page-content h2 { font-size: 24px; margin-top: 1.6em; }
+.page-content h3 { font-size: 19px; }
+.page-content a { color: #1976d2; }
+.page-content a:hover { color: #2196f3; }
+.page-content table { width: 100%; border-collapse: collapse; }
+.page-content th, .page-content td { padding: 8px 12px; border-bottom: 1px solid #e7e9ec; }
+.page-content th { background: #f8f9fb; }
+.page-content td p, .page-content th p { margin: 0; }
+.page-content .highlight { overflow: auto; background: #f5f7fa; border-left: 3px solid #bbdefb; border-radius: 0 4px 4px 0; }
+.page-content .highlight pre { padding: 12px 16px; margin: 0; background: transparent; }
+.page-content pre, .page-content code { font: 400 12.5px/1.6 var(--book-mono); }
+.page-content .output pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.page-content img { max-width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .document .page-content { padding: 16px 14px 40px; }
+  .page-content h1 { font-size: 28px; }
+}

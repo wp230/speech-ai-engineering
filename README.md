@@ -33,3 +33,5 @@ uv run --locked quarto render
 
 웹 검토본은 `_book/index.html`, 인쇄 검토본은 같은 폴더의 PDF다. 예측값을 바꿔 검산하려면 해당 장의 실행 셀을 수정하고 다시 렌더한다. 실험은 합성 데이터로 수행했다. 외부 독자의 독립 검토와 재활 전문가 감수는 대기 중이다.
 
+
+웹 교재의 기본 CSS는 [smolix/d2l-neu의 원본](https://github.com/smolix/d2l-neu/blob/e1227f2b2fae26199e33f27219bfd80589c918c5/_d2l-style.css)을 사용한다. speech-book.css는 같은 프로젝트의 Quarto 테마를 Sphinx 구조에 맞게 옮긴 파일이다. 두 스타일의 출처는 smolix/d2l-neu 기여자이며 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따른다.
