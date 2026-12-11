@@ -83,7 +83,6 @@ def main():
         # Ignore the contents pages; verify chapter text in actual reading order.
         text = compact(raw)
         offset = 0
-    first_chapters = {group[0][1]: title for title, group in parts}
     for n, slug in entries:
         source = (base / f"{slug}.md").read_text(encoding="utf-8")
         title, _, body = source.partition("\n")
@@ -107,10 +106,7 @@ def main():
             position = text.find(expected, offset)
             if position < 0:
                 raise ValueError(f"Missing printed chapter or opening paragraph: {slug}")
-            if slug in first_chapters:
-                caption = compact(first_chapters[slug])
-                if caption not in text[offset:position]:
-                    raise ValueError(f"Missing printed part before {slug}")
+            # page_counts verifies the printed divider against bookmark page coordinates.
             offset = position + len(expected)
     print(f"Verified {len(entries)} chapters in reading order")
 

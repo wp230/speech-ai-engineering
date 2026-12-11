@@ -1,0 +1,105 @@
+{
+  "source_sha256": "2b8e926dd133ef825076b8f06dfb2e92f32df366a0907ba8c1c67f08f8abc1ad",
+  "rate": 22050,
+  "speed": "5/4",
+  "common_gain": 1.0,
+  "n_fft": 1024,
+  "hop": 256,
+  "variants": {
+    "original": {
+      "samples": 37302,
+      "center_s": 0.349,
+      "status": "measured",
+      "spectral_hz": 175.0,
+      "strongest_lag": 134,
+      "strongest_score": 0.8723231148716677,
+      "strongest_hz": 164.55223880597015,
+      "early_lag": 134,
+      "early_score": 0.8723231148716677,
+      "early_hz": 164.55223880597015,
+      "wav_sha256": "2b8e926dd133ef825076b8f06dfb2e92f32df366a0907ba8c1c67f08f8abc1ad",
+      "asr": {
+        "sample_rate": 16000,
+        "duration": 1.69175,
+        "ctc": {
+          "frames": 84,
+          "text": "집에 사고국물 끓리는"
+        },
+        "whisper": {
+          "beam_1": "집에 사고 올 공물를 끓이는",
+          "beam_3": "집에 사고 올 공물를 끓이는"
+        },
+        "reference_characters": 9,
+        "edits": {
+          "ctc": 2,
+          "beam_1": 4,
+          "beam_3": 4
+        }
+      }
+    },
+    "playback": {
+      "samples": 29842,
+      "center_s": 0.2792,
+      "status": "measured",
+      "spectral_hz": 200.0,
+      "strongest_lag": 107,
+      "strongest_score": 0.8245519467874786,
+      "strongest_hz": 206.07476635514018,
+      "early_lag": 107,
+      "early_score": 0.8245519467874786,
+      "early_hz": 206.07476635514018,
+      "wav_sha256": "70a0b30653c576dda383fda77c929db45f052285087c39063f047ce5d7dcbbc7",
+      "asr": {
+        "sample_rate": 16000,
+        "duration": 1.3534375,
+        "ctc": {
+          "frames": 67,
+          "text": "집에 사골공우 끓리는"
+        },
+        "whisper": {
+          "beam_1": "집에 사고을 공무여 끓이는",
+          "beam_3": "집에서 사골 공무여 끓이는"
+        },
+        "reference_characters": 9,
+        "edits": {
+          "ctc": 3,
+          "beam_1": 5,
+          "beam_3": 4
+        }
+      }
+    },
+    "stretch": {
+      "samples": 29842,
+      "center_s": 0.2792,
+      "status": "measured",
+      "spectral_hz": 500.0,
+      "strongest_lag": 135,
+      "strongest_score": 0.7824386700748701,
+      "strongest_hz": 163.33333333333334,
+      "early_lag": 135,
+      "early_score": 0.7824386700748701,
+      "early_hz": 163.33333333333334,
+      "wav_sha256": "ed29f96876e39a1843325b3111b8bb1c88d9d39f9c9419027c67a75a1abbe314",
+      "asr": {
+        "sample_rate": 16000,
+        "duration": 1.3534375,
+        "ctc": {
+          "frames": 67,
+          "text": "쯤에 사고공원 그리는"
+        },
+        "whisper": {
+          "beam_1": "왜 사거리고 그러는...",
+          "beam_3": "지금 사거리 공물를 그리는."
+        },
+        "reference_characters": 9,
+        "edits": {
+          "ctc": 6,
+          "beam_1": 7,
+          "beam_3": 8
+        }
+      }
+    }
+  },
+  "source": "Seoul Corpus s13m26m5",
+  "reference": "집에 사골 국물 끓이는"
+}

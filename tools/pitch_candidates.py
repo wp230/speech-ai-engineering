@@ -42,8 +42,8 @@ def measure(samples, rate, center, window_ms, interval=None):
     peaks = peaks[(peaks >= math.ceil(rate/500)) & (peaks <= math.floor(rate/60))]
     if not len(peaks):
         return {"status": "no local peak"}
-    strongest = peaks[np.argmax(scores[peaks])]
-    early = peaks[scores[peaks] >= scores[strongest] - .03][0]
+    strongest = int(peaks[np.argmax(scores[peaks])])
+    early = int(peaks[scores[peaks] >= scores[strongest] - .03][0])
     magnitude = abs(np.fft.rfft(frame * np.hanning(len(frame))))
     peak_bin = 1 + np.argmax(magnitude[1:])
     return dict(status="measured", spectral_hz=peak_bin*rate/len(frame),

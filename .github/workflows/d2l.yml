@@ -200,6 +200,39 @@ jobs:
               "other_seen": (50,190,94,10,0), "other_held": (50,210,142,28,2),
               "korean": (5,353,104,98,0)}
           PY
+      - name: Check pitch and timing under two speed changes
+        run: |
+          PYTHONPATH=tools uv run --locked --group d2l python - <<'PY'
+          import json
+          from pathlib import Path
+          from fractions import Fraction
+          import numpy as np
+          from change_speed import transform
+          from pitch_candidates import measure
+          from text_scoring import error_count, normalized
+          tone = .2 * np.sin(2*np.pi*200*np.arange(16000)/16000)
+          for speed, size, pitch in [(Fraction(5,4), 12800, 250), (Fraction(4,5), 20000, 160)]:
+              out = transform(tone, speed)
+              for name, expected in [("playback", pitch), ("stretch", 200)]:
+                  assert out[name].shape == (size,)
+                  assert measure(out[name], 16000, .5/float(speed), 40)["early_hz"] == expected
+          impulse = np.zeros(16000)
+          impulse[8000] = .8
+          out = transform(impulse, Fraction(5,4))
+          assert [abs(out[key]).argmax() for key in ("playback","stretch")] == [6400,6656]
+          data = json.loads(Path("experiments/seoul-speed.json").read_text(encoding="utf-8"))
+          reference = normalized(data["reference"])
+          expected = [("original", 37302, 134, 84, [2,4,4]), ("playback", 29842, 107, 67, [3,5,4]),
+                      ("stretch", 29842, 135, 67, [6,7,8])]
+          for name, samples, lag, frames, edits in expected:
+              row = data["variants"][name]
+              asr = row["asr"]
+              assert (row["samples"], row["early_lag"], asr["ctc"]["frames"]) == (samples,lag,frames)
+              assert len(reference) == asr["reference_characters"] == 9
+              hypotheses = {"ctc": asr["ctc"]["text"], **asr["whisper"]}
+              scores = {key: error_count(reference, normalized(text)) for key, text in hypotheses.items()}
+              assert scores == asr["edits"] == dict(zip(("ctc","beam_1","beam_3"), edits))
+          PY
       - name: Check rendered experiments
         run: |
           python tools/check_book.py --html _build/html
