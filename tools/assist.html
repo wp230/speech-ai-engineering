@@ -21,13 +21,24 @@ fieldset {margin:0 0 1em;padding:1em;border:1px solid #d5dce1} label {display:bl
 <h2>상대에게 전달할 문장</h2>
 <label for="message">직접 입력하거나 인식 결과를 고치세요.</label>
 <textarea id="message" rows="2"></textarea>
+<label for="voice">읽기 음성</label><select id="voice"><option value="">기기 기본 음성</option></select>
 <button id="speak" disabled>이 문장 읽어 주기</button>
 <button id="stop">읽기 중지</button>
+<h2>녹음한 문장 보관</h2>
+<label>문장 이름 <input id="clipName"></label>
+<label><input type="checkbox" id="consent"> 이 원음을 이 창에서 다시 사용할 수 있도록 보관합니다.</label>
+<button id="saveClip">현재 원음 보관</button>
+<ul id="clips"></ul>
+<h2>세션 비교</h2>
+<label>과제와 녹음 조건 <input id="condition" placeholder="예: 같은 문장 읽기, 책상 마이크"></label>
+<button id="saveSession">현재 측정 기록</button>
+<ol id="sessions"></ol>
 </main>
 <script>
 const get = id => document.getElementById(id);
 let currentUrl = null;
 let selected = null;
+let measurement=null;
 let version = 0;
 let revision = 0;
 const canSpeak = "speechSynthesis" in window;
@@ -36,6 +47,7 @@ get("message").oninput = () => { revision++; updateSpeak(); };
 get("stop").onclick = () => { if (canSpeak) speechSynthesis.cancel(); };
 function selectFile(file) {
   selected = file;
+  measurement=null; get("consent").checked=false;
   version++;
   if (canSpeak) speechSynthesis.cancel();
   if (currentUrl) URL.revokeObjectURL(currentUrl);
@@ -118,6 +130,7 @@ get("recognize").onclick = async () => {
     const data = await response.json();
     if (request !== version) return;
     if (!response.ok) throw Error(data.error || "전사에 실패했습니다.");
+    measurement=data;
     get("original").textContent = data.text;
     get("metrics").textContent = data.duration.toFixed(3)+"초, "+data.sample_rate+" Hz, RMS "+data.rms.toFixed(4)+", 피크 "+data.peak.toFixed(4);
     if (revision === edit && !get("message").value.trim()) get("message").value = data.text;
@@ -133,10 +146,53 @@ get("speak").onclick = () => {
   speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(get("message").value.trim());
   utterance.lang = "ko-KR";
+  const voice=speechSynthesis.getVoices().find(v=>v.voiceURI===get("voice").value);
+  if(voice) { utterance.voice=voice; utterance.lang=voice.lang; }
   utterance.onerror = () => { get("status").textContent = "음성 출력에 실패했습니다. 기기의 한국어 음성을 확인하세요."; };
   speechSynthesis.speak(utterance);
 };
+function refreshVoices(){
+  const select=get("voice"), old=select.value;
+  select.replaceChildren(new Option("기기 기본 음성",""));
+  for(const v of speechSynthesis.getVoices()) select.add(new Option(v.name+" ("+v.lang+")",v.voiceURI));
+  if([...select.options].some(o=>o.value===old)) select.value=old;
+}
+if(canSpeak){refreshVoices();speechSynthesis.addEventListener("voiceschanged",refreshVoices);}
+function appendClip(list, label, blob){
+  const li=document.createElement("li"), url=URL.createObjectURL(blob);
+  const audio=document.createElement("audio"), remove=document.createElement("button");
+  li.append(document.createTextNode(label));
+  audio.controls=true; audio.src=url; remove.textContent="삭제";
+  remove.onclick=()=>{audio.pause();audio.removeAttribute("src");audio.load();URL.revokeObjectURL(url);li.remove();refreshComparisons();};
+  li.append(audio,remove);list.append(li);
+  return li;
+}
+function refreshComparisons(){
+  let previous=null;
+  for(const row of get("sessions").children){
+    row.querySelector("small").textContent=previous!==null && previous!==row.dataset.condition
+      ? " / 직전 기록과 조건이 달라 비교 보류" : "";
+    previous=row.dataset.condition;
+  }
+}
+get("saveClip").onclick=()=>{
+  const label=get("clipName").value.trim();
+  if(!selected || !get("consent").checked || !label){
+    get("status").textContent="보관할 원음과 문장 이름, 보관 동의를 확인하세요.";return;
+  }
+  appendClip(get("clips"),label,selected);
+  get("clipName").value="";get("consent").checked=false;
+};
+get("saveSession").onclick=()=>{
+  const condition=get("condition").value.trim();
+  if(!condition || !measurement || !selected){
+    get("status").textContent="전사를 실행하고 과제와 녹음 조건을 입력하세요.";return;
+  }
+  const row=appendClip(get("sessions"),new Date().toLocaleTimeString()+" / "+condition+" / "+
+    measurement.duration.toFixed(3)+"초 / RMS "+measurement.rms.toFixed(4),selected);
+  row.dataset.condition=condition;
+  row.insertBefore(document.createElement("small"),row.querySelector("audio"));
+  refreshComparisons();
+};
 if (!canSpeak) get("status").textContent = "이 브라우저는 합성 음성 출력을 지원하지 않습니다.";
 </script></html>
-
-

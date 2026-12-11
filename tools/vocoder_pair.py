@@ -1,0 +1,46 @@
+"""Resynthesize a recording and synthesize its English text with one vocoder."""
+import argparse
+from math import gcd
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from scipy.signal import resample_poly
+import torch
+from transformers import SpeechT5Processor, SpeechT5ForTextToSpeech, SpeechT5HifiGan
+
+
+@torch.inference_mode()
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("wav", type=Path)
+    parser.add_argument("text", help="English text spoken in the recording")
+    parser.add_argument("output", type=Path, help="New output directory")
+    args = parser.parse_args()
+    torch.manual_seed(11)
+    torch.set_num_threads(2)
+    synth = "microsoft/speecht5_tts"
+    rev = "30fcde30f19b87502b8435427b5f5068e401d5f6"
+    processor = SpeechT5Processor.from_pretrained(synth, revision=rev)
+    model = SpeechT5ForTextToSpeech.from_pretrained(synth, revision=rev).eval()
+    vocoder = SpeechT5HifiGan.from_pretrained("microsoft/speecht5_hifigan",
+        revision="bb6f429406e86a9992357a972c0698b22043307d").eval()
+    data, rate = sf.read(args.wav, dtype="float32", always_2d=True)
+    factor = gcd(rate, 16000)
+    audio = resample_poly(data.mean(axis=1), 16000//factor, rate//factor)
+    measured = processor(audio_target=audio, sampling_rate=16000, return_tensors="pt").input_values[0]
+    tokens = processor(text=args.text, return_tensors="pt").input_ids
+    # Explicitly synthetic condition, not an embedding from a named person.
+    condition = torch.nn.functional.normalize(torch.ones(1, 512))
+    predicted = model.generate_speech(tokens, condition)
+    args.output.mkdir(exist_ok=False, parents=True)
+    for name, mel in [("measured", measured), ("predicted", predicted)]:
+        samples = vocoder(mel).cpu().numpy().reshape(-1)
+        if samples.size == 0 or not np.isfinite(samples).all():
+            raise ValueError("Invalid waveform")
+        sf.write(args.output / f"{name}.wav", np.clip(samples, -1, 1), 16000)
+        print(name, tuple(mel.shape), samples.size, round(samples.size/16000, 3))
+
+
+if __name__ == "__main__":
+    main()

@@ -2,7 +2,7 @@
 
 권현석 저, 디지털 신호처리에서 발화 보조와 재활공학까지
 
-[검토본 내려받기](https://github.com/wp230/speech-ai-engineering/releases/tag/m1-preview)
+[전권 집필 검토본 PDF](https://github.com/wp230/speech-ai-engineering/releases/tag/full-draft-preview) / [M1 시범 절 보관본](https://github.com/wp230/speech-ai-engineering/releases/tag/m1-preview)
 
 [웹 교재 읽기](https://wp230.github.io/speech-ai-engineering/) / [발화 보조 실습](manuscript/aac.md)
 
@@ -37,7 +37,7 @@ uv sync --locked --python 3.11
 uv run --locked python tools/review_pdf.py
 ```
 
-인쇄 검토본은 `_book/speech-ai-engineering.pdf`다. M1 당시의 원고는 m1-preview 태그에 있다. 예측값을 바꿔 검산하려면 해당 장의 실행 셀을 수정하고 다시 렌더한다. 실험은 합성 데이터로 수행했다. 외부 독자의 독립 검토와 재활 전문가 감수는 대기 중이다.
+인쇄 검토본은 `_book/speech-ai-engineering.pdf`다. 실습에서는 손으로 검산할 합성 신호, FSDD의 숫자 발화, FLEURS의 한국어 낭독과 독자가 직접 녹음한 WAV를 사용한다. 15장의 실제 인식기 비교와 30장의 로컬 앱은 `uv run --locked --group asr`로 실행한다. 외부 독자의 독립 검토와 재활 전문가 감수는 대기 중이다.
 
 
 웹 교재의 기본 CSS는 [smolix/d2l-neu의 원본](https://github.com/smolix/d2l-neu/blob/e1227f2b2fae26199e33f27219bfd80589c918c5/_d2l-style.css)을 사용한다. speech-book.css는 같은 프로젝트의 Quarto 테마를 Sphinx 구조에 맞게 옮긴 파일이다. 두 스타일의 출처는 smolix/d2l-neu 기여자이며 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따른다.
