@@ -150,6 +150,18 @@ jobs:
               bounds = np.quantile(dist, [.025, .975], method="inverted_cdf")
               np.testing.assert_allclose(bounds, 100 * np.array(num) / den)
           PY
+      - name: Recalculate the AAC text-entry contrasts from the study tables
+        run: |
+          src=https://raw.githubusercontent.com/TeamGleason/SpeakFaster/fb80a71fe846b03cad48654b76e4ff039aee475f
+          curl --fail --location --retry 3 "$src/data/user_study_paper_data/combined_figure_and_table_data.txt" -o "$RUNNER_TEMP/aac-tables.txt"
+          python tools/aac_typing.py "$RUNNER_TEMP/aac-tables.txt" > "$RUNNER_TEMP/aac-summary.txt"
+          python - "$RUNNER_TEMP/aac-summary.txt" <<'PY'
+          from pathlib import Path
+          import sys
+          rows = Path(sys.argv[1]).read_text().splitlines()
+          assert [float(row.split()[-1]) for row in rows[:3]] == [61.3, 46.37, 28.82]
+          assert [float(row.split("s/word ")[1].split()[0]) for row in rows[3:]] == [16.516, 11.9805, 2.5543, 2.677]
+          PY
       - name: Check serving measurements
         run: python tools/check_serving_experiments.py
       - name: Check vowel likelihoods on held-out speakers
