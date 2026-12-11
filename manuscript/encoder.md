@@ -71,3 +71,74 @@ RNN-T에서 가로 좌표 $t$를 이미 소비한 음향 프레임 수, 세로 �
 이 표는 가능한 이동을 그린 것이다. 실제 디코더에서 어느 길을 남길지는 탐색 폭과 구현의 종료 조건에 따라 달라진다. 한 프레임에서 토큰을 연달아 낼 수 있으므로 실시간 엔진에서는 프레임당 출력 수를 어디에서 제한하는지도 확인한다. 서버가 음향 상태를 유지하면서 이전 요청의 출력 토큰 상태만 초기화하면 중간 문맥이 끊길 수 있다. 25장에서 음성을 청크로 나눌 때 연결과 발화의 경계를 따로 선언하는 이유다.
 
 **연습** 입력을 8000표본으로 줄이고 출력 길이를 먼저 손계산하자. RNN-T 경로에서 첫 프레임에 ‘가’와 ‘나’를 전부 낸 다음 남은 프레임에서는 빈 기호만 내는 경로를 그려 본다. 어느 경로가 실제 녹음에 더 맞는지를 이 좌표표만으로 결정할 수 있을까?
+
+## RNN-T 격자에서 ‘가’의 확률을 손으로 구하기
+
+두 음향 프레임을 보고 토큰 ‘가’ 하나를 내는 작업으로 돌아가자. 가로 좌표 $t$는 이미 소비한 프레임 수, 세로 좌표 $u$는 이미 출력한 목표 토큰 수다. 출발점은 $(0,0)$이고 도착점은 $(2,1)$이다. 매번 오른쪽으로 가면 빈 기호를 내고 한 프레임을 소비한다. 위로 가면 다음 목표 토큰을 내고 같은 음향 프레임에 머문다. 마지막 프레임을 소비한 뒤에는 추가 토큰을 낼 수 없다는 종료 규약을 쓴다. [Graves, Sequence Transduction with Recurrent Neural Networks, 2절](https://arxiv.org/abs/1211.3711)
+
+| 좌표 | 빈 기호의 확률 | ‘가’의 확률 |
+|---|---:|---:|
+| (0, 0) | 0.7 | 0.3 |
+| (0, 1) | 0.4 | 0.6 |
+| (1, 0) | 0.2 | 0.8 |
+| (1, 1) | 0.6 | 0.4 |
+
+같은 프레임 0에서도 토큰을 내기 전과 낸 뒤의 분포가 다르다. $u=1$에서 또 ‘가’를 내면 전사가 ‘가가’가 되므로 그 확률은 목표 ‘가’의 경로 합에 포함되지 않는다. 각 행의 두 확률이 1로 더해진다는 것과 목표에 도달하는 경로의 확률 합이 1이라는 것은 다른 주장이다.
+
+가능한 길을 손으로 두 개 그려 보자. 첫 프레임에서 ‘가’를 내는 길은 위, 오른쪽, 오른쪽이다. 확률은 $0.3\times0.4\times0.6=0.072$다. 첫 프레임을 빈 기호로 지나고 다음 프레임에서 ‘가’를 내는 길은 오른쪽, 위, 오른쪽이며 $0.7\times0.8\times0.6=0.336$이다. ‘가’라는 전사의 확률은 두 경로를 더한 0.408이다.
+
+```{.python .input}
+import numpy as np
+import matplotlib.pyplot as plt
+
+blank_prob = np.array([[.7, .4], [.2, .6]])
+token_prob = 1 - blank_prob
+def transducer_table(blanks, next_tokens):
+    # 열 u는 이미 출력한 목표 토큰 수다. 마지막 열에서는 더 쓰지 않는다.
+    frames, columns = blanks.shape
+    alpha = np.zeros((frames + 1, columns))
+    alpha[0, 0] = 1.
+    for t in range(frames):
+        for u in range(columns):
+            mass = alpha[t, u]
+            alpha[t+1, u] += mass * blanks[t, u]
+            if u + 1 < columns:
+                alpha[t, u+1] += mass * next_tokens[t, u]
+    return alpha
+
+alpha = transducer_table(blank_prob, token_prob)
+np.testing.assert_allclose(alpha[-1, -1], .072 + .336)
+print("target probability", alpha[-1, -1], "loss", -np.log(alpha[-1, -1]))
+fig, ax = plt.subplots(figsize=(6.3, 3))
+def transition(start, end, label, offset):
+    ax.annotate("", xy=end, xytext=start,
+                arrowprops=dict(arrowstyle="->", color="#285474", shrinkA=12, shrinkB=12))
+    center = (np.array(start) + np.array(end)) / 2 + offset
+    ax.text(*center, label, ha="center", va="center")
+for t in range(2):
+    for u in range(2):
+        transition((t, u), (t+1, u), f"{blank_prob[t,u]:.1f}", [0, .09])
+    transition((t, 0), (t, 1), f"{token_prob[t,0]:.1f}", [.11, 0])
+ax.scatter([0, 0, 1, 1, 2, 2], [0, 1, 0, 1, 0, 1], color="#285474")
+ax.set(xlabel="Frames consumed (t)", ylabel="Tokens emitted (u)",
+       xticks=[0, 1, 2], yticks=[0, 1], xlim=(-.2, 2.25), ylim=(-.15, 1.23))
+fig.tight_layout()
+plt.show()
+```
+
+그림에서 $(2,0)$에 도착한 질량도 있다. 두 프레임을 모두 빈 기호로 소비했으므로 이 위치에서 ‘가’를 추가할 수 없다. 따라서 종료 질량을 읽을 때 마지막 **행 전체**가 아니라 지정된 목표 길이의 마지막 **칸**을 고른다. 코드에서 한 시각의 $u$를 작은 값부터 순서대로 도는 이유도 여기 있다. 같은 프레임에서 토큰을 먼저 낸 경로 역시 그 뒤의 빈 기호 이동에 참여해야 한다.
+
+### 같은 글자를 두 번 내는 최소 프레임 수
+
+13장의 CTC에서 ‘가가’를 얻으려면 두 ‘가’ 사이에 빈 기호가 들어간 세 프레임이 필요했다. 위 RNN-T 규약에서는 한 프레임에서도 위, 위, 오른쪽으로 움직일 수 있다. 두 번의 위쪽 움직임은 서로 다른 출력 위치의 토큰 두 개다. CTC의 연속 반복 축약을 여기에도 적용하면 ‘가가’를 ‘가’로 잘못 바꾸게 된다.
+
+```{.python .input}
+single_frame = np.array([[.5, .25, .8]])
+two_token_table = transducer_table(single_frame, 1 - single_frame)
+np.testing.assert_allclose(two_token_table[-1, -1], .5 * .75 * .8)
+print("two equal target tokens in one frame", two_token_table[-1, -1])
+```
+
+이 계산은 손으로 검산하기 위해 작은 확률을 직접 곱했다. 길이가 긴 실제 손실 구현은 로그 영역의 덧셈과 배치별 길이를 다룬다. 라이브러리 문서에서 RNN-T 점수의 축을 읽을 때에는 배치, 음향 프레임, 목표 길이 더하기 1, 어휘를 차례로 확인하자. 목표를 하나도 쓰지 않은 시작 상태까지 점수가 필요하므로 세 번째 축에 1이 더 붙는다. 디코더가 계산량을 제한하려고 한 프레임당 최대 토큰 수를 두었다면 이론상 가능한 경로 가운데 일부는 실제 탐색에서 잘린다. [torchaudio 2.8의 RNN-T 손실 입력 규약](https://docs.pytorch.org/audio/2.8/generated/torchaudio.functional.rnnt_loss.html)
+
+**검산 문제** 첫 프레임에서 ‘가’를 낼 확률만 0.3에서 0.5로 높이고 같은 행의 빈 기호 확률을 0.5로 줄여 보자. ‘가’의 전체 확률도 반드시 높아질까? 첫 경로는 $0.5\times0.4\times0.6=0.12$, 둘째는 $0.5\times0.8\times0.6=0.24$가 되어 합은 0.36으로 내려간다. 한 위치의 토큰 점수가 올랐다는 사실만으로 전사 전체의 확률을 설명할 수 없음을 확인할 수 있다.

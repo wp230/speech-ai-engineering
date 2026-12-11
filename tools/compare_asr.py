@@ -18,7 +18,7 @@ WHISPER = ("openai/whisper-tiny", "169d4a4341b33bc18d8881c4b69c2e104e1cc0af")
 
 
 @torch.inference_mode()
-def transcribe_ctc(audios):
+def transcribe_ctc(audios, keep_ids):
     name, revision = CTC
     processor = AutoProcessor.from_pretrained(name, revision=revision)
     model = AutoModelForCTC.from_pretrained(name, revision=revision).eval()
@@ -26,24 +26,30 @@ def transcribe_ctc(audios):
     for audio in audios:
         inputs = processor(audio, sampling_rate=16000, return_tensors="pt")
         ids = model(**inputs).logits.argmax(dim=-1)
-        results.append({"frames": ids.shape[1], "text": processor.batch_decode(ids)[0]})
+        output = {"frames": ids.shape[1], "text": processor.batch_decode(ids)[0]}
+        if keep_ids:
+            output["frame_ids"] = ids[0].tolist()
+        results.append(output)
     return results
 
 
 @torch.inference_mode()
-def transcribe_whisper(audios):
+def transcribe_whisper(audios, keep_ids):
     name, revision = WHISPER
     processor = AutoProcessor.from_pretrained(name, revision=revision)
     model = WhisperForConditionalGeneration.from_pretrained(name, revision=revision).eval()
     results = []
     for audio in audios:
         inputs = processor(audio, sampling_rate=16000, return_tensors="pt", return_attention_mask=True)
-        outputs = {}
+        outputs, token_ids = {}, {}
         for beams in (1, 3):
             ids = model.generate(**inputs, language="ko", task="transcribe", num_beams=beams,
                                  do_sample=False, max_new_tokens=128)
-            outputs[f"beam_{beams}"] = processor.batch_decode(ids, skip_special_tokens=True)[0].strip()
-        results.append(outputs)
+            key = f"beam_{beams}"
+            outputs[key] = processor.batch_decode(ids, skip_special_tokens=True)[0].strip()
+            if keep_ids:
+                token_ids[key] = ids[0].tolist()
+        results.append((outputs, token_ids))
     return results
 
 
@@ -51,6 +57,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audio", type=Path, nargs="+")
     parser.add_argument("--reference", help="Shared reference text for all input files")
+    parser.add_argument("--token-ids", action="store_true",
+                        help="Include the CTC frame path and generated Whisper IDs for auditing")
     args = parser.parse_args()
     reference = normalized(args.reference) if args.reference is not None else None
     if reference == "":
@@ -68,9 +76,13 @@ def main():
 
     torch.set_num_threads(2)
     results = []
-    for path, audio, ctc, whisper in zip(args.audio, audios, transcribe_ctc(audios),
-                                         transcribe_whisper(audios), strict=True):
+    ctc_results = transcribe_ctc(audios, args.token_ids)
+    whisper_results = transcribe_whisper(audios, args.token_ids)
+    for path, audio, ctc, (whisper, token_ids) in zip(args.audio, audios, ctc_results,
+                                                       whisper_results, strict=True):
         result = {"sample_rate": 16000, "duration": len(audio)/16000, "ctc": ctc, "whisper": whisper}
+        if args.token_ids:
+            result["whisper_token_ids"] = token_ids
         if len(audios) > 1:
             result["file"] = str(path)
         if reference is not None:

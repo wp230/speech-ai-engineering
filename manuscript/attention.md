@@ -101,3 +101,51 @@ LSTM의 셀 상태에는 옛값을 얼마나 보존할지 정하는 망각 게�
 | 양방향 문맥 | 뒤쪽 실제 입력 또는 모델이 정한 미래 문맥 | 필요한 미래가 오기 전에 낸 중간 전사와 최종 전사가 언제 달라지는가 |
 
 **검산 문제** 첫 패킷 끝에서 `memory.detach()`를 다음 패킷에 넘겨 보자. 상태의 숫자는 같으므로 순방향 출력은 유지된다. 그러나 마지막 상태에서 첫 패킷의 입력으로 돌아가는 미분 경로는 끊긴다. 수치가 바뀌는 ‘초기화’와 학습 경로만 끊는 ‘분리’를 구분해서 표에 적어 보자.
+
+## 앞 프레임을 다시 계산하지 않고 같은 출력을 낼 수 있을까?
+
+인과적 어텐션에서는 첫 두 프레임을 처리한 뒤 셋째 프레임이 와도 앞 두 출력은 변하지 않아야 한다. 셋째 출력에는 여전히 앞 두 위치의 키와 값이 필요하다. 그렇다면 첫 두 입력을 다시 모델에 넣는 대신 **그때 계산해 둔 키와 값**을 읽을 수 있을까? 이 저장 공간을 키 및 값 캐시(KV cache)라고 한다. 보관할 값과 마스크가 같을 때에만 한 번에 읽은 결과와 수치가 일치한다. [Transformers의 캐시와 위치 설명](https://huggingface.co/docs/transformers/v4.53.0/cache_explanation)
+
+한 프레임씩 받는다고 해서 무조건 과거를 한 칸만 보아야 하는 것은 아니다. 예를 들어 세 번째 프레임이 질의일 때 키 0, 1, 2를 모두 참조하도록 학습했다면 캐시도 그 세 위치를 제공해야 한다. 반대로 묶음 두 개를 한꺼번에 받았다고 해서 그 묶음 안에서 뒤의 입력까지 모두 허용하면 처음 의도한 인과성이 사라진다. 다음 코드에서는 청크 시작이 전체 녹음의 몇 번째 위치인지 유지해 한 묶음 안에서도 각 질의에 별도의 마스크를 만든다.
+
+```{.python .input}
+def cached_context(chunks, width):
+    old_keys = torch.empty((0, width))
+    old_values = torch.empty((0, width))
+    outputs = []
+    for block in chunks:
+        if not len(block):
+            continue
+        start = len(old_keys)
+        # 이 실험에서는 앞 절과 같은 항등 투영을 사용한다.
+        keys = torch.cat((old_keys, block))
+        values = torch.cat((old_values, block))
+        query_position = start + torch.arange(len(block))
+        key_position = torch.arange(len(keys))
+        can_read = key_position[None, :] <= query_position[:, None]
+        local_scores = block @ keys.T / width**.5
+        weights = local_scores.masked_fill(~can_read, -torch.inf).softmax(dim=1)
+        outputs.append(weights @ values)
+        old_keys, old_values = keys, values
+    return torch.cat(outputs) if outputs else old_values
+
+sequence = torch.tensor([[1., 0.], [0., 1.], [1., 1.], [-1., 0.], [0., 2.]])
+all_scores = sequence @ sequence.T / 2**.5
+blocked = torch.ones_like(all_scores, dtype=torch.bool).triu(diagonal=1)
+offline = all_scores.masked_fill(blocked, -torch.inf).softmax(dim=1) @ sequence
+for cuts in [(1, 2, 3, 4), (2,), (1, 4), ()]:
+    pieces = torch.tensor_split(sequence, cuts)
+    streamed = cached_context(pieces, 2)
+    torch.testing.assert_close(streamed, offline)
+print("final context", offline[-1].tolist())
+```
+
+셋째 질의는 첫 청크의 길이가 2여도 자기 앞의 두 위치를 볼 수 있다. 만약 `query_position`에서 `start`를 빼 버리면 두 번째 청크의 첫 질의는 자기를 다시 0번으로 간주한다. 이때 캐시에 과거 프레임들을 올바르게 보관하고도 그중 첫 위치 이외를 가린다. 모델이 단어 중간에서 청크를 넘길 때 갑자기 앞 문맥을 잃는 사례를 재현하려면 입력 분할과 위치 번호를 함께 기록하는 편이 좋다.
+
+### 줄어드는 계산과 남는 계산
+
+길이가 5인 녹음을 한 프레임씩 받아 매번 과거 프레임까지 전체 정사각형 점수 행렬을 다시 계산하면 이번 단순 구현이 만드는 점수 칸 수는 $1^2+2^2+3^2+4^2+5^2=55$다. 캐시를 쓰면 매 시각 새 질의에 대해 $1+2+3+4+5=15$칸을 계산한다. 15칸은 마지막 프레임만의 비용이 아니라 다섯 번을 모두 합한 것이다. 캐시를 두어도 새 질의가 모든 과거 키를 보는 한 마지막 시각의 점수는 여전히 5칸이다. 최적화된 커널의 실제 연산 횟수나 GPU 시간은 이 장난감 행렬의 칸 수와 다를 수 있다.
+
+한 층에서 한 헤드가 시간당 차원 2의 키와 값만 보관한다면 프레임이 5개 쌓였을 때 저장한 실수는 $5\times2\times2=20$개다. 길이가 1,000이 되면 똑같은 조건에서 4,000개다. 같은 시각에 사용자가 여럿이면 각 사용자의 캐시가 따로 필요하다. 다른 사람의 캐시와 잘못 연결했을 때 모델은 형식상 올바른 행렬을 받을 수 있으므로 텐서 크기 검사만으로는 고장을 찾지 못한다.
+
+**연결 두 개를 시험하는 방법** A와 B에 서로 다른 첫 프레임을 보낸 뒤 두 연결 모두에 같은 마지막 프레임을 보낸다. 각자의 전체 녹음을 한 번에 계산한 값을 기준으로 저장하고, A와 B의 패킷을 번갈아 보냈을 때 마지막 출력이 각각 자기 기준과 일치하는지 확인한다. 이미 닫은 연결의 캐시를 비운 뒤 새 연결의 첫 출력을 비교하는 시험도 필요하다. 15장의 마리음 FastConformer 호출은 실제로 여러 종류의 인코더 상태와 이전 가설을 넘긴다. 이 셀의 두 배열은 비교 원리를 확인하기 위한 최소 구성이다.
