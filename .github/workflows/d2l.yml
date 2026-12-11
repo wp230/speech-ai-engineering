@@ -10,6 +10,7 @@ jobs:
       - run: uv run --locked --group d2l d2lbook build html
       - name: Check rendered experiments
         run: |
+          python tools/check_book.py --html _build/html
           test -s _build/html/index.html
           test -s _build/html/fft.html
           grep -q '0.792' _build/html/ctc.html
