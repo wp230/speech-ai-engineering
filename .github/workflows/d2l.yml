@@ -97,6 +97,7 @@ jobs:
           for offset in 6 16 26; do
             uv run --locked python tools/ptdb_pitch.py "$RUNNER_TEMP/ptdb" --fetch --offset-ms "$offset" --case F01_sa1 --case F08_sa1 --case F08_sa2 > "$RUNNER_TEMP/ptdb-$offset.csv"
           done
+          uv run --locked python tools/voicing_path.py "$RUNNER_TEMP/ptdb" --case F01_sa1 --case F08_sa2 > "$RUNNER_TEMP/ptdb-path.csv"
           uv run --locked python - <<'PY'
           import csv, os
           from pathlib import Path
@@ -114,6 +115,9 @@ jobs:
               for r in measured:
                   for column in r.keys() - {"file", "offset_ms", "region", "threshold"}:
                       np.testing.assert_allclose(float(r[column]), float(archive[key(r)][column]), rtol=0, atol=.002)
+          expected = [r for r in read(Path("experiments/ptdb-voicing-path.csv")) if
+                      r["switch_cost"] == "0.3" and r["file"] in {"F01_sa1", "F08_sa2"}]
+          assert read(Path(os.environ["RUNNER_TEMP"]) / "ptdb-path.csv") == expected
           PY
       - name: Reproduce vowel measurements at three frame lengths
         run: |
