@@ -94,6 +94,82 @@ np.testing.assert_allclose(long_pair[[20, 21, 22]], [1, 0, 1], atol=1e-12)
 
 **연습** 210 Hz가 정확히 정수 눈금에 놓이도록 실제 관찰 구간을 0.1초로 바꿔 보자. 실행하기 전에 표본 수, 눈금 간격, 최고점 인덱스를 적고 첫 실습의 단언문을 새 조건에 맞춰 바꾸자. 이번에는 원래 400표본만 쓰고 뒤를 0으로 채운 뒤 최고점의 위치뿐 아니라 이웃 눈금의 크기까지 대조한다.
 
+## 주파수 칸의 높이를 더했더니 왜 전력이 네 배가 됐을까?
+
+4장에서 PCM을 읽을 때 파형의 평균제곱을 구했다. 같은 양을 FFT로 구하고 싶다. 16 kHz에서 진폭 0.4, 주파수 200 Hz인 사인파의 400표본을 고르면 정확히 다섯 주기가 들어온다. 한 주기의 $\sin^2$ 평균은 1/2이므로 이 프레임의 평균제곱은 $0.4^2/2=0.08$이다. FFT만 400점에서 1,600점으로 바꿔 보자. 같은 프레임이고 뒤에 붙인 것은 0뿐인데, 프로그램이 출력한 스펙트럼 값의 합은 네 배가 될 수 있다. 어떤 단위를 빠뜨렸을까?
+
+수평축에 1 Hz 폭을 잡았을 때 그 안에 얼마만큼의 평균제곱이 분포하는지를 나타내는 양이 전력 스펙트럼 밀도(PSD)다. 입력이 볼트라면 단위는 $\mathrm{V}^2/\mathrm{Hz}$다. 여기서 입력은 정규화한 PCM이므로 그 진폭 단위의 제곱을 Hz로 나눈다. 마이크 감도와 녹음 경로의 이득을 모르면 이 값에 파스칼 제곱이라는 단위를 붙일 수 없다. 밀도를 합쳐 평균제곱을 구할 때에는 각 칸의 폭 $\Delta f=f_s/N_{\rm FFT}$를 곱한다. [SciPy의 periodogram과 밀도 단위](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.periodogram.html)
+
+| 사각 창, 원음 400표본 고정 | FFT 크기 | 칸 폭 | 밀도들의 단순 합 | 칸 폭을 곱한 합 |
+|---|---:|---:|---:|---:|
+| 원래 눈금 | 400 | 40 Hz | 0.002 | 0.08 |
+| 0을 채운 눈금 | 1,600 | 10 Hz | 0.008 | 0.08 |
+
+### 실수 신호에서 두 배를 어디까지 적용할까?
+
+앞에서 한쪽 스펙트럼으로 진폭을 구할 때는 양의 주파수와 음의 주파수가 한 쌍을 이뤘다. 전력을 구할 때에도 양쪽의 **제곱 크기**를 더한다. 실수 신호에서 짝을 가진 칸은 두 배로 한다. 0 Hz에는 짝이 없고 FFT 크기가 짝수일 때에는 마지막 Nyquist 칸도 짝이 없다. 홀수 크기에서는 맨 끝 양의 칸에도 음의 짝이 있다.
+
+입력에 창 $w$를 곱한 뒤 FFT를 구한다. 두 쪽 밀도의 한 칸은 $|X_k|^2/(f_s\sum_n w_n^2)$다. 파형에 창을 곱해 진폭이 달라졌으므로 창의 제곱합으로 정규화한다. 이 정의에서 한쪽 밀도의 모든 칸에 폭을 곱해 더하면 $\sum_n(w_n x_n)^2/\sum_n w_n^2$가 된다. 사각 창이면 평소의 평균제곱이고, Hann 창이면 프레임의 가운데 표본에 더 큰 가중치를 준 평균제곱이다. 같은 신호의 진폭을 복원할 때 사용하는 창의 합과 전력을 계산할 때 사용하는 창의 제곱합을 구분하자. [SciPy 신호처리 튜토리얼의 스펙트럼 분석](https://docs.scipy.org/doc/scipy/tutorial/signal.html#spectral-analysis)
+
+```{.python .input}
+import numpy as np
+from scipy.signal import get_window, periodogram
+
+def one_sided_density(x, rate, window, fft_size):
+    power = abs(np.fft.rfft(window*x, n=fft_size))**2
+    power /= rate * np.sum(window**2)
+    last = -1 if fft_size % 2 == 0 else None
+    power[1:last] *= 2
+    return np.fft.rfftfreq(fft_size, 1/rate), power
+
+def check_density(x, rate):
+    for kind in ("boxcar", "hann"):
+        w = get_window(kind, len(x))
+        weighted = np.sum((w*x)**2)/np.sum(w**2)
+        for size in (len(x), 4*len(x), 4*len(x)+1):
+            f, density = one_sided_density(x, rate, w, size)
+            _, expected = periodogram(x, fs=rate, window=w, nfft=size, detrend=False)
+            np.testing.assert_allclose(density, expected, atol=1e-15)
+            df = rate/size
+            np.testing.assert_allclose(density.sum()*df, weighted, atol=1e-15)
+            peak = np.argmax(density)
+            print(kind, size, round(f[peak], 2), format(density[peak], ".6g"),
+                  format(density.sum(), ".6g"), format(weighted, ".6g"),
+                  format(density[f<500].sum()*df, ".6g"))
+
+tone = .4*np.sin(2*np.pi*200*np.arange(400)/16000)
+print("window nfft peak_Hz peak_PSD sum_PSD mean_square band_below_500")
+check_density(tone, 16000)
+odd_tone = np.sin(2*np.pi*4*np.arange(9)/9)
+_, odd_density = one_sided_density(odd_tone, 900, np.ones(9), 9)
+np.testing.assert_allclose(odd_density[-1] * (900/9), .5)
+```
+
+위 출력의 열은 창 이름, FFT 크기, 최대 칸의 Hz, 그 칸의 밀도, 밀도들의 합, 창으로 가중한 시간 영역 평균제곱, 500 Hz 미만의 대역 전력이다. 함수 안에서 직접 구한 밀도를 SciPy 결과와 대조한다. 또 시간 영역과 주파수 영역에서 구한 평균제곱을 독립적으로 맞춰 본다. 마지막 홀수 크기는 ‘끝 칸은 언제나 두 배 계산에서 제외한다’는 구현 실수를 잡기 위해 넣었다. 한 칸의 쌍 여부가 분명한 입력을 원한다면 9개 표본에서 4주기를 도는 사인파를 사각 창으로 검사해 보자.
+
+### 실제 ‘사’ 모음에 두 계산을 적용하기
+
+3장에서 발췌한 서울 코퍼스 문장에서 349 ms를 중심으로 40 ms를 잡는다. 원본 표본율 22,050 Hz에서 7,254번 이상 8,136번 미만, 882표본이다. 모음의 진폭은 창 전체에서 일정하지 않다. 그러므로 창을 교체할 때 전체 평균제곱까지 같아야 한다고 요구하면 다른 실험이 된다. [서울 코퍼스 음성과 시간 주석](https://openslr.org/113)
+
+```python
+import soundfile as sf
+
+samples, rate = sf.read("gukmul-context.wav")
+assert rate == 22050
+check_density(samples[7254:8136], rate)
+```
+
+| 창 | FFT 크기 | 가장 큰 칸 | 전체 평균제곱 | 500 Hz 미만 대역 전력 |
+|---|---:|---:|---:|---:|
+| 사각 | 882 | 175 Hz | 0.000597424 | 0.000318391 |
+| 사각 | 3,528 | 168.75 Hz | 0.000597424 | 0.000358783 |
+| Hann | 882 | 175 Hz | 0.000672692 | 0.000354372 |
+| Hann | 3,528 | 168.75 Hz | 0.000672692 | 0.000387305 |
+
+같은 창 안에서는 칸 수가 바뀌어도 전체 합이 보존됐다. 500 Hz 미만의 부분합은 달랐다. 첫 눈금에서 합산한 마지막 칸의 중심은 475 Hz지만 둘째 눈금에서는 493.75 Hz까지 들어간다. 특정 경계 바로 옆의 성분이 강하면 칸 중심이 범위 안에 드는지에 따라 부분합이 달라진다. 대역 전력을 보고할 때에는 관찰 길이, 창, FFT 크기와 함께 양 끝 칸을 고르는 규칙도 기록하자.
+
+**연습** $f_s=16{,}000$ Hz일 때 500 Hz 미만을 계산하는 두 스크립트가 있다. 하나는 `density[f < 500].sum()`, 다른 하나는 여기에 `rate/fft_size`를 곱한다. 두 결과가 같아지는 칸 폭을 먼저 구하자. 그런 다음 입력 표본을 그대로 두고 FFT 크기만 바꿔 어느 값이 평균제곱 단위인지 확인하자.
+
 ## 스펙트럼의 가장 높은 봉우리가 F0일까?
 
 2장에서 들은 같은 화자의 *hod*와 *heed*로 돌아가자. 연구자가 기록한 안정 구간의 기본주파수는 각각 159 Hz와 172 Hz였다. 가장 높은 FFT 봉우리 하나를 찾는다면 두 수에 얼마나 가까워질까? 두 단어 모두 2장에서 정한 첫 판독자의 안정 시점 주위 40 ms를 사용하고, 이번에는 16 kHz 원래 표본율을 유지한다. 각 창은 640표본이므로 FFT 눈금은 25 Hz다. 평균을 뺀 후 Hann 창을 곱하고 0 Hz를 제외한 모든 눈금에서 최대 크기를 고른다. 실제 결과는 각각 **950 Hz와 350 Hz**다. 950/159는 약 6이고 350/172는 약 2다. 성도의 공명이 어떤 배음을 강조하는지는 모음마다 다르다. 정확하게 찾은 스펙트럼 봉우리도 기본주파수와 다른 질문의 답일 수 있다. [Hillenbrand 연구팀의 음원 및 측정표](https://github.com/santiagobarreda/hillenbrand_et_al_1995/tree/7fee5b548ad3898b1d0be3755253f1cb33ad083d)
