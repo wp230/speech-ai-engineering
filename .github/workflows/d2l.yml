@@ -25,19 +25,10 @@ jobs:
         with:
           name: speech-ai-d2l-html
           path: _build/html
-  publish:
+  package:
     needs: [book, pdf]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
-      group: book-pages
-      cancel-in-progress: false
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -51,6 +42,19 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+  publish:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: book-pages
+      cancel-in-progress: false
+    steps:
       - name: Publish the verified book
         id: deployment
         uses: actions/deploy-pages@v4
