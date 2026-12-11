@@ -11,7 +11,13 @@ jobs:
           version: '1.11.9'
       - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk poppler-utils
       - run: uv sync --locked --python 3.11
-      - run: uv run --locked python tools/review_pdf.py
+      - name: Render the book with typeset equations
+        shell: bash
+        run: |
+          uv run --locked python tools/review_pdf.py 2>&1 | tee "$RUNNER_TEMP/render.log"
+          if grep -F "Could not convert TeX math" "$RUNNER_TEMP/render.log"; then
+            exit 1
+          fi
       - run: python tools/check_book.py --pdf _book/speech-ai-engineering.pdf
       - name: Count chapter pages by part
         run: python tools/page_counts.py _book/speech-ai-engineering.pdf >> "$GITHUB_STEP_SUMMARY"

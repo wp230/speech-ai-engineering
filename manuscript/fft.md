@@ -98,7 +98,7 @@ np.testing.assert_allclose(long_pair[[20, 21, 22]], [1, 0, 1], atol=1e-12)
 
 4장에서 PCM을 읽을 때 파형의 평균제곱을 구했다. 같은 양을 FFT로 구하고 싶다. 16 kHz에서 진폭 0.4, 주파수 200 Hz인 사인파의 400표본을 고르면 정확히 다섯 주기가 들어온다. 한 주기의 $\sin^2$ 평균은 1/2이므로 이 프레임의 평균제곱은 $0.4^2/2=0.08$이다. FFT만 400점에서 1,600점으로 바꿔 보자. 같은 프레임이고 뒤에 붙인 것은 0뿐인데, 프로그램이 출력한 스펙트럼 값의 합은 네 배가 될 수 있다. 어떤 단위를 빠뜨렸을까?
 
-수평축에 1 Hz 폭을 잡았을 때 그 안에 얼마만큼의 평균제곱이 분포하는지를 나타내는 양이 전력 스펙트럼 밀도(PSD)다. 입력이 볼트라면 단위는 $\mathrm{V}^2/\mathrm{Hz}$다. 여기서 입력은 정규화한 PCM이므로 그 진폭 단위의 제곱을 Hz로 나눈다. 마이크 감도와 녹음 경로의 이득을 모르면 이 값에 파스칼 제곱이라는 단위를 붙일 수 없다. 밀도를 합쳐 평균제곱을 구할 때에는 각 칸의 폭 $\Delta f=f_s/N_{\rm FFT}$를 곱한다. [SciPy의 periodogram과 밀도 단위](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.periodogram.html)
+수평축에 1 Hz 폭을 잡았을 때 그 안에 얼마만큼의 평균제곱이 분포하는지를 나타내는 양이 전력 스펙트럼 밀도(PSD)다. 입력이 볼트라면 단위는 $\mathrm{V}^2/\mathrm{Hz}$다. 여기서 입력은 정규화한 PCM이므로 그 진폭 단위의 제곱을 Hz로 나눈다. 마이크 감도와 녹음 경로의 이득을 모르면 이 값에 파스칼 제곱이라는 단위를 붙일 수 없다. 밀도를 합쳐 평균제곱을 구할 때에는 각 칸의 폭 $\Delta f=f_s/N_{\mathrm{FFT}}$를 곱한다. [SciPy의 periodogram과 밀도 단위](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.periodogram.html)
 
 | 사각 창, 원음 400표본 고정 | FFT 크기 | 칸 폭 | 밀도들의 단순 합 | 칸 폭을 곱한 합 |
 |---|---:|---:|---:|---:|
