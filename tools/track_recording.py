@@ -34,12 +34,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("wav", type=Path)
     parser.add_argument("--threshold", type=float, default=.70)
+    parser.add_argument("--span", type=float, nargs=2, metavar=("START", "END"),
+                        help="Only show centers in this half-open interval (seconds)")
+    parser.add_argument("--contained", action="store_true",
+                        help="Require the entire 40 ms frame to fit inside --span")
     args = parser.parse_args()
     if not 0 <= args.threshold <= 1:
         parser.error("Use a periodicity threshold between zero and one.")
+    if args.contained and not args.span:
+        parser.error("--contained requires --span")
+    if args.span and not 0 <= args.span[0] < args.span[1] <= sf.info(args.wav).duration:
+        parser.error("--span must lie inside the recording")
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(("row", "center_s", "periodicity", "candidate_hz", "accepted_hz", "interpolated_hz"))
     for row, center, score, hz, interpolated in track(args.wav):
+        if args.span:
+            start, end = args.span
+            mid = round(center * 16000)
+            if not start <= center < end:
+                continue
+            if args.contained and (start > (mid-320)/16000 or end < (mid+320)/16000):
+                continue
         accepted = f"{hz:.3f}" if hz and score >= args.threshold else ""
         writer.writerow((row, f"{center:.3f}", f"{score:.6f}", f"{hz:.3f}", accepted,
                          f"{interpolated:.3f}" if accepted else ""))

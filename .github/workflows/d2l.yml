@@ -94,6 +94,8 @@ jobs:
           PY
       - name: Reproduce microphone and laryngograph comparisons
         run: |
+          uv run --locked python tools/track_recording.py "$RUNNER_TEMP/reader.wav" --span .046 .086 > "$RUNNER_TEMP/centers.csv"
+          uv run --locked python tools/track_recording.py "$RUNNER_TEMP/reader.wav" --span .046 .086 --contained > "$RUNNER_TEMP/contained.csv"
           for offset in 6 16 26; do
             uv run --locked python tools/ptdb_pitch.py "$RUNNER_TEMP/ptdb" --fetch --offset-ms "$offset" --case F01_sa1 --case F08_sa1 --case F08_sa2 > "$RUNNER_TEMP/ptdb-$offset.csv"
           done
@@ -107,6 +109,9 @@ jobs:
                   return list(csv.DictReader(f))
           def key(r):
               return (r["file"], r["offset_ms"], r["region"], r["threshold"])
+          root = Path(os.environ["RUNNER_TEMP"])
+          assert [r["center_s"] for r in read(root / "centers.csv")] == ["0.046", "0.056", "0.066", "0.076"]
+          assert [r["center_s"] for r in read(root / "contained.csv")] == ["0.066"]
           archive = {key(r): r for r in read(Path("experiments/ptdb-pitch.csv"))}
           assert len(archive) == 40 * 3 * 2 * 3
           for offset in (6, 16, 26):
