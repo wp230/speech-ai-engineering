@@ -109,6 +109,25 @@ jobs:
           PY
       - name: Check serving measurements
         run: python tools/check_serving_experiments.py
+      - name: Check held-out speaker trials against chapter 21
+        run: |
+          PYTHONPATH=tools python - <<'PY'
+          from pathlib import Path
+          from score_verification import read_trials, select_threshold, error_counts
+          groups = read_trials(Path("experiments/speaker-trials.csv"))
+          expected = {
+              1: (.55, [(6, 75), (8, 73), (14, 73), (15, 79), (23, 60)]),
+              3: (.60, [(8, 69), (5, 60), (12, 68), (14, 58), (22, 71)]),
+          }
+          conditions = [("develop", "original"), ("test-five", "original"),
+                        ("test-five", "bandpass"), ("test-nine", "original"),
+                        ("test-nine", "bandpass")]
+          for size, (expected_threshold, errors) in expected.items():
+              threshold = select_threshold(groups[size, "develop", "original"])
+              assert threshold == expected_threshold
+              for condition, expected_counts in zip(conditions, errors):
+                  assert error_counts(groups[(size, *condition)], threshold) == expected_counts
+          PY
       - name: Check rendered experiments
         run: |
           python tools/check_book.py --html _build/html

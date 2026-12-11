@@ -15,6 +15,19 @@ def signal(path):
     return resample_poly(data.mean(axis=1), 16000//factor, rate//factor)
 
 
+def load_encoder():
+    model = "microsoft/wavlm-base-plus-sv"
+    revision = "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+    extractor = AutoFeatureExtractor.from_pretrained(model, revision=revision)
+    encoder = WavLMForXVector.from_pretrained(model, revision=revision).eval()
+    return extractor, encoder
+
+
+def normalized_embedding(sample, extractor, encoder):
+    value = extractor(sample, sampling_rate=16000, return_tensors="pt")
+    return torch.nn.functional.normalize(encoder(**value).embeddings, dim=1)
+
+
 @torch.inference_mode()
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -22,10 +35,7 @@ def main():
         parser.add_argument(key)
     parser.add_argument("--other-mic", help="Same test utterance recorded by the second microphone")
     args = parser.parse_args()
-    model = "microsoft/wavlm-base-plus-sv"
-    revision = "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
-    extractor = AutoFeatureExtractor.from_pretrained(model, revision=revision)
-    encoder = WavLMForXVector.from_pretrained(model, revision=revision).eval()
+    extractor, encoder = load_encoder()
     torch.set_num_threads(2)
     enroll, same, different = [signal(p) for p in (args.enroll, args.same, args.different)]
     channel = butter(4, [350, 2000], btype="bandpass", fs=16000, output="sos")
@@ -37,9 +47,7 @@ def main():
     for label, sample in signals.items():
         if len(sample) < 6400:
             parser.error("Use at least 0.4 seconds of speech per sample.")
-        value = extractor(sample, sampling_rate=16000, return_tensors="pt")
-        embedding = encoder(**value).embeddings
-        vectors[label] = torch.nn.functional.normalize(embedding, dim=1)
+        vectors[label] = normalized_embedding(sample, extractor, encoder)
     enrollment = vectors.pop("enroll")
     for name, vector in vectors.items():
         print(name, round(float((enrollment*vector).sum()), 4))

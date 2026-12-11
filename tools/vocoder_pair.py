@@ -17,6 +17,8 @@ def main():
     parser.add_argument("text", help="English text spoken in the recording")
     parser.add_argument("output", type=Path, help="New output directory")
     parser.add_argument("--speaker-vector", type=Path, help="Local 512-value SpeechBrain x-vector from enroll_voice.py")
+    parser.add_argument("--check-mel", action="store_true",
+                        help="Analyze each written WAV with the original Mel extractor")
     args = parser.parse_args()
     # Chapter 23 uses a constant baseline. Chapter 24 replaces only this input.
     condition = torch.nn.functional.normalize(torch.ones(1, 512))
@@ -49,8 +51,21 @@ def main():
         samples = vocoder(mel).cpu().numpy().reshape(-1)
         if samples.size == 0 or not np.isfinite(samples).all():
             raise ValueError("Invalid waveform")
-        sf.write(args.output / f"{name}.wav", np.clip(samples, -1, 1), 16000)
+        path = args.output / f"{name}.wav"
+        sf.write(path, np.clip(samples, -1, 1), 16000)
         print(name, tuple(mel.shape), samples.size, round(samples.size/16000, 3))
+        if args.check_mel:
+            saved, rate = sf.read(path, dtype="float32")
+            rebuilt = processor(audio_target=saved, sampling_rate=rate,
+                                return_tensors="pt").input_values[0]
+            if rebuilt.shape != (len(mel) + 1, mel.shape[1]):
+                raise ValueError(f"Unexpected reanalysis frame grid: {tuple(rebuilt.shape)}")
+            # Both feature sequences start at the same frame center (sample zero).
+            by_frame = (mel - rebuilt[:len(mel)]).abs().mean(dim=1)
+            worst = int(by_frame.argmax())
+            print(f"  reanalysis_frames={len(rebuilt)} paired={len(by_frame)} "
+                  f"mean_abs={float(by_frame.mean()):.4f} "
+                  f"worst_frame={worst} worst_abs={float(by_frame[worst]):.4f}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2161 @@
+role,trial,samples,claim,enroll_files,channel,score
+develop,5_george_0,8960,george,0_george_1,original,0.5928342342376709
+develop,5_george_1,9222,george,0_george_1,original,0.7565921545028687
+develop,5_george_2,7708,george,0_george_1,original,0.7707626223564148
+develop,5_george_3,8006,george,0_george_1,original,0.8407005071640015
+develop,5_george_4,7606,george,0_george_1,original,0.29463791847229004
+develop,5_george_6,8794,george,0_george_1,original,0.8824380040168762
+test-five,5_george_7,8302,george,0_george_1,original,0.8093850016593933
+test-five,5_george_7,8302,george,0_george_1,bandpass,0.7212815880775452
+test-five,5_george_8,6480,george,0_george_1,original,0.7539424896240234
+test-five,5_george_8,6480,george,0_george_1,bandpass,0.31878378987312317
+test-five,5_george_9,7390,george,0_george_1,original,0.8404631614685059
+test-five,5_george_9,7390,george,0_george_1,bandpass,0.638407289981842
+test-five,5_george_12,6804,george,0_george_1,original,0.7642339468002319
+test-five,5_george_12,6804,george,0_george_1,bandpass,0.4029269516468048
+test-five,5_george_14,6758,george,0_george_1,original,0.5711400508880615
+test-five,5_george_14,6758,george,0_george_1,bandpass,0.4644755423069
+test-five,5_george_15,6532,george,0_george_1,original,0.5336810350418091
+test-five,5_george_15,6532,george,0_george_1,bandpass,0.6550275087356567
+test-nine,9_george_0,8378,george,0_george_1,original,0.6843369007110596
+test-nine,9_george_0,8378,george,0_george_1,bandpass,0.4538561999797821
+test-nine,9_george_1,8000,george,0_george_1,original,0.26701948046684265
+test-nine,9_george_1,8000,george,0_george_1,bandpass,0.5915423035621643
+test-nine,9_george_2,7966,george,0_george_1,original,0.457348495721817
+test-nine,9_george_2,7966,george,0_george_1,bandpass,0.2363913208246231
+test-nine,9_george_4,7904,george,0_george_1,original,0.3905244767665863
+test-nine,9_george_4,7904,george,0_george_1,bandpass,0.45326703786849976
+test-nine,9_george_5,8570,george,0_george_1,original,0.42208126187324524
+test-nine,9_george_5,8570,george,0_george_1,bandpass,0.2685388922691345
+test-nine,9_george_6,9174,george,0_george_1,original,0.24867375195026398
+test-nine,9_george_6,9174,george,0_george_1,bandpass,0.32602763175964355
+develop,5_jackson_0,6788,george,0_george_1,original,0.15962600708007812
+develop,5_jackson_1,6638,george,0_george_1,original,0.2229074239730835
+develop,5_jackson_2,7270,george,0_george_1,original,0.28250133991241455
+develop,5_jackson_4,8408,george,0_george_1,original,0.08496523648500443
+develop,5_jackson_9,9216,george,0_george_1,original,0.4066511392593384
+develop,5_jackson_11,7110,george,0_george_1,original,0.444546103477478
+test-five,5_jackson_13,6746,george,0_george_1,original,0.4703323245048523
+test-five,5_jackson_13,6746,george,0_george_1,bandpass,0.23308730125427246
+test-five,5_jackson_15,6902,george,0_george_1,original,0.4651668965816498
+test-five,5_jackson_15,6902,george,0_george_1,bandpass,0.3048303425312042
+test-five,5_jackson_23,6494,george,0_george_1,original,0.3130055069923401
+test-five,5_jackson_23,6494,george,0_george_1,bandpass,0.3771333396434784
+test-five,5_jackson_26,6522,george,0_george_1,original,0.35690218210220337
+test-five,5_jackson_26,6522,george,0_george_1,bandpass,0.5485972166061401
+test-five,5_jackson_27,6470,george,0_george_1,original,0.3267231583595276
+test-five,5_jackson_27,6470,george,0_george_1,bandpass,0.1915578842163086
+test-five,5_jackson_29,7670,george,0_george_1,original,0.6324353218078613
+test-five,5_jackson_29,7670,george,0_george_1,bandpass,0.2020060122013092
+test-nine,9_jackson_0,9654,george,0_george_1,original,0.28937357664108276
+test-nine,9_jackson_0,9654,george,0_george_1,bandpass,0.16444389522075653
+test-nine,9_jackson_1,9046,george,0_george_1,original,0.4564235806465149
+test-nine,9_jackson_1,9046,george,0_george_1,bandpass,0.3466828465461731
+test-nine,9_jackson_2,9264,george,0_george_1,original,0.520858645439148
+test-nine,9_jackson_2,9264,george,0_george_1,bandpass,0.253420889377594
+test-nine,9_jackson_3,8600,george,0_george_1,original,0.3861675262451172
+test-nine,9_jackson_3,8600,george,0_george_1,bandpass,0.19715504348278046
+test-nine,9_jackson_4,9306,george,0_george_1,original,0.39442959427833557
+test-nine,9_jackson_4,9306,george,0_george_1,bandpass,0.350941002368927
+test-nine,9_jackson_5,9210,george,0_george_1,original,0.15981170535087585
+test-nine,9_jackson_5,9210,george,0_george_1,bandpass,0.10048257559537888
+develop,5_lucas_0,9604,george,0_george_1,original,0.5330398678779602
+develop,5_lucas_1,18356,george,0_george_1,original,0.39449048042297363
+develop,5_lucas_2,9274,george,0_george_1,original,0.5312300324440002
+develop,5_lucas_3,8458,george,0_george_1,original,0.4337103068828583
+develop,5_lucas_4,8134,george,0_george_1,original,0.6681227684020996
+develop,5_lucas_5,9312,george,0_george_1,original,0.5398810505867004
+test-five,5_lucas_6,9532,george,0_george_1,original,0.6887346506118774
+test-five,5_lucas_6,9532,george,0_george_1,bandpass,0.38969528675079346
+test-five,5_lucas_7,9704,george,0_george_1,original,0.6258431673049927
+test-five,5_lucas_7,9704,george,0_george_1,bandpass,0.5150822997093201
+test-five,5_lucas_8,10590,george,0_george_1,original,0.3864452838897705
+test-five,5_lucas_8,10590,george,0_george_1,bandpass,0.48931995034217834
+test-five,5_lucas_9,9166,george,0_george_1,original,0.7056801915168762
+test-five,5_lucas_9,9166,george,0_george_1,bandpass,0.492692232131958
+test-five,5_lucas_10,8998,george,0_george_1,original,0.4451245665550232
+test-five,5_lucas_10,8998,george,0_george_1,bandpass,0.22346952557563782
+test-five,5_lucas_11,10416,george,0_george_1,original,0.6789703369140625
+test-five,5_lucas_11,10416,george,0_george_1,bandpass,0.4490613341331482
+test-nine,9_lucas_0,8174,george,0_george_1,original,0.231449156999588
+test-nine,9_lucas_0,8174,george,0_george_1,bandpass,0.1397089809179306
+test-nine,9_lucas_1,8968,george,0_george_1,original,0.1984715610742569
+test-nine,9_lucas_1,8968,george,0_george_1,bandpass,0.08813241124153137
+test-nine,9_lucas_2,7656,george,0_george_1,original,0.299498051404953
+test-nine,9_lucas_2,7656,george,0_george_1,bandpass,0.0923241600394249
+test-nine,9_lucas_3,7252,george,0_george_1,original,0.30340299010276794
+test-nine,9_lucas_3,7252,george,0_george_1,bandpass,0.13057509064674377
+test-nine,9_lucas_4,7626,george,0_george_1,original,0.36631494760513306
+test-nine,9_lucas_4,7626,george,0_george_1,bandpass,0.24452733993530273
+test-nine,9_lucas_5,8680,george,0_george_1,original,0.37720775604248047
+test-nine,9_lucas_5,8680,george,0_george_1,bandpass,0.25635209679603577
+develop,5_nicolas_11,7634,george,0_george_1,original,0.43442925810813904
+develop,5_nicolas_12,6672,george,0_george_1,original,0.3514440059661865
+develop,5_nicolas_14,6798,george,0_george_1,original,0.27416372299194336
+develop,5_nicolas_15,6928,george,0_george_1,original,0.3525773286819458
+develop,5_nicolas_16,7698,george,0_george_1,original,0.3910179138183594
+develop,5_nicolas_28,6606,george,0_george_1,original,0.13026173412799835
+test-five,5_nicolas_31,8296,george,0_george_1,original,0.2436312884092331
+test-five,5_nicolas_31,8296,george,0_george_1,bandpass,0.294459730386734
+test-five,5_nicolas_33,6562,george,0_george_1,original,0.229679137468338
+test-five,5_nicolas_33,6562,george,0_george_1,bandpass,0.5031754374504089
+test-five,5_nicolas_35,7074,george,0_george_1,original,0.1448722928762436
+test-five,5_nicolas_35,7074,george,0_george_1,bandpass,0.139964297413826
+test-five,5_nicolas_36,7010,george,0_george_1,original,0.3111637234687805
+test-five,5_nicolas_36,7010,george,0_george_1,bandpass,0.7839748859405518
+test-five,5_nicolas_37,6690,george,0_george_1,original,0.18663670122623444
+test-five,5_nicolas_37,6690,george,0_george_1,bandpass,0.2730741798877716
+test-five,5_nicolas_47,6712,george,0_george_1,original,0.5391024351119995
+test-five,5_nicolas_47,6712,george,0_george_1,bandpass,0.4336439073085785
+test-nine,9_nicolas_0,6670,george,0_george_1,original,0.5595840215682983
+test-nine,9_nicolas_0,6670,george,0_george_1,bandpass,0.49844619631767273
+test-nine,9_nicolas_1,7882,george,0_george_1,original,0.38677114248275757
+test-nine,9_nicolas_1,7882,george,0_george_1,bandpass,0.4904918372631073
+test-nine,9_nicolas_2,7094,george,0_george_1,original,0.5899777412414551
+test-nine,9_nicolas_2,7094,george,0_george_1,bandpass,0.5124450922012329
+test-nine,9_nicolas_3,6972,george,0_george_1,original,0.53407883644104
+test-nine,9_nicolas_3,6972,george,0_george_1,bandpass,0.5014200806617737
+test-nine,9_nicolas_5,7518,george,0_george_1,original,0.27306774258613586
+test-nine,9_nicolas_5,7518,george,0_george_1,bandpass,0.33447790145874023
+test-nine,9_nicolas_6,8124,george,0_george_1,original,0.21133039891719818
+test-nine,9_nicolas_6,8124,george,0_george_1,bandpass,0.37310728430747986
+develop,5_theo_17,7634,george,0_george_1,original,0.6227365136146545
+develop,5_theo_19,8990,george,0_george_1,original,0.3425959348678589
+develop,5_theo_21,7262,george,0_george_1,original,0.5663086771965027
+develop,5_theo_22,8202,george,0_george_1,original,0.6232032775878906
+develop,5_theo_23,8554,george,0_george_1,original,0.5918321013450623
+develop,5_theo_26,8246,george,0_george_1,original,0.40205878019332886
+test-five,5_theo_27,8682,george,0_george_1,original,0.5181252956390381
+test-five,5_theo_27,8682,george,0_george_1,bandpass,0.6007128357887268
+test-five,5_theo_29,9332,george,0_george_1,original,0.5383530855178833
+test-five,5_theo_29,9332,george,0_george_1,bandpass,0.20061951875686646
+test-five,5_theo_30,10478,george,0_george_1,original,0.4324091970920563
+test-five,5_theo_30,10478,george,0_george_1,bandpass,0.3471466898918152
+test-five,5_theo_32,6990,george,0_george_1,original,0.4207726716995239
+test-five,5_theo_32,6990,george,0_george_1,bandpass,0.4449892044067383
+test-five,5_theo_33,7364,george,0_george_1,original,0.4652515649795532
+test-five,5_theo_33,7364,george,0_george_1,bandpass,0.12138484418392181
+test-five,5_theo_34,7706,george,0_george_1,original,0.5155665278434753
+test-five,5_theo_34,7706,george,0_george_1,bandpass,0.43613678216934204
+test-nine,9_theo_3,7186,george,0_george_1,original,0.631350040435791
+test-nine,9_theo_3,7186,george,0_george_1,bandpass,0.5682687163352966
+test-nine,9_theo_4,7070,george,0_george_1,original,0.5700221061706543
+test-nine,9_theo_4,7070,george,0_george_1,bandpass,0.3521232306957245
+test-nine,9_theo_5,7356,george,0_george_1,original,0.42752885818481445
+test-nine,9_theo_5,7356,george,0_george_1,bandpass,0.354470431804657
+test-nine,9_theo_7,6976,george,0_george_1,original,0.6323559880256653
+test-nine,9_theo_7,6976,george,0_george_1,bandpass,0.41924500465393066
+test-nine,9_theo_8,6698,george,0_george_1,original,0.40154045820236206
+test-nine,9_theo_8,6698,george,0_george_1,bandpass,0.45303791761398315
+test-nine,9_theo_9,6696,george,0_george_1,original,0.7220852971076965
+test-nine,9_theo_9,6696,george,0_george_1,bandpass,0.5720340609550476
+develop,5_yweweler_1,6694,george,0_george_1,original,0.17125724256038666
+develop,5_yweweler_3,6654,george,0_george_1,original,0.18084977567195892
+develop,5_yweweler_4,8016,george,0_george_1,original,0.4797835350036621
+develop,5_yweweler_7,7340,george,0_george_1,original,0.5483872294425964
+develop,5_yweweler_8,7038,george,0_george_1,original,0.29443591833114624
+develop,5_yweweler_9,8426,george,0_george_1,original,0.38121476769447327
+test-five,5_yweweler_10,8096,george,0_george_1,original,0.3256557881832123
+test-five,5_yweweler_10,8096,george,0_george_1,bandpass,0.35673919320106506
+test-five,5_yweweler_11,8144,george,0_george_1,original,0.46270427107810974
+test-five,5_yweweler_11,8144,george,0_george_1,bandpass,0.35155558586120605
+test-five,5_yweweler_12,7074,george,0_george_1,original,0.19014613330364227
+test-five,5_yweweler_12,7074,george,0_george_1,bandpass,0.24561987817287445
+test-five,5_yweweler_14,7902,george,0_george_1,original,0.31487488746643066
+test-five,5_yweweler_14,7902,george,0_george_1,bandpass,0.20693901181221008
+test-five,5_yweweler_15,8006,george,0_george_1,original,0.40801864862442017
+test-five,5_yweweler_15,8006,george,0_george_1,bandpass,0.41219115257263184
+test-five,5_yweweler_16,7980,george,0_george_1,original,0.2193274348974228
+test-five,5_yweweler_16,7980,george,0_george_1,bandpass,0.10805000364780426
+test-nine,9_yweweler_3,8850,george,0_george_1,original,0.25052741169929504
+test-nine,9_yweweler_3,8850,george,0_george_1,bandpass,0.1142585277557373
+test-nine,9_yweweler_4,6720,george,0_george_1,original,0.11234606802463531
+test-nine,9_yweweler_4,6720,george,0_george_1,bandpass,0.10021084547042847
+test-nine,9_yweweler_9,7014,george,0_george_1,original,0.3054679334163666
+test-nine,9_yweweler_9,7014,george,0_george_1,bandpass,0.32628053426742554
+test-nine,9_yweweler_10,6994,george,0_george_1,original,0.5985763669013977
+test-nine,9_yweweler_10,6994,george,0_george_1,bandpass,0.67702317237854
+test-nine,9_yweweler_11,6960,george,0_george_1,original,0.31582850217819214
+test-nine,9_yweweler_11,6960,george,0_george_1,bandpass,0.19156546890735626
+test-nine,9_yweweler_14,7142,george,0_george_1,original,0.3215676546096802
+test-nine,9_yweweler_14,7142,george,0_george_1,bandpass,0.19780860841274261
+develop,5_george_0,8960,george,0_george_1 0_george_2 0_george_3,original,0.6633705496788025
+develop,5_george_1,9222,george,0_george_1 0_george_2 0_george_3,original,0.7872402667999268
+develop,5_george_2,7708,george,0_george_1 0_george_2 0_george_3,original,0.7966121435165405
+develop,5_george_3,8006,george,0_george_1 0_george_2 0_george_3,original,0.7547377943992615
+develop,5_george_4,7606,george,0_george_1 0_george_2 0_george_3,original,0.4786674380302429
+develop,5_george_6,8794,george,0_george_1 0_george_2 0_george_3,original,0.8026631474494934
+test-five,5_george_7,8302,george,0_george_1 0_george_2 0_george_3,original,0.7789024114608765
+test-five,5_george_7,8302,george,0_george_1 0_george_2 0_george_3,bandpass,0.639872133731842
+test-five,5_george_8,6480,george,0_george_1 0_george_2 0_george_3,original,0.7540327906608582
+test-five,5_george_8,6480,george,0_george_1 0_george_2 0_george_3,bandpass,0.4952007830142975
+test-five,5_george_9,7390,george,0_george_1 0_george_2 0_george_3,original,0.8115841746330261
+test-five,5_george_9,7390,george,0_george_1 0_george_2 0_george_3,bandpass,0.6854004263877869
+test-five,5_george_12,6804,george,0_george_1 0_george_2 0_george_3,original,0.7978858947753906
+test-five,5_george_12,6804,george,0_george_1 0_george_2 0_george_3,bandpass,0.5551290512084961
+test-five,5_george_14,6758,george,0_george_1 0_george_2 0_george_3,original,0.6195724010467529
+test-five,5_george_14,6758,george,0_george_1 0_george_2 0_george_3,bandpass,0.5932682752609253
+test-five,5_george_15,6532,george,0_george_1 0_george_2 0_george_3,original,0.6932238936424255
+test-five,5_george_15,6532,george,0_george_1 0_george_2 0_george_3,bandpass,0.6031127572059631
+test-nine,9_george_0,8378,george,0_george_1 0_george_2 0_george_3,original,0.6936327815055847
+test-nine,9_george_0,8378,george,0_george_1 0_george_2 0_george_3,bandpass,0.6308885812759399
+test-nine,9_george_1,8000,george,0_george_1 0_george_2 0_george_3,original,0.47159522771835327
+test-nine,9_george_1,8000,george,0_george_1 0_george_2 0_george_3,bandpass,0.6776887774467468
+test-nine,9_george_2,7966,george,0_george_1 0_george_2 0_george_3,original,0.6767241954803467
+test-nine,9_george_2,7966,george,0_george_1 0_george_2 0_george_3,bandpass,0.45962145924568176
+test-nine,9_george_4,7904,george,0_george_1 0_george_2 0_george_3,original,0.6010762453079224
+test-nine,9_george_4,7904,george,0_george_1 0_george_2 0_george_3,bandpass,0.6269163489341736
+test-nine,9_george_5,8570,george,0_george_1 0_george_2 0_george_3,original,0.6071617603302002
+test-nine,9_george_5,8570,george,0_george_1 0_george_2 0_george_3,bandpass,0.503045380115509
+test-nine,9_george_6,9174,george,0_george_1 0_george_2 0_george_3,original,0.4671174883842468
+test-nine,9_george_6,9174,george,0_george_1 0_george_2 0_george_3,bandpass,0.5519710183143616
+develop,5_jackson_0,6788,george,0_george_1 0_george_2 0_george_3,original,0.365561306476593
+develop,5_jackson_1,6638,george,0_george_1 0_george_2 0_george_3,original,0.40311887860298157
+develop,5_jackson_2,7270,george,0_george_1 0_george_2 0_george_3,original,0.3309270739555359
+develop,5_jackson_4,8408,george,0_george_1 0_george_2 0_george_3,original,0.23860867321491241
+develop,5_jackson_9,9216,george,0_george_1 0_george_2 0_george_3,original,0.4985164701938629
+develop,5_jackson_11,7110,george,0_george_1 0_george_2 0_george_3,original,0.5167621374130249
+test-five,5_jackson_13,6746,george,0_george_1 0_george_2 0_george_3,original,0.4488278031349182
+test-five,5_jackson_13,6746,george,0_george_1 0_george_2 0_george_3,bandpass,0.3558593988418579
+test-five,5_jackson_15,6902,george,0_george_1 0_george_2 0_george_3,original,0.45649197697639465
+test-five,5_jackson_15,6902,george,0_george_1 0_george_2 0_george_3,bandpass,0.4312640428543091
+test-five,5_jackson_23,6494,george,0_george_1 0_george_2 0_george_3,original,0.4735448360443115
+test-five,5_jackson_23,6494,george,0_george_1 0_george_2 0_george_3,bandpass,0.49616095423698425
+test-five,5_jackson_26,6522,george,0_george_1 0_george_2 0_george_3,original,0.3692835569381714
+test-five,5_jackson_26,6522,george,0_george_1 0_george_2 0_george_3,bandpass,0.5296339988708496
+test-five,5_jackson_27,6470,george,0_george_1 0_george_2 0_george_3,original,0.3555079698562622
+test-five,5_jackson_27,6470,george,0_george_1 0_george_2 0_george_3,bandpass,0.33680078387260437
+test-five,5_jackson_29,7670,george,0_george_1 0_george_2 0_george_3,original,0.6412442326545715
+test-five,5_jackson_29,7670,george,0_george_1 0_george_2 0_george_3,bandpass,0.31675443053245544
+test-nine,9_jackson_0,9654,george,0_george_1 0_george_2 0_george_3,original,0.5431056022644043
+test-nine,9_jackson_0,9654,george,0_george_1 0_george_2 0_george_3,bandpass,0.39451900124549866
+test-nine,9_jackson_1,9046,george,0_george_1 0_george_2 0_george_3,original,0.5441259741783142
+test-nine,9_jackson_1,9046,george,0_george_1 0_george_2 0_george_3,bandpass,0.6046686172485352
+test-nine,9_jackson_2,9264,george,0_george_1 0_george_2 0_george_3,original,0.6204766631126404
+test-nine,9_jackson_2,9264,george,0_george_1 0_george_2 0_george_3,bandpass,0.4350184202194214
+test-nine,9_jackson_3,8600,george,0_george_1 0_george_2 0_george_3,original,0.5590866804122925
+test-nine,9_jackson_3,8600,george,0_george_1 0_george_2 0_george_3,bandpass,0.3647969663143158
+test-nine,9_jackson_4,9306,george,0_george_1 0_george_2 0_george_3,original,0.547528088092804
+test-nine,9_jackson_4,9306,george,0_george_1 0_george_2 0_george_3,bandpass,0.48260733485221863
+test-nine,9_jackson_5,9210,george,0_george_1 0_george_2 0_george_3,original,0.3762507736682892
+test-nine,9_jackson_5,9210,george,0_george_1 0_george_2 0_george_3,bandpass,0.2957555055618286
+develop,5_lucas_0,9604,george,0_george_1 0_george_2 0_george_3,original,0.5903457403182983
+develop,5_lucas_1,18356,george,0_george_1 0_george_2 0_george_3,original,0.47055232524871826
+develop,5_lucas_2,9274,george,0_george_1 0_george_2 0_george_3,original,0.490273654460907
+develop,5_lucas_3,8458,george,0_george_1 0_george_2 0_george_3,original,0.41222304105758667
+develop,5_lucas_4,8134,george,0_george_1 0_george_2 0_george_3,original,0.5662202835083008
+develop,5_lucas_5,9312,george,0_george_1 0_george_2 0_george_3,original,0.45069894194602966
+test-five,5_lucas_6,9532,george,0_george_1 0_george_2 0_george_3,original,0.572303295135498
+test-five,5_lucas_6,9532,george,0_george_1 0_george_2 0_george_3,bandpass,0.35895711183547974
+test-five,5_lucas_7,9704,george,0_george_1 0_george_2 0_george_3,original,0.5037651062011719
+test-five,5_lucas_7,9704,george,0_george_1 0_george_2 0_george_3,bandpass,0.47048014402389526
+test-five,5_lucas_8,10590,george,0_george_1 0_george_2 0_george_3,original,0.4282762408256531
+test-five,5_lucas_8,10590,george,0_george_1 0_george_2 0_george_3,bandpass,0.4996583163738251
+test-five,5_lucas_9,9166,george,0_george_1 0_george_2 0_george_3,original,0.554875373840332
+test-five,5_lucas_9,9166,george,0_george_1 0_george_2 0_george_3,bandpass,0.3828502595424652
+test-five,5_lucas_10,8998,george,0_george_1 0_george_2 0_george_3,original,0.36697351932525635
+test-five,5_lucas_10,8998,george,0_george_1 0_george_2 0_george_3,bandpass,0.20791220664978027
+test-five,5_lucas_11,10416,george,0_george_1 0_george_2 0_george_3,original,0.6245817542076111
+test-five,5_lucas_11,10416,george,0_george_1 0_george_2 0_george_3,bandpass,0.4123077690601349
+test-nine,9_lucas_0,8174,george,0_george_1 0_george_2 0_george_3,original,0.4469251036643982
+test-nine,9_lucas_0,8174,george,0_george_1 0_george_2 0_george_3,bandpass,0.3633089065551758
+test-nine,9_lucas_1,8968,george,0_george_1 0_george_2 0_george_3,original,0.4196682274341583
+test-nine,9_lucas_1,8968,george,0_george_1 0_george_2 0_george_3,bandpass,0.3001159131526947
+test-nine,9_lucas_2,7656,george,0_george_1 0_george_2 0_george_3,original,0.44318556785583496
+test-nine,9_lucas_2,7656,george,0_george_1 0_george_2 0_george_3,bandpass,0.2885160446166992
+test-nine,9_lucas_3,7252,george,0_george_1 0_george_2 0_george_3,original,0.4402678906917572
+test-nine,9_lucas_3,7252,george,0_george_1 0_george_2 0_george_3,bandpass,0.23831334710121155
+test-nine,9_lucas_4,7626,george,0_george_1 0_george_2 0_george_3,original,0.5244150757789612
+test-nine,9_lucas_4,7626,george,0_george_1 0_george_2 0_george_3,bandpass,0.45246949791908264
+test-nine,9_lucas_5,8680,george,0_george_1 0_george_2 0_george_3,original,0.4431496858596802
+test-nine,9_lucas_5,8680,george,0_george_1 0_george_2 0_george_3,bandpass,0.36917251348495483
+develop,5_nicolas_11,7634,george,0_george_1 0_george_2 0_george_3,original,0.6075730919837952
+develop,5_nicolas_12,6672,george,0_george_1 0_george_2 0_george_3,original,0.5478987693786621
+develop,5_nicolas_14,6798,george,0_george_1 0_george_2 0_george_3,original,0.4228426218032837
+develop,5_nicolas_15,6928,george,0_george_1 0_george_2 0_george_3,original,0.5455994009971619
+develop,5_nicolas_16,7698,george,0_george_1 0_george_2 0_george_3,original,0.5507226586341858
+develop,5_nicolas_28,6606,george,0_george_1 0_george_2 0_george_3,original,0.31384068727493286
+test-five,5_nicolas_31,8296,george,0_george_1 0_george_2 0_george_3,original,0.3990105092525482
+test-five,5_nicolas_31,8296,george,0_george_1 0_george_2 0_george_3,bandpass,0.45947694778442383
+test-five,5_nicolas_33,6562,george,0_george_1 0_george_2 0_george_3,original,0.3660532832145691
+test-five,5_nicolas_33,6562,george,0_george_1 0_george_2 0_george_3,bandpass,0.5270422101020813
+test-five,5_nicolas_35,7074,george,0_george_1 0_george_2 0_george_3,original,0.26128852367401123
+test-five,5_nicolas_35,7074,george,0_george_1 0_george_2 0_george_3,bandpass,0.23389357328414917
+test-five,5_nicolas_36,7010,george,0_george_1 0_george_2 0_george_3,original,0.5139132142066956
+test-five,5_nicolas_36,7010,george,0_george_1 0_george_2 0_george_3,bandpass,0.7675979137420654
+test-five,5_nicolas_37,6690,george,0_george_1 0_george_2 0_george_3,original,0.39405107498168945
+test-five,5_nicolas_37,6690,george,0_george_1 0_george_2 0_george_3,bandpass,0.434818297624588
+test-five,5_nicolas_47,6712,george,0_george_1 0_george_2 0_george_3,original,0.650597095489502
+test-five,5_nicolas_47,6712,george,0_george_1 0_george_2 0_george_3,bandpass,0.5183417797088623
+test-nine,9_nicolas_0,6670,george,0_george_1 0_george_2 0_george_3,original,0.6289782524108887
+test-nine,9_nicolas_0,6670,george,0_george_1 0_george_2 0_george_3,bandpass,0.5491318106651306
+test-nine,9_nicolas_1,7882,george,0_george_1 0_george_2 0_george_3,original,0.5977057814598083
+test-nine,9_nicolas_1,7882,george,0_george_1 0_george_2 0_george_3,bandpass,0.6132833957672119
+test-nine,9_nicolas_2,7094,george,0_george_1 0_george_2 0_george_3,original,0.7020237445831299
+test-nine,9_nicolas_2,7094,george,0_george_1 0_george_2 0_george_3,bandpass,0.6203837394714355
+test-nine,9_nicolas_3,6972,george,0_george_1 0_george_2 0_george_3,original,0.7024169564247131
+test-nine,9_nicolas_3,6972,george,0_george_1 0_george_2 0_george_3,bandpass,0.6327841281890869
+test-nine,9_nicolas_5,7518,george,0_george_1 0_george_2 0_george_3,original,0.4692261517047882
+test-nine,9_nicolas_5,7518,george,0_george_1 0_george_2 0_george_3,bandpass,0.5085836052894592
+test-nine,9_nicolas_6,8124,george,0_george_1 0_george_2 0_george_3,original,0.40428441762924194
+test-nine,9_nicolas_6,8124,george,0_george_1 0_george_2 0_george_3,bandpass,0.5201031565666199
+develop,5_theo_17,7634,george,0_george_1 0_george_2 0_george_3,original,0.5928682088851929
+develop,5_theo_19,8990,george,0_george_1 0_george_2 0_george_3,original,0.5278785228729248
+develop,5_theo_21,7262,george,0_george_1 0_george_2 0_george_3,original,0.6059252619743347
+develop,5_theo_22,8202,george,0_george_1 0_george_2 0_george_3,original,0.6321693658828735
+develop,5_theo_23,8554,george,0_george_1 0_george_2 0_george_3,original,0.6272475719451904
+develop,5_theo_26,8246,george,0_george_1 0_george_2 0_george_3,original,0.5590637922286987
+test-five,5_theo_27,8682,george,0_george_1 0_george_2 0_george_3,original,0.5314654111862183
+test-five,5_theo_27,8682,george,0_george_1 0_george_2 0_george_3,bandpass,0.6060824394226074
+test-five,5_theo_29,9332,george,0_george_1 0_george_2 0_george_3,original,0.6517629623413086
+test-five,5_theo_29,9332,george,0_george_1 0_george_2 0_george_3,bandpass,0.3562537133693695
+test-five,5_theo_30,10478,george,0_george_1 0_george_2 0_george_3,original,0.5710231065750122
+test-five,5_theo_30,10478,george,0_george_1 0_george_2 0_george_3,bandpass,0.45036017894744873
+test-five,5_theo_32,6990,george,0_george_1 0_george_2 0_george_3,original,0.5328190922737122
+test-five,5_theo_32,6990,george,0_george_1 0_george_2 0_george_3,bandpass,0.49930280447006226
+test-five,5_theo_33,7364,george,0_george_1 0_george_2 0_george_3,original,0.4596543312072754
+test-five,5_theo_33,7364,george,0_george_1 0_george_2 0_george_3,bandpass,0.2777237296104431
+test-five,5_theo_34,7706,george,0_george_1 0_george_2 0_george_3,original,0.547778844833374
+test-five,5_theo_34,7706,george,0_george_1 0_george_2 0_george_3,bandpass,0.4895745515823364
+test-nine,9_theo_3,7186,george,0_george_1 0_george_2 0_george_3,original,0.5963366627693176
+test-nine,9_theo_3,7186,george,0_george_1 0_george_2 0_george_3,bandpass,0.5520747900009155
+test-nine,9_theo_4,7070,george,0_george_1 0_george_2 0_george_3,original,0.5881341695785522
+test-nine,9_theo_4,7070,george,0_george_1 0_george_2 0_george_3,bandpass,0.3921491205692291
+test-nine,9_theo_5,7356,george,0_george_1 0_george_2 0_george_3,original,0.4612714946269989
+test-nine,9_theo_5,7356,george,0_george_1 0_george_2 0_george_3,bandpass,0.3250688314437866
+test-nine,9_theo_7,6976,george,0_george_1 0_george_2 0_george_3,original,0.5912054181098938
+test-nine,9_theo_7,6976,george,0_george_1 0_george_2 0_george_3,bandpass,0.5335147380828857
+test-nine,9_theo_8,6698,george,0_george_1 0_george_2 0_george_3,original,0.3402723968029022
+test-nine,9_theo_8,6698,george,0_george_1 0_george_2 0_george_3,bandpass,0.3875931203365326
+test-nine,9_theo_9,6696,george,0_george_1 0_george_2 0_george_3,original,0.7087271213531494
+test-nine,9_theo_9,6696,george,0_george_1 0_george_2 0_george_3,bandpass,0.6177632808685303
+develop,5_yweweler_1,6694,george,0_george_1 0_george_2 0_george_3,original,0.29718393087387085
+develop,5_yweweler_3,6654,george,0_george_1 0_george_2 0_george_3,original,0.32581090927124023
+develop,5_yweweler_4,8016,george,0_george_1 0_george_2 0_george_3,original,0.5769562721252441
+develop,5_yweweler_7,7340,george,0_george_1 0_george_2 0_george_3,original,0.6578989624977112
+develop,5_yweweler_8,7038,george,0_george_1 0_george_2 0_george_3,original,0.4750679135322571
+develop,5_yweweler_9,8426,george,0_george_1 0_george_2 0_george_3,original,0.5588642954826355
+test-five,5_yweweler_10,8096,george,0_george_1 0_george_2 0_george_3,original,0.4924217760562897
+test-five,5_yweweler_10,8096,george,0_george_1 0_george_2 0_george_3,bandpass,0.4257226884365082
+test-five,5_yweweler_11,8144,george,0_george_1 0_george_2 0_george_3,original,0.6390380859375
+test-five,5_yweweler_11,8144,george,0_george_1 0_george_2 0_george_3,bandpass,0.428509384393692
+test-five,5_yweweler_12,7074,george,0_george_1 0_george_2 0_george_3,original,0.356292188167572
+test-five,5_yweweler_12,7074,george,0_george_1 0_george_2 0_george_3,bandpass,0.3581613302230835
+test-five,5_yweweler_14,7902,george,0_george_1 0_george_2 0_george_3,original,0.461088091135025
+test-five,5_yweweler_14,7902,george,0_george_1 0_george_2 0_george_3,bandpass,0.3269970715045929
+test-five,5_yweweler_15,8006,george,0_george_1 0_george_2 0_george_3,original,0.5294963717460632
+test-five,5_yweweler_15,8006,george,0_george_1 0_george_2 0_george_3,bandpass,0.44087138772010803
+test-five,5_yweweler_16,7980,george,0_george_1 0_george_2 0_george_3,original,0.3905949294567108
+test-five,5_yweweler_16,7980,george,0_george_1 0_george_2 0_george_3,bandpass,0.2582618296146393
+test-nine,9_yweweler_3,8850,george,0_george_1 0_george_2 0_george_3,original,0.42884451150894165
+test-nine,9_yweweler_3,8850,george,0_george_1 0_george_2 0_george_3,bandpass,0.349039226770401
+test-nine,9_yweweler_4,6720,george,0_george_1 0_george_2 0_george_3,original,0.27847546339035034
+test-nine,9_yweweler_4,6720,george,0_george_1 0_george_2 0_george_3,bandpass,0.32746365666389465
+test-nine,9_yweweler_9,7014,george,0_george_1 0_george_2 0_george_3,original,0.553704559803009
+test-nine,9_yweweler_9,7014,george,0_george_1 0_george_2 0_george_3,bandpass,0.6082228422164917
+test-nine,9_yweweler_10,6994,george,0_george_1 0_george_2 0_george_3,original,0.7104454636573792
+test-nine,9_yweweler_10,6994,george,0_george_1 0_george_2 0_george_3,bandpass,0.6370829939842224
+test-nine,9_yweweler_11,6960,george,0_george_1 0_george_2 0_george_3,original,0.36765313148498535
+test-nine,9_yweweler_11,6960,george,0_george_1 0_george_2 0_george_3,bandpass,0.3630015552043915
+test-nine,9_yweweler_14,7142,george,0_george_1 0_george_2 0_george_3,original,0.5618481636047363
+test-nine,9_yweweler_14,7142,george,0_george_1 0_george_2 0_george_3,bandpass,0.44229960441589355
+develop,5_george_0,8960,jackson,0_jackson_0,original,0.5864503383636475
+develop,5_george_1,9222,jackson,0_jackson_0,original,0.6035759449005127
+develop,5_george_2,7708,jackson,0_jackson_0,original,0.6402077674865723
+develop,5_george_3,8006,jackson,0_jackson_0,original,0.5060874223709106
+develop,5_george_4,7606,jackson,0_jackson_0,original,0.4256204068660736
+develop,5_george_6,8794,jackson,0_jackson_0,original,0.4984731376171112
+test-five,5_george_7,8302,jackson,0_jackson_0,original,0.5911997556686401
+test-five,5_george_7,8302,jackson,0_jackson_0,bandpass,0.39209163188934326
+test-five,5_george_8,6480,jackson,0_jackson_0,original,0.6320741176605225
+test-five,5_george_8,6480,jackson,0_jackson_0,bandpass,0.700349748134613
+test-five,5_george_9,7390,jackson,0_jackson_0,original,0.5431164503097534
+test-five,5_george_9,7390,jackson,0_jackson_0,bandpass,0.4977205991744995
+test-five,5_george_12,6804,jackson,0_jackson_0,original,0.5419836640357971
+test-five,5_george_12,6804,jackson,0_jackson_0,bandpass,0.733040452003479
+test-five,5_george_14,6758,jackson,0_jackson_0,original,0.7847187519073486
+test-five,5_george_14,6758,jackson,0_jackson_0,bandpass,0.7906363606452942
+test-five,5_george_15,6532,jackson,0_jackson_0,original,0.7843230962753296
+test-five,5_george_15,6532,jackson,0_jackson_0,bandpass,0.3595094382762909
+test-nine,9_george_0,8378,jackson,0_jackson_0,original,0.5950373411178589
+test-nine,9_george_0,8378,jackson,0_jackson_0,bandpass,0.6128023862838745
+test-nine,9_george_1,8000,jackson,0_jackson_0,original,0.438056617975235
+test-nine,9_george_1,8000,jackson,0_jackson_0,bandpass,0.5902621746063232
+test-nine,9_george_2,7966,jackson,0_jackson_0,original,0.6145497560501099
+test-nine,9_george_2,7966,jackson,0_jackson_0,bandpass,0.5828234553337097
+test-nine,9_george_4,7904,jackson,0_jackson_0,original,0.598464846611023
+test-nine,9_george_4,7904,jackson,0_jackson_0,bandpass,0.6229953765869141
+test-nine,9_george_5,8570,jackson,0_jackson_0,original,0.6693090796470642
+test-nine,9_george_5,8570,jackson,0_jackson_0,bandpass,0.6673517823219299
+test-nine,9_george_6,9174,jackson,0_jackson_0,original,0.5604287385940552
+test-nine,9_george_6,9174,jackson,0_jackson_0,bandpass,0.6368016600608826
+develop,5_jackson_0,6788,jackson,0_jackson_0,original,0.6585811376571655
+develop,5_jackson_1,6638,jackson,0_jackson_0,original,0.5414880514144897
+develop,5_jackson_2,7270,jackson,0_jackson_0,original,0.6995709538459778
+develop,5_jackson_4,8408,jackson,0_jackson_0,original,0.6578453779220581
+develop,5_jackson_9,9216,jackson,0_jackson_0,original,0.5614770650863647
+develop,5_jackson_11,7110,jackson,0_jackson_0,original,0.763633131980896
+test-five,5_jackson_13,6746,jackson,0_jackson_0,original,0.43940654397010803
+test-five,5_jackson_13,6746,jackson,0_jackson_0,bandpass,0.4121747612953186
+test-five,5_jackson_15,6902,jackson,0_jackson_0,original,0.604873776435852
+test-five,5_jackson_15,6902,jackson,0_jackson_0,bandpass,0.5710738897323608
+test-five,5_jackson_23,6494,jackson,0_jackson_0,original,0.712662398815155
+test-five,5_jackson_23,6494,jackson,0_jackson_0,bandpass,0.5887727737426758
+test-five,5_jackson_26,6522,jackson,0_jackson_0,original,0.6567573547363281
+test-five,5_jackson_26,6522,jackson,0_jackson_0,bandpass,0.6199432015419006
+test-five,5_jackson_27,6470,jackson,0_jackson_0,original,0.6597796082496643
+test-five,5_jackson_27,6470,jackson,0_jackson_0,bandpass,0.5464830994606018
+test-five,5_jackson_29,7670,jackson,0_jackson_0,original,0.5695602297782898
+test-five,5_jackson_29,7670,jackson,0_jackson_0,bandpass,0.5255024433135986
+test-nine,9_jackson_0,9654,jackson,0_jackson_0,original,0.7174625396728516
+test-nine,9_jackson_0,9654,jackson,0_jackson_0,bandpass,0.5983757972717285
+test-nine,9_jackson_1,9046,jackson,0_jackson_0,original,0.6888157725334167
+test-nine,9_jackson_1,9046,jackson,0_jackson_0,bandpass,0.5628435611724854
+test-nine,9_jackson_2,9264,jackson,0_jackson_0,original,0.5582716464996338
+test-nine,9_jackson_2,9264,jackson,0_jackson_0,bandpass,0.6911993026733398
+test-nine,9_jackson_3,8600,jackson,0_jackson_0,original,0.6470847129821777
+test-nine,9_jackson_3,8600,jackson,0_jackson_0,bandpass,0.5406522750854492
+test-nine,9_jackson_4,9306,jackson,0_jackson_0,original,0.5505685806274414
+test-nine,9_jackson_4,9306,jackson,0_jackson_0,bandpass,0.6733160018920898
+test-nine,9_jackson_5,9210,jackson,0_jackson_0,original,0.5879450440406799
+test-nine,9_jackson_5,9210,jackson,0_jackson_0,bandpass,0.5819585919380188
+develop,5_lucas_0,9604,jackson,0_jackson_0,original,0.5243108868598938
+develop,5_lucas_1,18356,jackson,0_jackson_0,original,0.7928702235221863
+develop,5_lucas_2,9274,jackson,0_jackson_0,original,0.5002766847610474
+develop,5_lucas_3,8458,jackson,0_jackson_0,original,0.40216773748397827
+develop,5_lucas_4,8134,jackson,0_jackson_0,original,0.5916521549224854
+develop,5_lucas_5,9312,jackson,0_jackson_0,original,0.6392806172370911
+test-five,5_lucas_6,9532,jackson,0_jackson_0,original,0.475454181432724
+test-five,5_lucas_6,9532,jackson,0_jackson_0,bandpass,0.5034465193748474
+test-five,5_lucas_7,9704,jackson,0_jackson_0,original,0.4827291965484619
+test-five,5_lucas_7,9704,jackson,0_jackson_0,bandpass,0.6290571689605713
+test-five,5_lucas_8,10590,jackson,0_jackson_0,original,0.47785326838493347
+test-five,5_lucas_8,10590,jackson,0_jackson_0,bandpass,0.6047661304473877
+test-five,5_lucas_9,9166,jackson,0_jackson_0,original,0.401559054851532
+test-five,5_lucas_9,9166,jackson,0_jackson_0,bandpass,0.43121466040611267
+test-five,5_lucas_10,8998,jackson,0_jackson_0,original,0.38595694303512573
+test-five,5_lucas_10,8998,jackson,0_jackson_0,bandpass,0.5280463099479675
+test-five,5_lucas_11,10416,jackson,0_jackson_0,original,0.6117712259292603
+test-five,5_lucas_11,10416,jackson,0_jackson_0,bandpass,0.5797041654586792
+test-nine,9_lucas_0,8174,jackson,0_jackson_0,original,0.39302459359169006
+test-nine,9_lucas_0,8174,jackson,0_jackson_0,bandpass,0.4552731215953827
+test-nine,9_lucas_1,8968,jackson,0_jackson_0,original,0.5432876944541931
+test-nine,9_lucas_1,8968,jackson,0_jackson_0,bandpass,0.4663318395614624
+test-nine,9_lucas_2,7656,jackson,0_jackson_0,original,0.3947182297706604
+test-nine,9_lucas_2,7656,jackson,0_jackson_0,bandpass,0.433111310005188
+test-nine,9_lucas_3,7252,jackson,0_jackson_0,original,0.33450862765312195
+test-nine,9_lucas_3,7252,jackson,0_jackson_0,bandpass,0.2675768733024597
+test-nine,9_lucas_4,7626,jackson,0_jackson_0,original,0.6929532885551453
+test-nine,9_lucas_4,7626,jackson,0_jackson_0,bandpass,0.6628216505050659
+test-nine,9_lucas_5,8680,jackson,0_jackson_0,original,0.2610882520675659
+test-nine,9_lucas_5,8680,jackson,0_jackson_0,bandpass,0.3233223557472229
+develop,5_nicolas_11,7634,jackson,0_jackson_0,original,0.4891253709793091
+develop,5_nicolas_12,6672,jackson,0_jackson_0,original,0.5907211899757385
+develop,5_nicolas_14,6798,jackson,0_jackson_0,original,0.4775550365447998
+develop,5_nicolas_15,6928,jackson,0_jackson_0,original,0.6097007989883423
+develop,5_nicolas_16,7698,jackson,0_jackson_0,original,0.41224443912506104
+develop,5_nicolas_28,6606,jackson,0_jackson_0,original,0.3743993043899536
+test-five,5_nicolas_31,8296,jackson,0_jackson_0,original,0.3037828803062439
+test-five,5_nicolas_31,8296,jackson,0_jackson_0,bandpass,0.5732961893081665
+test-five,5_nicolas_33,6562,jackson,0_jackson_0,original,0.3710920512676239
+test-five,5_nicolas_33,6562,jackson,0_jackson_0,bandpass,0.6580246090888977
+test-five,5_nicolas_35,7074,jackson,0_jackson_0,original,0.33718886971473694
+test-five,5_nicolas_35,7074,jackson,0_jackson_0,bandpass,0.3674507439136505
+test-five,5_nicolas_36,7010,jackson,0_jackson_0,original,0.6223530173301697
+test-five,5_nicolas_36,7010,jackson,0_jackson_0,bandpass,0.43904727697372437
+test-five,5_nicolas_37,6690,jackson,0_jackson_0,original,0.46277761459350586
+test-five,5_nicolas_37,6690,jackson,0_jackson_0,bandpass,0.5265635251998901
+test-five,5_nicolas_47,6712,jackson,0_jackson_0,original,0.3781678080558777
+test-five,5_nicolas_47,6712,jackson,0_jackson_0,bandpass,0.28492358326911926
+test-nine,9_nicolas_0,6670,jackson,0_jackson_0,original,0.3350474536418915
+test-nine,9_nicolas_0,6670,jackson,0_jackson_0,bandpass,0.3200962543487549
+test-nine,9_nicolas_1,7882,jackson,0_jackson_0,original,0.4811790883541107
+test-nine,9_nicolas_1,7882,jackson,0_jackson_0,bandpass,0.4763420820236206
+test-nine,9_nicolas_2,7094,jackson,0_jackson_0,original,0.49846166372299194
+test-nine,9_nicolas_2,7094,jackson,0_jackson_0,bandpass,0.49165353178977966
+test-nine,9_nicolas_3,6972,jackson,0_jackson_0,original,0.5101821422576904
+test-nine,9_nicolas_3,6972,jackson,0_jackson_0,bandpass,0.5294890999794006
+test-nine,9_nicolas_5,7518,jackson,0_jackson_0,original,0.39017820358276367
+test-nine,9_nicolas_5,7518,jackson,0_jackson_0,bandpass,0.47125402092933655
+test-nine,9_nicolas_6,8124,jackson,0_jackson_0,original,0.41582056879997253
+test-nine,9_nicolas_6,8124,jackson,0_jackson_0,bandpass,0.35986244678497314
+develop,5_theo_17,7634,jackson,0_jackson_0,original,0.66771000623703
+develop,5_theo_19,8990,jackson,0_jackson_0,original,0.5006860494613647
+develop,5_theo_21,7262,jackson,0_jackson_0,original,0.5119917988777161
+develop,5_theo_22,8202,jackson,0_jackson_0,original,0.5291222333908081
+develop,5_theo_23,8554,jackson,0_jackson_0,original,0.6754773855209351
+develop,5_theo_26,8246,jackson,0_jackson_0,original,0.6432656049728394
+test-five,5_theo_27,8682,jackson,0_jackson_0,original,0.4205065667629242
+test-five,5_theo_27,8682,jackson,0_jackson_0,bandpass,0.583232045173645
+test-five,5_theo_29,9332,jackson,0_jackson_0,original,0.5049643516540527
+test-five,5_theo_29,9332,jackson,0_jackson_0,bandpass,0.7023495435714722
+test-five,5_theo_30,10478,jackson,0_jackson_0,original,0.6063859462738037
+test-five,5_theo_30,10478,jackson,0_jackson_0,bandpass,0.5229789018630981
+test-five,5_theo_32,6990,jackson,0_jackson_0,original,0.8475565314292908
+test-five,5_theo_32,6990,jackson,0_jackson_0,bandpass,0.735073447227478
+test-five,5_theo_33,7364,jackson,0_jackson_0,original,0.7729876041412354
+test-five,5_theo_33,7364,jackson,0_jackson_0,bandpass,0.6822569966316223
+test-five,5_theo_34,7706,jackson,0_jackson_0,original,0.5569884777069092
+test-five,5_theo_34,7706,jackson,0_jackson_0,bandpass,0.6363030672073364
+test-nine,9_theo_3,7186,jackson,0_jackson_0,original,0.6679370403289795
+test-nine,9_theo_3,7186,jackson,0_jackson_0,bandpass,0.5238661170005798
+test-nine,9_theo_4,7070,jackson,0_jackson_0,original,0.6017537713050842
+test-nine,9_theo_4,7070,jackson,0_jackson_0,bandpass,0.7058493494987488
+test-nine,9_theo_5,7356,jackson,0_jackson_0,original,0.6064006090164185
+test-nine,9_theo_5,7356,jackson,0_jackson_0,bandpass,0.31425920128822327
+test-nine,9_theo_7,6976,jackson,0_jackson_0,original,0.5547794699668884
+test-nine,9_theo_7,6976,jackson,0_jackson_0,bandpass,0.3339552879333496
+test-nine,9_theo_8,6698,jackson,0_jackson_0,original,0.27410340309143066
+test-nine,9_theo_8,6698,jackson,0_jackson_0,bandpass,0.3198161721229553
+test-nine,9_theo_9,6696,jackson,0_jackson_0,original,0.5369721055030823
+test-nine,9_theo_9,6696,jackson,0_jackson_0,bandpass,0.2663915455341339
+develop,5_yweweler_1,6694,jackson,0_jackson_0,original,0.3094367980957031
+develop,5_yweweler_3,6654,jackson,0_jackson_0,original,0.42585912346839905
+develop,5_yweweler_4,8016,jackson,0_jackson_0,original,0.4053075313568115
+develop,5_yweweler_7,7340,jackson,0_jackson_0,original,0.6841892004013062
+develop,5_yweweler_8,7038,jackson,0_jackson_0,original,0.4843441843986511
+develop,5_yweweler_9,8426,jackson,0_jackson_0,original,0.5092465281486511
+test-five,5_yweweler_10,8096,jackson,0_jackson_0,original,0.5684292912483215
+test-five,5_yweweler_10,8096,jackson,0_jackson_0,bandpass,0.5853407979011536
+test-five,5_yweweler_11,8144,jackson,0_jackson_0,original,0.48114606738090515
+test-five,5_yweweler_11,8144,jackson,0_jackson_0,bandpass,0.5066115856170654
+test-five,5_yweweler_12,7074,jackson,0_jackson_0,original,0.38712361454963684
+test-five,5_yweweler_12,7074,jackson,0_jackson_0,bandpass,0.45797812938690186
+test-five,5_yweweler_14,7902,jackson,0_jackson_0,original,0.48538511991500854
+test-five,5_yweweler_14,7902,jackson,0_jackson_0,bandpass,0.4449082612991333
+test-five,5_yweweler_15,8006,jackson,0_jackson_0,original,0.4659799039363861
+test-five,5_yweweler_15,8006,jackson,0_jackson_0,bandpass,0.4668402671813965
+test-five,5_yweweler_16,7980,jackson,0_jackson_0,original,0.5536527037620544
+test-five,5_yweweler_16,7980,jackson,0_jackson_0,bandpass,0.4628245532512665
+test-nine,9_yweweler_3,8850,jackson,0_jackson_0,original,0.7713594436645508
+test-nine,9_yweweler_3,8850,jackson,0_jackson_0,bandpass,0.6058807373046875
+test-nine,9_yweweler_4,6720,jackson,0_jackson_0,original,0.4260420501232147
+test-nine,9_yweweler_4,6720,jackson,0_jackson_0,bandpass,0.3910461962223053
+test-nine,9_yweweler_9,7014,jackson,0_jackson_0,original,0.675446093082428
+test-nine,9_yweweler_9,7014,jackson,0_jackson_0,bandpass,0.6451160311698914
+test-nine,9_yweweler_10,6994,jackson,0_jackson_0,original,0.5854650139808655
+test-nine,9_yweweler_10,6994,jackson,0_jackson_0,bandpass,0.5359016060829163
+test-nine,9_yweweler_11,6960,jackson,0_jackson_0,original,0.4025120139122009
+test-nine,9_yweweler_11,6960,jackson,0_jackson_0,bandpass,0.30741629004478455
+test-nine,9_yweweler_14,7142,jackson,0_jackson_0,original,0.6237838268280029
+test-nine,9_yweweler_14,7142,jackson,0_jackson_0,bandpass,0.6452738642692566
+develop,5_george_0,8960,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5918944478034973
+develop,5_george_1,9222,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5739436745643616
+develop,5_george_2,7708,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6258362531661987
+develop,5_george_3,8006,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5194846987724304
+develop,5_george_4,7606,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4513149559497833
+develop,5_george_6,8794,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4978240132331848
+test-five,5_george_7,8302,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.563598096370697
+test-five,5_george_7,8302,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.44601526856422424
+test-five,5_george_8,6480,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6383354663848877
+test-five,5_george_8,6480,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6770132184028625
+test-five,5_george_9,7390,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5368307828903198
+test-five,5_george_9,7390,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5701226592063904
+test-five,5_george_12,6804,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5125330090522766
+test-five,5_george_12,6804,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6753768920898438
+test-five,5_george_14,6758,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.7010370492935181
+test-five,5_george_14,6758,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.7327870726585388
+test-five,5_george_15,6532,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6967682838439941
+test-five,5_george_15,6532,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.392042875289917
+test-nine,9_george_0,8378,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5944604873657227
+test-nine,9_george_0,8378,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6346049904823303
+test-nine,9_george_1,8000,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.44235190749168396
+test-nine,9_george_1,8000,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6297145485877991
+test-nine,9_george_2,7966,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5918891429901123
+test-nine,9_george_2,7966,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5887517929077148
+test-nine,9_george_4,7904,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5891586542129517
+test-nine,9_george_4,7904,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6453675627708435
+test-nine,9_george_5,8570,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6658608913421631
+test-nine,9_george_5,8570,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6819313168525696
+test-nine,9_george_6,9174,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5730534791946411
+test-nine,9_george_6,9174,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6413490772247314
+develop,5_jackson_0,6788,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6495671272277832
+develop,5_jackson_1,6638,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.571824312210083
+develop,5_jackson_2,7270,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6889635920524597
+develop,5_jackson_4,8408,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6298730969429016
+develop,5_jackson_9,9216,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5741603970527649
+develop,5_jackson_11,7110,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.834537923336029
+test-five,5_jackson_13,6746,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4929795265197754
+test-five,5_jackson_13,6746,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.42413607239723206
+test-five,5_jackson_15,6902,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6520035266876221
+test-five,5_jackson_15,6902,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6171445250511169
+test-five,5_jackson_23,6494,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.661250650882721
+test-five,5_jackson_23,6494,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5991191864013672
+test-five,5_jackson_26,6522,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.7226054668426514
+test-five,5_jackson_26,6522,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6895900368690491
+test-five,5_jackson_27,6470,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.731407880783081
+test-five,5_jackson_27,6470,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.580802321434021
+test-five,5_jackson_29,7670,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6137518286705017
+test-five,5_jackson_29,7670,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5771268606185913
+test-nine,9_jackson_0,9654,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6680908203125
+test-nine,9_jackson_0,9654,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5841984152793884
+test-nine,9_jackson_1,9046,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6852265000343323
+test-nine,9_jackson_1,9046,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5319254994392395
+test-nine,9_jackson_2,9264,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5687435865402222
+test-nine,9_jackson_2,9264,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6989465951919556
+test-nine,9_jackson_3,8600,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6452785134315491
+test-nine,9_jackson_3,8600,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5500616431236267
+test-nine,9_jackson_4,9306,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5573858618736267
+test-nine,9_jackson_4,9306,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.7165736556053162
+test-nine,9_jackson_5,9210,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.585446298122406
+test-nine,9_jackson_5,9210,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5725152492523193
+develop,5_lucas_0,9604,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5840392112731934
+develop,5_lucas_1,18356,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.837167501449585
+develop,5_lucas_2,9274,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5644399523735046
+develop,5_lucas_3,8458,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4716833829879761
+develop,5_lucas_4,8134,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6126192808151245
+develop,5_lucas_5,9312,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6630942225456238
+test-five,5_lucas_6,9532,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5310985445976257
+test-five,5_lucas_6,9532,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5933133363723755
+test-five,5_lucas_7,9704,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.55978924036026
+test-five,5_lucas_7,9704,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.7238764762878418
+test-five,5_lucas_8,10590,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5332009196281433
+test-five,5_lucas_8,10590,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6389377117156982
+test-five,5_lucas_9,9166,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.47301000356674194
+test-five,5_lucas_9,9166,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5455660223960876
+test-five,5_lucas_10,8998,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4830193519592285
+test-five,5_lucas_10,8998,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6488581895828247
+test-five,5_lucas_11,10416,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.651842474937439
+test-five,5_lucas_11,10416,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6787891983985901
+test-nine,9_lucas_0,8174,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4001252353191376
+test-nine,9_lucas_0,8174,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.46908724308013916
+test-nine,9_lucas_1,8968,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5530256628990173
+test-nine,9_lucas_1,8968,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.4932035207748413
+test-nine,9_lucas_2,7656,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4306959807872772
+test-nine,9_lucas_2,7656,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.45440757274627686
+test-nine,9_lucas_3,7252,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.38199523091316223
+test-nine,9_lucas_3,7252,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.32061833143234253
+test-nine,9_lucas_4,7626,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.7189779281616211
+test-nine,9_lucas_4,7626,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.7029772400856018
+test-nine,9_lucas_5,8680,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.3435148298740387
+test-nine,9_lucas_5,8680,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.36516693234443665
+develop,5_nicolas_11,7634,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.49940812587738037
+develop,5_nicolas_12,6672,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5905894041061401
+develop,5_nicolas_14,6798,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5607996582984924
+develop,5_nicolas_15,6928,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6511597037315369
+develop,5_nicolas_16,7698,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.45439741015434265
+develop,5_nicolas_28,6606,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.3825518488883972
+test-five,5_nicolas_31,8296,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.33545297384262085
+test-five,5_nicolas_31,8296,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5938940048217773
+test-five,5_nicolas_33,6562,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.44819211959838867
+test-five,5_nicolas_33,6562,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.7130884528160095
+test-five,5_nicolas_35,7074,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.346273809671402
+test-five,5_nicolas_35,7074,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.3684999346733093
+test-five,5_nicolas_36,7010,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6354656219482422
+test-five,5_nicolas_36,7010,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.4417135417461395
+test-five,5_nicolas_37,6690,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5198191404342651
+test-five,5_nicolas_37,6690,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5278602242469788
+test-five,5_nicolas_47,6712,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4000641703605652
+test-five,5_nicolas_47,6712,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.2802976071834564
+test-nine,9_nicolas_0,6670,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.3261755108833313
+test-nine,9_nicolas_0,6670,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.3193207383155823
+test-nine,9_nicolas_1,7882,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4802519977092743
+test-nine,9_nicolas_1,7882,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.49811145663261414
+test-nine,9_nicolas_2,7094,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5285196900367737
+test-nine,9_nicolas_2,7094,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5299699306488037
+test-nine,9_nicolas_3,6972,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5208097696304321
+test-nine,9_nicolas_3,6972,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5556742548942566
+test-nine,9_nicolas_5,7518,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.42570093274116516
+test-nine,9_nicolas_5,7518,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.49271392822265625
+test-nine,9_nicolas_6,8124,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.3953973054885864
+test-nine,9_nicolas_6,8124,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.3837439715862274
+develop,5_theo_17,7634,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.7215147018432617
+develop,5_theo_19,8990,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5218701362609863
+develop,5_theo_21,7262,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5094773769378662
+develop,5_theo_22,8202,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5898728370666504
+develop,5_theo_23,8554,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.7441142201423645
+develop,5_theo_26,8246,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6409716010093689
+test-five,5_theo_27,8682,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4146285653114319
+test-five,5_theo_27,8682,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.570414125919342
+test-five,5_theo_29,9332,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5107017159461975
+test-five,5_theo_29,9332,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.7276649475097656
+test-five,5_theo_30,10478,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5847551822662354
+test-five,5_theo_30,10478,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5033282041549683
+test-five,5_theo_32,6990,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.8681063652038574
+test-five,5_theo_32,6990,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.8218387365341187
+test-five,5_theo_33,7364,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.7493861317634583
+test-five,5_theo_33,7364,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6537837386131287
+test-five,5_theo_34,7706,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6123631000518799
+test-five,5_theo_34,7706,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6436648368835449
+test-nine,9_theo_3,7186,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5925130844116211
+test-nine,9_theo_3,7186,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5057356357574463
+test-nine,9_theo_4,7070,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6381412744522095
+test-nine,9_theo_4,7070,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.7638304829597473
+test-nine,9_theo_5,7356,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5834510326385498
+test-nine,9_theo_5,7356,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.35712721943855286
+test-nine,9_theo_7,6976,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5839677453041077
+test-nine,9_theo_7,6976,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.34215688705444336
+test-nine,9_theo_8,6698,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.2779555022716522
+test-nine,9_theo_8,6698,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.3367050886154175
+test-nine,9_theo_9,6696,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5770572423934937
+test-nine,9_theo_9,6696,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.2753174304962158
+develop,5_yweweler_1,6694,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.3051261901855469
+develop,5_yweweler_3,6654,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4225761890411377
+develop,5_yweweler_4,8016,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.4008932411670685
+develop,5_yweweler_7,7340,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.6719282269477844
+develop,5_yweweler_8,7038,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.44282883405685425
+develop,5_yweweler_9,8426,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5118842124938965
+test-five,5_yweweler_10,8096,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5761902332305908
+test-five,5_yweweler_10,8096,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.6027261018753052
+test-five,5_yweweler_11,8144,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.46703386306762695
+test-five,5_yweweler_11,8144,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5535629391670227
+test-five,5_yweweler_12,7074,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.38570958375930786
+test-five,5_yweweler_12,7074,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.4934777617454529
+test-five,5_yweweler_14,7902,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5036319494247437
+test-five,5_yweweler_14,7902,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.4787367284297943
+test-five,5_yweweler_15,8006,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.48443320393562317
+test-five,5_yweweler_15,8006,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.512374758720398
+test-five,5_yweweler_16,7980,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5149491429328918
+test-five,5_yweweler_16,7980,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.43240591883659363
+test-nine,9_yweweler_3,8850,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.7104910016059875
+test-nine,9_yweweler_3,8850,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5911968350410461
+test-nine,9_yweweler_4,6720,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.41554969549179077
+test-nine,9_yweweler_4,6720,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.3866809010505676
+test-nine,9_yweweler_9,7014,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5887566208839417
+test-nine,9_yweweler_9,7014,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5988315939903259
+test-nine,9_yweweler_10,6994,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.549342930316925
+test-nine,9_yweweler_10,6994,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.5860792994499207
+test-nine,9_yweweler_11,6960,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.35603663325309753
+test-nine,9_yweweler_11,6960,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.3175353705883026
+test-nine,9_yweweler_14,7142,jackson,0_jackson_0 0_jackson_1 0_jackson_2,original,0.5715091824531555
+test-nine,9_yweweler_14,7142,jackson,0_jackson_0 0_jackson_1 0_jackson_2,bandpass,0.654248833656311
+develop,5_george_0,8960,lucas,0_lucas_0,original,0.5592936277389526
+develop,5_george_1,9222,lucas,0_lucas_0,original,0.5905919075012207
+develop,5_george_2,7708,lucas,0_lucas_0,original,0.6560930013656616
+develop,5_george_3,8006,lucas,0_lucas_0,original,0.6849006414413452
+develop,5_george_4,7606,lucas,0_lucas_0,original,0.3226262927055359
+develop,5_george_6,8794,lucas,0_lucas_0,original,0.5842926502227783
+test-five,5_george_7,8302,lucas,0_lucas_0,original,0.6178595423698425
+test-five,5_george_7,8302,lucas,0_lucas_0,bandpass,0.5382778644561768
+test-five,5_george_8,6480,lucas,0_lucas_0,original,0.6803053617477417
+test-five,5_george_8,6480,lucas,0_lucas_0,bandpass,0.5296347737312317
+test-five,5_george_9,7390,lucas,0_lucas_0,original,0.5934013724327087
+test-five,5_george_9,7390,lucas,0_lucas_0,bandpass,0.5626088380813599
+test-five,5_george_12,6804,lucas,0_lucas_0,original,0.4919174611568451
+test-five,5_george_12,6804,lucas,0_lucas_0,bandpass,0.49092692136764526
+test-five,5_george_14,6758,lucas,0_lucas_0,original,0.5859700441360474
+test-five,5_george_14,6758,lucas,0_lucas_0,bandpass,0.587103545665741
+test-five,5_george_15,6532,lucas,0_lucas_0,original,0.5517677068710327
+test-five,5_george_15,6532,lucas,0_lucas_0,bandpass,0.5385754704475403
+test-nine,9_george_0,8378,lucas,0_lucas_0,original,0.6793379187583923
+test-nine,9_george_0,8378,lucas,0_lucas_0,bandpass,0.531406044960022
+test-nine,9_george_1,8000,lucas,0_lucas_0,original,0.3146640658378601
+test-nine,9_george_1,8000,lucas,0_lucas_0,bandpass,0.6597070693969727
+test-nine,9_george_2,7966,lucas,0_lucas_0,original,0.46680504083633423
+test-nine,9_george_2,7966,lucas,0_lucas_0,bandpass,0.4780774414539337
+test-nine,9_george_4,7904,lucas,0_lucas_0,original,0.443077027797699
+test-nine,9_george_4,7904,lucas,0_lucas_0,bandpass,0.574806272983551
+test-nine,9_george_5,8570,lucas,0_lucas_0,original,0.5651471614837646
+test-nine,9_george_5,8570,lucas,0_lucas_0,bandpass,0.5211603045463562
+test-nine,9_george_6,9174,lucas,0_lucas_0,original,0.4308800995349884
+test-nine,9_george_6,9174,lucas,0_lucas_0,bandpass,0.5045381188392639
+develop,5_jackson_0,6788,lucas,0_lucas_0,original,0.3116270899772644
+develop,5_jackson_1,6638,lucas,0_lucas_0,original,0.30261850357055664
+develop,5_jackson_2,7270,lucas,0_lucas_0,original,0.5105538964271545
+develop,5_jackson_4,8408,lucas,0_lucas_0,original,0.4223635196685791
+develop,5_jackson_9,9216,lucas,0_lucas_0,original,0.41356009244918823
+develop,5_jackson_11,7110,lucas,0_lucas_0,original,0.5681527256965637
+test-five,5_jackson_13,6746,lucas,0_lucas_0,original,0.49717196822166443
+test-five,5_jackson_13,6746,lucas,0_lucas_0,bandpass,0.2743304967880249
+test-five,5_jackson_15,6902,lucas,0_lucas_0,original,0.4932928681373596
+test-five,5_jackson_15,6902,lucas,0_lucas_0,bandpass,0.44846874475479126
+test-five,5_jackson_23,6494,lucas,0_lucas_0,original,0.3910265564918518
+test-five,5_jackson_23,6494,lucas,0_lucas_0,bandpass,0.42449164390563965
+test-five,5_jackson_26,6522,lucas,0_lucas_0,original,0.5079681873321533
+test-five,5_jackson_26,6522,lucas,0_lucas_0,bandpass,0.6474043726921082
+test-five,5_jackson_27,6470,lucas,0_lucas_0,original,0.4407848119735718
+test-five,5_jackson_27,6470,lucas,0_lucas_0,bandpass,0.37331345677375793
+test-five,5_jackson_29,7670,lucas,0_lucas_0,original,0.596125066280365
+test-five,5_jackson_29,7670,lucas,0_lucas_0,bandpass,0.37189313769340515
+test-nine,9_jackson_0,9654,lucas,0_lucas_0,original,0.43290016055107117
+test-nine,9_jackson_0,9654,lucas,0_lucas_0,bandpass,0.3360799551010132
+test-nine,9_jackson_1,9046,lucas,0_lucas_0,original,0.6534609794616699
+test-nine,9_jackson_1,9046,lucas,0_lucas_0,bandpass,0.36341169476509094
+test-nine,9_jackson_2,9264,lucas,0_lucas_0,original,0.4191262722015381
+test-nine,9_jackson_2,9264,lucas,0_lucas_0,bandpass,0.45575833320617676
+test-nine,9_jackson_3,8600,lucas,0_lucas_0,original,0.38727396726608276
+test-nine,9_jackson_3,8600,lucas,0_lucas_0,bandpass,0.33033034205436707
+test-nine,9_jackson_4,9306,lucas,0_lucas_0,original,0.37439051270484924
+test-nine,9_jackson_4,9306,lucas,0_lucas_0,bandpass,0.5107141137123108
+test-nine,9_jackson_5,9210,lucas,0_lucas_0,original,0.37833714485168457
+test-nine,9_jackson_5,9210,lucas,0_lucas_0,bandpass,0.29527926445007324
+develop,5_lucas_0,9604,lucas,0_lucas_0,original,0.5564220547676086
+develop,5_lucas_1,18356,lucas,0_lucas_0,original,0.6528393626213074
+develop,5_lucas_2,9274,lucas,0_lucas_0,original,0.5692058801651001
+develop,5_lucas_3,8458,lucas,0_lucas_0,original,0.42946988344192505
+develop,5_lucas_4,8134,lucas,0_lucas_0,original,0.5928140878677368
+develop,5_lucas_5,9312,lucas,0_lucas_0,original,0.6673839688301086
+test-five,5_lucas_6,9532,lucas,0_lucas_0,original,0.642900288105011
+test-five,5_lucas_6,9532,lucas,0_lucas_0,bandpass,0.5301133394241333
+test-five,5_lucas_7,9704,lucas,0_lucas_0,original,0.5872123837471008
+test-five,5_lucas_7,9704,lucas,0_lucas_0,bandpass,0.6211521029472351
+test-five,5_lucas_8,10590,lucas,0_lucas_0,original,0.48416003584861755
+test-five,5_lucas_8,10590,lucas,0_lucas_0,bandpass,0.5536882281303406
+test-five,5_lucas_9,9166,lucas,0_lucas_0,original,0.5958910584449768
+test-five,5_lucas_9,9166,lucas,0_lucas_0,bandpass,0.5754109025001526
+test-five,5_lucas_10,8998,lucas,0_lucas_0,original,0.5232189893722534
+test-five,5_lucas_10,8998,lucas,0_lucas_0,bandpass,0.5450416803359985
+test-five,5_lucas_11,10416,lucas,0_lucas_0,original,0.6911908388137817
+test-five,5_lucas_11,10416,lucas,0_lucas_0,bandpass,0.638654351234436
+test-nine,9_lucas_0,8174,lucas,0_lucas_0,original,0.2310660034418106
+test-nine,9_lucas_0,8174,lucas,0_lucas_0,bandpass,0.23948007822036743
+test-nine,9_lucas_1,8968,lucas,0_lucas_0,original,0.38074585795402527
+test-nine,9_lucas_1,8968,lucas,0_lucas_0,bandpass,0.2798941135406494
+test-nine,9_lucas_2,7656,lucas,0_lucas_0,original,0.29785722494125366
+test-nine,9_lucas_2,7656,lucas,0_lucas_0,bandpass,0.27171021699905396
+test-nine,9_lucas_3,7252,lucas,0_lucas_0,original,0.28681105375289917
+test-nine,9_lucas_3,7252,lucas,0_lucas_0,bandpass,0.21288125216960907
+test-nine,9_lucas_4,7626,lucas,0_lucas_0,original,0.6063182353973389
+test-nine,9_lucas_4,7626,lucas,0_lucas_0,bandpass,0.5463787317276001
+test-nine,9_lucas_5,8680,lucas,0_lucas_0,original,0.30565664172172546
+test-nine,9_lucas_5,8680,lucas,0_lucas_0,bandpass,0.2610575258731842
+develop,5_nicolas_11,7634,lucas,0_lucas_0,original,0.43486031889915466
+develop,5_nicolas_12,6672,lucas,0_lucas_0,original,0.4646698236465454
+develop,5_nicolas_14,6798,lucas,0_lucas_0,original,0.4274144172668457
+develop,5_nicolas_15,6928,lucas,0_lucas_0,original,0.525779128074646
+develop,5_nicolas_16,7698,lucas,0_lucas_0,original,0.3525802195072174
+develop,5_nicolas_28,6606,lucas,0_lucas_0,original,0.21208693087100983
+test-five,5_nicolas_31,8296,lucas,0_lucas_0,original,0.2599155604839325
+test-five,5_nicolas_31,8296,lucas,0_lucas_0,bandpass,0.5274664163589478
+test-five,5_nicolas_33,6562,lucas,0_lucas_0,original,0.3121406137943268
+test-five,5_nicolas_33,6562,lucas,0_lucas_0,bandpass,0.7153192162513733
+test-five,5_nicolas_35,7074,lucas,0_lucas_0,original,0.24469703435897827
+test-five,5_nicolas_35,7074,lucas,0_lucas_0,bandpass,0.326832115650177
+test-five,5_nicolas_36,7010,lucas,0_lucas_0,original,0.4834469258785248
+test-five,5_nicolas_36,7010,lucas,0_lucas_0,bandpass,0.6514959335327148
+test-five,5_nicolas_37,6690,lucas,0_lucas_0,original,0.35392996668815613
+test-five,5_nicolas_37,6690,lucas,0_lucas_0,bandpass,0.4133736491203308
+test-five,5_nicolas_47,6712,lucas,0_lucas_0,original,0.32153192162513733
+test-five,5_nicolas_47,6712,lucas,0_lucas_0,bandpass,0.32644525170326233
+test-nine,9_nicolas_0,6670,lucas,0_lucas_0,original,0.42611637711524963
+test-nine,9_nicolas_0,6670,lucas,0_lucas_0,bandpass,0.4972758889198303
+test-nine,9_nicolas_1,7882,lucas,0_lucas_0,original,0.3728078007698059
+test-nine,9_nicolas_1,7882,lucas,0_lucas_0,bandpass,0.5033989548683167
+test-nine,9_nicolas_2,7094,lucas,0_lucas_0,original,0.5347098112106323
+test-nine,9_nicolas_2,7094,lucas,0_lucas_0,bandpass,0.5742588639259338
+test-nine,9_nicolas_3,6972,lucas,0_lucas_0,original,0.4537337124347687
+test-nine,9_nicolas_3,6972,lucas,0_lucas_0,bandpass,0.5299791693687439
+test-nine,9_nicolas_5,7518,lucas,0_lucas_0,original,0.30875715613365173
+test-nine,9_nicolas_5,7518,lucas,0_lucas_0,bandpass,0.4227294623851776
+test-nine,9_nicolas_6,8124,lucas,0_lucas_0,original,0.32164648175239563
+test-nine,9_nicolas_6,8124,lucas,0_lucas_0,bandpass,0.4213945269584656
+develop,5_theo_17,7634,lucas,0_lucas_0,original,0.7154712677001953
+develop,5_theo_19,8990,lucas,0_lucas_0,original,0.3890465497970581
+develop,5_theo_21,7262,lucas,0_lucas_0,original,0.5253844857215881
+develop,5_theo_22,8202,lucas,0_lucas_0,original,0.6244792342185974
+develop,5_theo_23,8554,lucas,0_lucas_0,original,0.6886076927185059
+develop,5_theo_26,8246,lucas,0_lucas_0,original,0.5340816378593445
+test-five,5_theo_27,8682,lucas,0_lucas_0,original,0.5141063928604126
+test-five,5_theo_27,8682,lucas,0_lucas_0,bandpass,0.6194518804550171
+test-five,5_theo_29,9332,lucas,0_lucas_0,original,0.46668893098831177
+test-five,5_theo_29,9332,lucas,0_lucas_0,bandpass,0.513531506061554
+test-five,5_theo_30,10478,lucas,0_lucas_0,original,0.54765784740448
+test-five,5_theo_30,10478,lucas,0_lucas_0,bandpass,0.4969123601913452
+test-five,5_theo_32,6990,lucas,0_lucas_0,original,0.6064544916152954
+test-five,5_theo_32,6990,lucas,0_lucas_0,bandpass,0.7341815829277039
+test-five,5_theo_33,7364,lucas,0_lucas_0,original,0.6628744602203369
+test-five,5_theo_33,7364,lucas,0_lucas_0,bandpass,0.5132055282592773
+test-five,5_theo_34,7706,lucas,0_lucas_0,original,0.5954332947731018
+test-five,5_theo_34,7706,lucas,0_lucas_0,bandpass,0.6363027691841125
+test-nine,9_theo_3,7186,lucas,0_lucas_0,original,0.6381585001945496
+test-nine,9_theo_3,7186,lucas,0_lucas_0,bandpass,0.6164727210998535
+test-nine,9_theo_4,7070,lucas,0_lucas_0,original,0.6590659618377686
+test-nine,9_theo_4,7070,lucas,0_lucas_0,bandpass,0.6795064806938171
+test-nine,9_theo_5,7356,lucas,0_lucas_0,original,0.5528209209442139
+test-nine,9_theo_5,7356,lucas,0_lucas_0,bandpass,0.5322856903076172
+test-nine,9_theo_7,6976,lucas,0_lucas_0,original,0.6391614675521851
+test-nine,9_theo_7,6976,lucas,0_lucas_0,bandpass,0.2902460992336273
+test-nine,9_theo_8,6698,lucas,0_lucas_0,original,0.49246519804000854
+test-nine,9_theo_8,6698,lucas,0_lucas_0,bandpass,0.5741974711418152
+test-nine,9_theo_9,6696,lucas,0_lucas_0,original,0.5490655899047852
+test-nine,9_theo_9,6696,lucas,0_lucas_0,bandpass,0.3642580807209015
+develop,5_yweweler_1,6694,lucas,0_lucas_0,original,0.19201336801052094
+develop,5_yweweler_3,6654,lucas,0_lucas_0,original,0.270812451839447
+develop,5_yweweler_4,8016,lucas,0_lucas_0,original,0.3636949062347412
+develop,5_yweweler_7,7340,lucas,0_lucas_0,original,0.604240894317627
+develop,5_yweweler_8,7038,lucas,0_lucas_0,original,0.2831285893917084
+develop,5_yweweler_9,8426,lucas,0_lucas_0,original,0.37909114360809326
+test-five,5_yweweler_10,8096,lucas,0_lucas_0,original,0.42510807514190674
+test-five,5_yweweler_10,8096,lucas,0_lucas_0,bandpass,0.5394011735916138
+test-five,5_yweweler_11,8144,lucas,0_lucas_0,original,0.316376268863678
+test-five,5_yweweler_11,8144,lucas,0_lucas_0,bandpass,0.4171754717826843
+test-five,5_yweweler_12,7074,lucas,0_lucas_0,original,0.22015899419784546
+test-five,5_yweweler_12,7074,lucas,0_lucas_0,bandpass,0.36248779296875
+test-five,5_yweweler_14,7902,lucas,0_lucas_0,original,0.29209938645362854
+test-five,5_yweweler_14,7902,lucas,0_lucas_0,bandpass,0.27947911620140076
+test-five,5_yweweler_15,8006,lucas,0_lucas_0,original,0.39262330532073975
+test-five,5_yweweler_15,8006,lucas,0_lucas_0,bandpass,0.5233243703842163
+test-five,5_yweweler_16,7980,lucas,0_lucas_0,original,0.3172318935394287
+test-five,5_yweweler_16,7980,lucas,0_lucas_0,bandpass,0.2616514563560486
+test-nine,9_yweweler_3,8850,lucas,0_lucas_0,original,0.44279906153678894
+test-nine,9_yweweler_3,8850,lucas,0_lucas_0,bandpass,0.29264336824417114
+test-nine,9_yweweler_4,6720,lucas,0_lucas_0,original,0.21998971700668335
+test-nine,9_yweweler_4,6720,lucas,0_lucas_0,bandpass,0.17271290719509125
+test-nine,9_yweweler_9,7014,lucas,0_lucas_0,original,0.3636085093021393
+test-nine,9_yweweler_9,7014,lucas,0_lucas_0,bandpass,0.4074666202068329
+test-nine,9_yweweler_10,6994,lucas,0_lucas_0,original,0.4359374940395355
+test-nine,9_yweweler_10,6994,lucas,0_lucas_0,bandpass,0.5761309266090393
+test-nine,9_yweweler_11,6960,lucas,0_lucas_0,original,0.2884296774864197
+test-nine,9_yweweler_11,6960,lucas,0_lucas_0,bandpass,0.19591379165649414
+test-nine,9_yweweler_14,7142,lucas,0_lucas_0,original,0.3070465922355652
+test-nine,9_yweweler_14,7142,lucas,0_lucas_0,bandpass,0.4448010325431824
+develop,5_george_0,8960,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6354208588600159
+develop,5_george_1,9222,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6274682283401489
+develop,5_george_2,7708,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6626754403114319
+develop,5_george_3,8006,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6518656611442566
+develop,5_george_4,7606,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.46170133352279663
+develop,5_george_6,8794,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5916873216629028
+test-five,5_george_7,8302,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6401143670082092
+test-five,5_george_7,8302,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5747171640396118
+test-five,5_george_8,6480,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6796180009841919
+test-five,5_george_8,6480,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6132016777992249
+test-five,5_george_9,7390,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5896189212799072
+test-five,5_george_9,7390,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5957832932472229
+test-five,5_george_12,6804,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5398733019828796
+test-five,5_george_12,6804,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5975445508956909
+test-five,5_george_14,6758,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6438400745391846
+test-five,5_george_14,6758,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6509233117103577
+test-five,5_george_15,6532,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6115072965621948
+test-five,5_george_15,6532,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5686408877372742
+test-nine,9_george_0,8378,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6857864856719971
+test-nine,9_george_0,8378,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6228675842285156
+test-nine,9_george_1,8000,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.45041942596435547
+test-nine,9_george_1,8000,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.7488033175468445
+test-nine,9_george_2,7966,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5659973621368408
+test-nine,9_george_2,7966,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5965505242347717
+test-nine,9_george_4,7904,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5487209558486938
+test-nine,9_george_4,7904,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6679262518882751
+test-nine,9_george_5,8570,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6546766757965088
+test-nine,9_george_5,8570,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6510938405990601
+test-nine,9_george_6,9174,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5552352070808411
+test-nine,9_george_6,9174,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6227160692214966
+develop,5_jackson_0,6788,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.43513166904449463
+develop,5_jackson_1,6638,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.44715338945388794
+develop,5_jackson_2,7270,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6564080715179443
+develop,5_jackson_4,8408,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5759792327880859
+develop,5_jackson_9,9216,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6033195853233337
+develop,5_jackson_11,7110,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.7106038331985474
+test-five,5_jackson_13,6746,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5809081196784973
+test-five,5_jackson_13,6746,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.4444699287414551
+test-five,5_jackson_15,6902,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6236566305160522
+test-five,5_jackson_15,6902,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6268835663795471
+test-five,5_jackson_23,6494,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5327867865562439
+test-five,5_jackson_23,6494,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5912480354309082
+test-five,5_jackson_26,6522,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6791428923606873
+test-five,5_jackson_26,6522,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.7448378801345825
+test-five,5_jackson_27,6470,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5868434906005859
+test-five,5_jackson_27,6470,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.575759768486023
+test-five,5_jackson_29,7670,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6947135925292969
+test-five,5_jackson_29,7670,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5819458961486816
+test-nine,9_jackson_0,9654,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5472795963287354
+test-nine,9_jackson_0,9654,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5194249749183655
+test-nine,9_jackson_1,9046,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6907662153244019
+test-nine,9_jackson_1,9046,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.45137912034988403
+test-nine,9_jackson_2,9264,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5169980525970459
+test-nine,9_jackson_2,9264,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6327783465385437
+test-nine,9_jackson_3,8600,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5073650479316711
+test-nine,9_jackson_3,8600,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5340842008590698
+test-nine,9_jackson_4,9306,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.48941925168037415
+test-nine,9_jackson_4,9306,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6539769172668457
+test-nine,9_jackson_5,9210,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5381613969802856
+test-nine,9_jackson_5,9210,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.4223823845386505
+develop,5_lucas_0,9604,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6644121408462524
+develop,5_lucas_1,18356,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.771457314491272
+develop,5_lucas_2,9274,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.675728440284729
+develop,5_lucas_3,8458,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5651585459709167
+develop,5_lucas_4,8134,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6417515873908997
+develop,5_lucas_5,9312,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.7297089695930481
+test-five,5_lucas_6,9532,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.679083526134491
+test-five,5_lucas_6,9532,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6717224717140198
+test-five,5_lucas_7,9704,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6362959742546082
+test-five,5_lucas_7,9704,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.7281731367111206
+test-five,5_lucas_8,10590,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6107581257820129
+test-five,5_lucas_8,10590,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6843231916427612
+test-five,5_lucas_9,9166,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6078903079032898
+test-five,5_lucas_9,9166,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6524093151092529
+test-five,5_lucas_10,8998,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6196247935295105
+test-five,5_lucas_10,8998,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.705321192741394
+test-five,5_lucas_11,10416,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.774231493473053
+test-five,5_lucas_11,10416,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.7836917638778687
+test-nine,9_lucas_0,8174,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.3501456081867218
+test-nine,9_lucas_0,8174,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.3801572918891907
+test-nine,9_lucas_1,8968,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5147538185119629
+test-nine,9_lucas_1,8968,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.4502408802509308
+test-nine,9_lucas_2,7656,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.46980568766593933
+test-nine,9_lucas_2,7656,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.44798028469085693
+test-nine,9_lucas_3,7252,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.38831886649131775
+test-nine,9_lucas_3,7252,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.3463343381881714
+test-nine,9_lucas_4,7626,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6870196461677551
+test-nine,9_lucas_4,7626,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6380971670150757
+test-nine,9_lucas_5,8680,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.41699275374412537
+test-nine,9_lucas_5,8680,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.4219666123390198
+develop,5_nicolas_11,7634,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5201276540756226
+develop,5_nicolas_12,6672,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5374757647514343
+develop,5_nicolas_14,6798,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5611662268638611
+develop,5_nicolas_15,6928,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5958303809165955
+develop,5_nicolas_16,7698,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.4561663269996643
+develop,5_nicolas_28,6606,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.37277066707611084
+test-five,5_nicolas_31,8296,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.38018593192100525
+test-five,5_nicolas_31,8296,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6564381718635559
+test-five,5_nicolas_33,6562,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.46861743927001953
+test-five,5_nicolas_33,6562,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.8221895694732666
+test-five,5_nicolas_35,7074,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.41097891330718994
+test-five,5_nicolas_35,7074,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.47597721219062805
+test-five,5_nicolas_36,7010,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5783866047859192
+test-five,5_nicolas_36,7010,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6668397188186646
+test-five,5_nicolas_37,6690,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.49786779284477234
+test-five,5_nicolas_37,6690,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5805890560150146
+test-five,5_nicolas_47,6712,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.4216292202472687
+test-five,5_nicolas_47,6712,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.39711716771125793
+test-nine,9_nicolas_0,6670,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.44237369298934937
+test-nine,9_nicolas_0,6670,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.49957647919654846
+test-nine,9_nicolas_1,7882,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.4734802544116974
+test-nine,9_nicolas_1,7882,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.586783766746521
+test-nine,9_nicolas_2,7094,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5810494422912598
+test-nine,9_nicolas_2,7094,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6228008270263672
+test-nine,9_nicolas_3,6972,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5076998472213745
+test-nine,9_nicolas_3,6972,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6139714121818542
+test-nine,9_nicolas_5,7518,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.4176434874534607
+test-nine,9_nicolas_5,7518,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5285483002662659
+test-nine,9_nicolas_6,8124,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.4600735902786255
+test-nine,9_nicolas_6,8124,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.4940878748893738
+develop,5_theo_17,7634,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.7675615549087524
+develop,5_theo_19,8990,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5133804678916931
+develop,5_theo_21,7262,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6358883380889893
+develop,5_theo_22,8202,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.7059153914451599
+develop,5_theo_23,8554,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.7877892255783081
+develop,5_theo_26,8246,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6445139050483704
+test-five,5_theo_27,8682,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5646622776985168
+test-five,5_theo_27,8682,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.617657482624054
+test-five,5_theo_29,9332,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5183476209640503
+test-five,5_theo_29,9332,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6592482328414917
+test-five,5_theo_30,10478,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6088564395904541
+test-five,5_theo_30,10478,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5818043351173401
+test-five,5_theo_32,6990,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.733938455581665
+test-five,5_theo_32,6990,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.8386335968971252
+test-five,5_theo_33,7364,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.7432463765144348
+test-five,5_theo_33,7364,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.615817129611969
+test-five,5_theo_34,7706,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6968659162521362
+test-five,5_theo_34,7706,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.7351608872413635
+test-nine,9_theo_3,7186,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6733654737472534
+test-nine,9_theo_3,7186,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6564178466796875
+test-nine,9_theo_4,7070,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6957764625549316
+test-nine,9_theo_4,7070,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.8104681372642517
+test-nine,9_theo_5,7356,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6675482988357544
+test-nine,9_theo_5,7356,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5994914174079895
+test-nine,9_theo_7,6976,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6683486104011536
+test-nine,9_theo_7,6976,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.41438835859298706
+test-nine,9_theo_8,6698,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.497424840927124
+test-nine,9_theo_8,6698,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5666512250900269
+test-nine,9_theo_9,6696,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6028660535812378
+test-nine,9_theo_9,6696,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.424624502658844
+develop,5_yweweler_1,6694,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.3529784679412842
+develop,5_yweweler_3,6654,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.4505693316459656
+develop,5_yweweler_4,8016,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.48758772015571594
+develop,5_yweweler_7,7340,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.6749128103256226
+develop,5_yweweler_8,7038,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.44723764061927795
+develop,5_yweweler_9,8426,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.479820191860199
+test-five,5_yweweler_10,8096,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5849782824516296
+test-five,5_yweweler_10,8096,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.692402184009552
+test-five,5_yweweler_11,8144,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.438495397567749
+test-five,5_yweweler_11,8144,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6053222417831421
+test-five,5_yweweler_12,7074,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.4020405113697052
+test-five,5_yweweler_12,7074,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5512423515319824
+test-five,5_yweweler_14,7902,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.4544300138950348
+test-five,5_yweweler_14,7902,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.4566802680492401
+test-five,5_yweweler_15,8006,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.49508240818977356
+test-five,5_yweweler_15,8006,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.6229279041290283
+test-five,5_yweweler_16,7980,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.4980844557285309
+test-five,5_yweweler_16,7980,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.4451112747192383
+test-nine,9_yweweler_3,8850,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.5943064093589783
+test-nine,9_yweweler_3,8850,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.4483059346675873
+test-nine,9_yweweler_4,6720,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.3891248404979706
+test-nine,9_yweweler_4,6720,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.35301369428634644
+test-nine,9_yweweler_9,7014,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.44170236587524414
+test-nine,9_yweweler_9,7014,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.477849543094635
+test-nine,9_yweweler_10,6994,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.4509263336658478
+test-nine,9_yweweler_10,6994,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5535920858383179
+test-nine,9_yweweler_11,6960,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.37217098474502563
+test-nine,9_yweweler_11,6960,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.3269699513912201
+test-nine,9_yweweler_14,7142,lucas,0_lucas_0 0_lucas_1 0_lucas_2,original,0.4426867365837097
+test-nine,9_yweweler_14,7142,lucas,0_lucas_0 0_lucas_1 0_lucas_2,bandpass,0.5583683252334595
+develop,5_george_0,8960,nicolas,0_nicolas_0,original,0.7341343760490417
+develop,5_george_1,9222,nicolas,0_nicolas_0,original,0.6887816190719604
+develop,5_george_2,7708,nicolas,0_nicolas_0,original,0.6606759428977966
+develop,5_george_3,8006,nicolas,0_nicolas_0,original,0.4623660445213318
+develop,5_george_4,7606,nicolas,0_nicolas_0,original,0.6995107531547546
+develop,5_george_6,8794,nicolas,0_nicolas_0,original,0.462971568107605
+test-five,5_george_7,8302,nicolas,0_nicolas_0,original,0.6021501421928406
+test-five,5_george_7,8302,nicolas,0_nicolas_0,bandpass,0.3815402090549469
+test-five,5_george_8,6480,nicolas,0_nicolas_0,original,0.6147447824478149
+test-five,5_george_8,6480,nicolas,0_nicolas_0,bandpass,0.7586932182312012
+test-five,5_george_9,7390,nicolas,0_nicolas_0,original,0.4978845715522766
+test-five,5_george_9,7390,nicolas,0_nicolas_0,bandpass,0.5695873498916626
+test-five,5_george_12,6804,nicolas,0_nicolas_0,original,0.6667814254760742
+test-five,5_george_12,6804,nicolas,0_nicolas_0,bandpass,0.8505946397781372
+test-five,5_george_14,6758,nicolas,0_nicolas_0,original,0.6397488117218018
+test-five,5_george_14,6758,nicolas,0_nicolas_0,bandpass,0.7244937419891357
+test-five,5_george_15,6532,nicolas,0_nicolas_0,original,0.8034884929656982
+test-five,5_george_15,6532,nicolas,0_nicolas_0,bandpass,0.49726444482803345
+test-nine,9_george_0,8378,nicolas,0_nicolas_0,original,0.6435799598693848
+test-nine,9_george_0,8378,nicolas,0_nicolas_0,bandpass,0.8092407584190369
+test-nine,9_george_1,8000,nicolas,0_nicolas_0,original,0.7985450625419617
+test-nine,9_george_1,8000,nicolas,0_nicolas_0,bandpass,0.7825943827629089
+test-nine,9_george_2,7966,nicolas,0_nicolas_0,original,0.8596285581588745
+test-nine,9_george_2,7966,nicolas,0_nicolas_0,bandpass,0.7459719777107239
+test-nine,9_george_4,7904,nicolas,0_nicolas_0,original,0.8378745317459106
+test-nine,9_george_4,7904,nicolas,0_nicolas_0,bandpass,0.7590826749801636
+test-nine,9_george_5,8570,nicolas,0_nicolas_0,original,0.8406447172164917
+test-nine,9_george_5,8570,nicolas,0_nicolas_0,bandpass,0.8029705286026001
+test-nine,9_george_6,9174,nicolas,0_nicolas_0,original,0.8063477873802185
+test-nine,9_george_6,9174,nicolas,0_nicolas_0,bandpass,0.8178814649581909
+develop,5_jackson_0,6788,nicolas,0_nicolas_0,original,0.633481502532959
+develop,5_jackson_1,6638,nicolas,0_nicolas_0,original,0.6146166324615479
+develop,5_jackson_2,7270,nicolas,0_nicolas_0,original,0.562430739402771
+develop,5_jackson_4,8408,nicolas,0_nicolas_0,original,0.6659578680992126
+develop,5_jackson_9,9216,nicolas,0_nicolas_0,original,0.5994492769241333
+develop,5_jackson_11,7110,nicolas,0_nicolas_0,original,0.6013028621673584
+test-five,5_jackson_13,6746,nicolas,0_nicolas_0,original,0.445535272359848
+test-five,5_jackson_13,6746,nicolas,0_nicolas_0,bandpass,0.6019262075424194
+test-five,5_jackson_15,6902,nicolas,0_nicolas_0,original,0.5030668377876282
+test-five,5_jackson_15,6902,nicolas,0_nicolas_0,bandpass,0.6900994777679443
+test-five,5_jackson_23,6494,nicolas,0_nicolas_0,original,0.7617604732513428
+test-five,5_jackson_23,6494,nicolas,0_nicolas_0,bandpass,0.7287421822547913
+test-five,5_jackson_26,6522,nicolas,0_nicolas_0,original,0.4718013405799866
+test-five,5_jackson_26,6522,nicolas,0_nicolas_0,bandpass,0.46273159980773926
+test-five,5_jackson_27,6470,nicolas,0_nicolas_0,original,0.48055872321128845
+test-five,5_jackson_27,6470,nicolas,0_nicolas_0,bandpass,0.7198463678359985
+test-five,5_jackson_29,7670,nicolas,0_nicolas_0,original,0.6409879326820374
+test-five,5_jackson_29,7670,nicolas,0_nicolas_0,bandpass,0.6232673525810242
+test-nine,9_jackson_0,9654,nicolas,0_nicolas_0,original,0.8441106081008911
+test-nine,9_jackson_0,9654,nicolas,0_nicolas_0,bandpass,0.8529865741729736
+test-nine,9_jackson_1,9046,nicolas,0_nicolas_0,original,0.5512241721153259
+test-nine,9_jackson_1,9046,nicolas,0_nicolas_0,bandpass,0.7796898484230042
+test-nine,9_jackson_2,9264,nicolas,0_nicolas_0,original,0.5846887826919556
+test-nine,9_jackson_2,9264,nicolas,0_nicolas_0,bandpass,0.7365652918815613
+test-nine,9_jackson_3,8600,nicolas,0_nicolas_0,original,0.6716991662979126
+test-nine,9_jackson_3,8600,nicolas,0_nicolas_0,bandpass,0.7304837703704834
+test-nine,9_jackson_4,9306,nicolas,0_nicolas_0,original,0.7111854553222656
+test-nine,9_jackson_4,9306,nicolas,0_nicolas_0,bandpass,0.6386398673057556
+test-nine,9_jackson_5,9210,nicolas,0_nicolas_0,original,0.7764954566955566
+test-nine,9_jackson_5,9210,nicolas,0_nicolas_0,bandpass,0.5161110162734985
+develop,5_lucas_0,9604,nicolas,0_nicolas_0,original,0.5497864484786987
+develop,5_lucas_1,18356,nicolas,0_nicolas_0,original,0.5133126378059387
+develop,5_lucas_2,9274,nicolas,0_nicolas_0,original,0.4197470545768738
+develop,5_lucas_3,8458,nicolas,0_nicolas_0,original,0.41290342807769775
+develop,5_lucas_4,8134,nicolas,0_nicolas_0,original,0.2643512785434723
+develop,5_lucas_5,9312,nicolas,0_nicolas_0,original,0.2812918722629547
+test-five,5_lucas_6,9532,nicolas,0_nicolas_0,original,0.22402910888195038
+test-five,5_lucas_6,9532,nicolas,0_nicolas_0,bandpass,0.3923671841621399
+test-five,5_lucas_7,9704,nicolas,0_nicolas_0,original,0.16813960671424866
+test-five,5_lucas_7,9704,nicolas,0_nicolas_0,bandpass,0.36794668436050415
+test-five,5_lucas_8,10590,nicolas,0_nicolas_0,original,0.5096604824066162
+test-five,5_lucas_8,10590,nicolas,0_nicolas_0,bandpass,0.5698871612548828
+test-five,5_lucas_9,9166,nicolas,0_nicolas_0,original,0.13467296957969666
+test-five,5_lucas_9,9166,nicolas,0_nicolas_0,bandpass,0.19990156590938568
+test-five,5_lucas_10,8998,nicolas,0_nicolas_0,original,0.26185518503189087
+test-five,5_lucas_10,8998,nicolas,0_nicolas_0,bandpass,0.3748135566711426
+test-five,5_lucas_11,10416,nicolas,0_nicolas_0,original,0.44201746582984924
+test-five,5_lucas_11,10416,nicolas,0_nicolas_0,bandpass,0.4474196135997772
+test-nine,9_lucas_0,8174,nicolas,0_nicolas_0,original,0.6890947818756104
+test-nine,9_lucas_0,8174,nicolas,0_nicolas_0,bandpass,0.7347558736801147
+test-nine,9_lucas_1,8968,nicolas,0_nicolas_0,original,0.7288159132003784
+test-nine,9_lucas_1,8968,nicolas,0_nicolas_0,bandpass,0.7264901399612427
+test-nine,9_lucas_2,7656,nicolas,0_nicolas_0,original,0.7228682637214661
+test-nine,9_lucas_2,7656,nicolas,0_nicolas_0,bandpass,0.6887129545211792
+test-nine,9_lucas_3,7252,nicolas,0_nicolas_0,original,0.5133944153785706
+test-nine,9_lucas_3,7252,nicolas,0_nicolas_0,bandpass,0.5415223240852356
+test-nine,9_lucas_4,7626,nicolas,0_nicolas_0,original,0.6343228816986084
+test-nine,9_lucas_4,7626,nicolas,0_nicolas_0,bandpass,0.6653833389282227
+test-nine,9_lucas_5,8680,nicolas,0_nicolas_0,original,0.4895097613334656
+test-nine,9_lucas_5,8680,nicolas,0_nicolas_0,bandpass,0.6753779649734497
+develop,5_nicolas_11,7634,nicolas,0_nicolas_0,original,0.744768500328064
+develop,5_nicolas_12,6672,nicolas,0_nicolas_0,original,0.6799823045730591
+develop,5_nicolas_14,6798,nicolas,0_nicolas_0,original,0.614910364151001
+develop,5_nicolas_15,6928,nicolas,0_nicolas_0,original,0.6513285636901855
+develop,5_nicolas_16,7698,nicolas,0_nicolas_0,original,0.7396385669708252
+develop,5_nicolas_28,6606,nicolas,0_nicolas_0,original,0.6964605450630188
+test-five,5_nicolas_31,8296,nicolas,0_nicolas_0,original,0.6340280175209045
+test-five,5_nicolas_31,8296,nicolas,0_nicolas_0,bandpass,0.7381575107574463
+test-five,5_nicolas_33,6562,nicolas,0_nicolas_0,original,0.6482669711112976
+test-five,5_nicolas_33,6562,nicolas,0_nicolas_0,bandpass,0.698249101638794
+test-five,5_nicolas_35,7074,nicolas,0_nicolas_0,original,0.6385940313339233
+test-five,5_nicolas_35,7074,nicolas,0_nicolas_0,bandpass,0.5771600604057312
+test-five,5_nicolas_36,7010,nicolas,0_nicolas_0,original,0.7665621638298035
+test-five,5_nicolas_36,7010,nicolas,0_nicolas_0,bandpass,0.5970698595046997
+test-five,5_nicolas_37,6690,nicolas,0_nicolas_0,original,0.7193070650100708
+test-five,5_nicolas_37,6690,nicolas,0_nicolas_0,bandpass,0.8169746994972229
+test-five,5_nicolas_47,6712,nicolas,0_nicolas_0,original,0.6261638402938843
+test-five,5_nicolas_47,6712,nicolas,0_nicolas_0,bandpass,0.5663025975227356
+test-nine,9_nicolas_0,6670,nicolas,0_nicolas_0,original,0.5723601579666138
+test-nine,9_nicolas_0,6670,nicolas,0_nicolas_0,bandpass,0.5044666528701782
+test-nine,9_nicolas_1,7882,nicolas,0_nicolas_0,original,0.7803481221199036
+test-nine,9_nicolas_1,7882,nicolas,0_nicolas_0,bandpass,0.7834356427192688
+test-nine,9_nicolas_2,7094,nicolas,0_nicolas_0,original,0.7034416198730469
+test-nine,9_nicolas_2,7094,nicolas,0_nicolas_0,bandpass,0.6575192213058472
+test-nine,9_nicolas_3,6972,nicolas,0_nicolas_0,original,0.760910153388977
+test-nine,9_nicolas_3,6972,nicolas,0_nicolas_0,bandpass,0.782304048538208
+test-nine,9_nicolas_5,7518,nicolas,0_nicolas_0,original,0.7084500193595886
+test-nine,9_nicolas_5,7518,nicolas,0_nicolas_0,bandpass,0.7576152086257935
+test-nine,9_nicolas_6,8124,nicolas,0_nicolas_0,original,0.766861081123352
+test-nine,9_nicolas_6,8124,nicolas,0_nicolas_0,bandpass,0.6828965544700623
+develop,5_theo_17,7634,nicolas,0_nicolas_0,original,0.4631515443325043
+develop,5_theo_19,8990,nicolas,0_nicolas_0,original,0.7826967239379883
+develop,5_theo_21,7262,nicolas,0_nicolas_0,original,0.6858731508255005
+develop,5_theo_22,8202,nicolas,0_nicolas_0,original,0.6066052317619324
+develop,5_theo_23,8554,nicolas,0_nicolas_0,original,0.6203455328941345
+develop,5_theo_26,8246,nicolas,0_nicolas_0,original,0.7723433971405029
+test-five,5_theo_27,8682,nicolas,0_nicolas_0,original,0.5558745265007019
+test-five,5_theo_27,8682,nicolas,0_nicolas_0,bandpass,0.3360999524593353
+test-five,5_theo_29,9332,nicolas,0_nicolas_0,original,0.7403558492660522
+test-five,5_theo_29,9332,nicolas,0_nicolas_0,bandpass,0.6308944821357727
+test-five,5_theo_30,10478,nicolas,0_nicolas_0,original,0.681330144405365
+test-five,5_theo_30,10478,nicolas,0_nicolas_0,bandpass,0.5596104860305786
+test-five,5_theo_32,6990,nicolas,0_nicolas_0,original,0.6480141282081604
+test-five,5_theo_32,6990,nicolas,0_nicolas_0,bandpass,0.5297783017158508
+test-five,5_theo_33,7364,nicolas,0_nicolas_0,original,0.48317715525627136
+test-five,5_theo_33,7364,nicolas,0_nicolas_0,bandpass,0.5943608283996582
+test-five,5_theo_34,7706,nicolas,0_nicolas_0,original,0.6244165301322937
+test-five,5_theo_34,7706,nicolas,0_nicolas_0,bandpass,0.5633037090301514
+test-nine,9_theo_3,7186,nicolas,0_nicolas_0,original,0.5387502908706665
+test-nine,9_theo_3,7186,nicolas,0_nicolas_0,bandpass,0.548207700252533
+test-nine,9_theo_4,7070,nicolas,0_nicolas_0,original,0.5632205009460449
+test-nine,9_theo_4,7070,nicolas,0_nicolas_0,bandpass,0.5237575173377991
+test-nine,9_theo_5,7356,nicolas,0_nicolas_0,original,0.6554587483406067
+test-nine,9_theo_5,7356,nicolas,0_nicolas_0,bandpass,0.39316263794898987
+test-nine,9_theo_7,6976,nicolas,0_nicolas_0,original,0.5308710336685181
+test-nine,9_theo_7,6976,nicolas,0_nicolas_0,bandpass,0.6474193334579468
+test-nine,9_theo_8,6698,nicolas,0_nicolas_0,original,0.35062316060066223
+test-nine,9_theo_8,6698,nicolas,0_nicolas_0,bandpass,0.35939550399780273
+test-nine,9_theo_9,6696,nicolas,0_nicolas_0,original,0.38292041420936584
+test-nine,9_theo_9,6696,nicolas,0_nicolas_0,bandpass,0.5411311984062195
+develop,5_yweweler_1,6694,nicolas,0_nicolas_0,original,0.6097794771194458
+develop,5_yweweler_3,6654,nicolas,0_nicolas_0,original,0.672681450843811
+develop,5_yweweler_4,8016,nicolas,0_nicolas_0,original,0.6470544934272766
+develop,5_yweweler_7,7340,nicolas,0_nicolas_0,original,0.6799094080924988
+develop,5_yweweler_8,7038,nicolas,0_nicolas_0,original,0.7634623050689697
+develop,5_yweweler_9,8426,nicolas,0_nicolas_0,original,0.7074134349822998
+test-five,5_yweweler_10,8096,nicolas,0_nicolas_0,original,0.7395597696304321
+test-five,5_yweweler_10,8096,nicolas,0_nicolas_0,bandpass,0.7176330089569092
+test-five,5_yweweler_11,8144,nicolas,0_nicolas_0,original,0.6424600481987
+test-five,5_yweweler_11,8144,nicolas,0_nicolas_0,bandpass,0.639968991279602
+test-five,5_yweweler_12,7074,nicolas,0_nicolas_0,original,0.6488338112831116
+test-five,5_yweweler_12,7074,nicolas,0_nicolas_0,bandpass,0.6567093729972839
+test-five,5_yweweler_14,7902,nicolas,0_nicolas_0,original,0.5819249749183655
+test-five,5_yweweler_14,7902,nicolas,0_nicolas_0,bandpass,0.6558271050453186
+test-five,5_yweweler_15,8006,nicolas,0_nicolas_0,original,0.6130722761154175
+test-five,5_yweweler_15,8006,nicolas,0_nicolas_0,bandpass,0.5770699977874756
+test-five,5_yweweler_16,7980,nicolas,0_nicolas_0,original,0.702832043170929
+test-five,5_yweweler_16,7980,nicolas,0_nicolas_0,bandpass,0.6967652440071106
+test-nine,9_yweweler_3,8850,nicolas,0_nicolas_0,original,0.7340314984321594
+test-nine,9_yweweler_3,8850,nicolas,0_nicolas_0,bandpass,0.7523254156112671
+test-nine,9_yweweler_4,6720,nicolas,0_nicolas_0,original,0.6535677909851074
+test-nine,9_yweweler_4,6720,nicolas,0_nicolas_0,bandpass,0.7595584988594055
+test-nine,9_yweweler_9,7014,nicolas,0_nicolas_0,original,0.7553127408027649
+test-nine,9_yweweler_9,7014,nicolas,0_nicolas_0,bandpass,0.7414429783821106
+test-nine,9_yweweler_10,6994,nicolas,0_nicolas_0,original,0.47938209772109985
+test-nine,9_yweweler_10,6994,nicolas,0_nicolas_0,bandpass,0.19294363260269165
+test-nine,9_yweweler_11,6960,nicolas,0_nicolas_0,original,0.4983620345592499
+test-nine,9_yweweler_11,6960,nicolas,0_nicolas_0,bandpass,0.6605971455574036
+test-nine,9_yweweler_14,7142,nicolas,0_nicolas_0,original,0.8950669765472412
+test-nine,9_yweweler_14,7142,nicolas,0_nicolas_0,bandpass,0.7485383749008179
+develop,5_george_0,8960,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7661823630332947
+develop,5_george_1,9222,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7926993370056152
+develop,5_george_2,7708,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7515290379524231
+develop,5_george_3,8006,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6090649962425232
+develop,5_george_4,7606,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6633590459823608
+develop,5_george_6,8794,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6654291152954102
+test-five,5_george_7,8302,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7375451326370239
+test-five,5_george_7,8302,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5544024705886841
+test-five,5_george_8,6480,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7029936909675598
+test-five,5_george_8,6480,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6462828516960144
+test-five,5_george_9,7390,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6649117469787598
+test-five,5_george_9,7390,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6417458057403564
+test-five,5_george_12,6804,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.8271125555038452
+test-five,5_george_12,6804,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.7830886840820312
+test-five,5_george_14,6758,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.655570924282074
+test-five,5_george_14,6758,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6615568399429321
+test-five,5_george_15,6532,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7782695889472961
+test-five,5_george_15,6532,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5875431895256042
+test-nine,9_george_0,8378,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6759850382804871
+test-nine,9_george_0,8378,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.7503844499588013
+test-nine,9_george_1,8000,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7314115166664124
+test-nine,9_george_1,8000,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.7780801057815552
+test-nine,9_george_2,7966,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.867073118686676
+test-nine,9_george_2,7966,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6410549283027649
+test-nine,9_george_4,7904,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.8070304989814758
+test-nine,9_george_4,7904,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.7252784967422485
+test-nine,9_george_5,8570,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7839441299438477
+test-nine,9_george_5,8570,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6899822950363159
+test-nine,9_george_6,9174,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7026294469833374
+test-nine,9_george_6,9174,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.7334311604499817
+develop,5_jackson_0,6788,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5378535985946655
+develop,5_jackson_1,6638,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5628595352172852
+develop,5_jackson_2,7270,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.4635597765445709
+develop,5_jackson_4,8408,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.4895073175430298
+develop,5_jackson_9,9216,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6006627678871155
+develop,5_jackson_11,7110,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5956887602806091
+test-five,5_jackson_13,6746,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.4807491898536682
+test-five,5_jackson_13,6746,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5557546019554138
+test-five,5_jackson_15,6902,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5414338111877441
+test-five,5_jackson_15,6902,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6192306280136108
+test-five,5_jackson_23,6494,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6963720321655273
+test-five,5_jackson_23,6494,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.702143669128418
+test-five,5_jackson_26,6522,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.46079251170158386
+test-five,5_jackson_26,6522,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5079625844955444
+test-five,5_jackson_27,6470,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.4721687138080597
+test-five,5_jackson_27,6470,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6026599407196045
+test-five,5_jackson_29,7670,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6916875243186951
+test-five,5_jackson_29,7670,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5383208394050598
+test-nine,9_jackson_0,9654,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7330197095870972
+test-nine,9_jackson_0,9654,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6977494359016418
+test-nine,9_jackson_1,9046,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5486934781074524
+test-nine,9_jackson_1,9046,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.7485247850418091
+test-nine,9_jackson_2,9264,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6859602332115173
+test-nine,9_jackson_2,9264,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6172116994857788
+test-nine,9_jackson_3,8600,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.688190221786499
+test-nine,9_jackson_3,8600,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6248427629470825
+test-nine,9_jackson_4,9306,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7467983365058899
+test-nine,9_jackson_4,9306,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6108016967773438
+test-nine,9_jackson_5,9210,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6584498286247253
+test-nine,9_jackson_5,9210,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.4079892635345459
+develop,5_lucas_0,9604,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5853668451309204
+develop,5_lucas_1,18356,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.45201972126960754
+develop,5_lucas_2,9274,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.4619387090206146
+develop,5_lucas_3,8458,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.45490697026252747
+develop,5_lucas_4,8134,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.3907366394996643
+develop,5_lucas_5,9312,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.3148244321346283
+test-five,5_lucas_6,9532,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.34528648853302
+test-five,5_lucas_6,9532,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.38397133350372314
+test-five,5_lucas_7,9704,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.2899421155452728
+test-five,5_lucas_7,9704,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.39221471548080444
+test-five,5_lucas_8,10590,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5096456408500671
+test-five,5_lucas_8,10590,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.580525279045105
+test-five,5_lucas_9,9166,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.281890332698822
+test-five,5_lucas_9,9166,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.25929316878318787
+test-five,5_lucas_10,8998,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.30601465702056885
+test-five,5_lucas_10,8998,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.29410287737846375
+test-five,5_lucas_11,10416,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5112913846969604
+test-five,5_lucas_11,10416,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.4332181513309479
+test-nine,9_lucas_0,8174,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6487354636192322
+test-nine,9_lucas_0,8174,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6394760608673096
+test-nine,9_lucas_1,8968,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.634255051612854
+test-nine,9_lucas_1,8968,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5973626971244812
+test-nine,9_lucas_2,7656,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6846900582313538
+test-nine,9_lucas_2,7656,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5516455173492432
+test-nine,9_lucas_3,7252,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5316828489303589
+test-nine,9_lucas_3,7252,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5023897290229797
+test-nine,9_lucas_4,7626,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5439493656158447
+test-nine,9_lucas_4,7626,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5617312788963318
+test-nine,9_lucas_5,8680,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5229426622390747
+test-nine,9_lucas_5,8680,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6362210512161255
+develop,5_nicolas_11,7634,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7006212472915649
+develop,5_nicolas_12,6672,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5962752103805542
+develop,5_nicolas_14,6798,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5334999561309814
+develop,5_nicolas_15,6928,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6053267121315002
+develop,5_nicolas_16,7698,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7582957744598389
+develop,5_nicolas_28,6606,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5653171539306641
+test-five,5_nicolas_31,8296,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5336840748786926
+test-five,5_nicolas_31,8296,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5903643369674683
+test-five,5_nicolas_33,6562,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5772225260734558
+test-five,5_nicolas_33,6562,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6345475912094116
+test-five,5_nicolas_35,7074,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5086708664894104
+test-five,5_nicolas_35,7074,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.4431142807006836
+test-five,5_nicolas_36,7010,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6836738586425781
+test-five,5_nicolas_36,7010,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.7080093622207642
+test-five,5_nicolas_37,6690,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.600014328956604
+test-five,5_nicolas_37,6690,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.704500138759613
+test-five,5_nicolas_47,6712,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7103683352470398
+test-five,5_nicolas_47,6712,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5914628505706787
+test-nine,9_nicolas_0,6670,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6283475160598755
+test-nine,9_nicolas_0,6670,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5365124940872192
+test-nine,9_nicolas_1,7882,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7464941143989563
+test-nine,9_nicolas_1,7882,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.7761465907096863
+test-nine,9_nicolas_2,7094,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7396610379219055
+test-nine,9_nicolas_2,7094,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6679522395133972
+test-nine,9_nicolas_3,6972,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7865194082260132
+test-nine,9_nicolas_3,6972,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.7672719359397888
+test-nine,9_nicolas_5,7518,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6458236575126648
+test-nine,9_nicolas_5,7518,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6943432092666626
+test-nine,9_nicolas_6,8124,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6398664712905884
+test-nine,9_nicolas_6,8124,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6589897274971008
+develop,5_theo_17,7634,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5155138969421387
+develop,5_theo_19,8990,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6894708871841431
+develop,5_theo_21,7262,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.694920539855957
+develop,5_theo_22,8202,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.649172306060791
+develop,5_theo_23,8554,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6502100229263306
+develop,5_theo_26,8246,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.670813798904419
+test-five,5_theo_27,8682,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5437852144241333
+test-five,5_theo_27,8682,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.36677202582359314
+test-five,5_theo_29,9332,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7611739635467529
+test-five,5_theo_29,9332,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.4911162555217743
+test-five,5_theo_30,10478,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5998571515083313
+test-five,5_theo_30,10478,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.4708152413368225
+test-five,5_theo_32,6990,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6007673740386963
+test-five,5_theo_32,6990,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5016471743583679
+test-five,5_theo_33,7364,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.471177875995636
+test-five,5_theo_33,7364,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.417854368686676
+test-five,5_theo_34,7706,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6436678171157837
+test-five,5_theo_34,7706,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5164058208465576
+test-nine,9_theo_3,7186,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5503486394882202
+test-nine,9_theo_3,7186,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5676648020744324
+test-nine,9_theo_4,7070,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5676571130752563
+test-nine,9_theo_4,7070,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.46821996569633484
+test-nine,9_theo_5,7356,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5785559415817261
+test-nine,9_theo_5,7356,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.3605763018131256
+test-nine,9_theo_7,6976,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5631130337715149
+test-nine,9_theo_7,6976,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6795910596847534
+test-nine,9_theo_8,6698,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.30401986837387085
+test-nine,9_theo_8,6698,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.3395973742008209
+test-nine,9_theo_9,6696,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5276244878768921
+test-nine,9_theo_9,6696,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6460933089256287
+develop,5_yweweler_1,6694,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5232734084129333
+develop,5_yweweler_3,6654,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5532854199409485
+develop,5_yweweler_4,8016,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6898966431617737
+develop,5_yweweler_7,7340,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6771547198295593
+develop,5_yweweler_8,7038,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.7018569111824036
+develop,5_yweweler_9,8426,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6834955215454102
+test-five,5_yweweler_10,8096,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6787244081497192
+test-five,5_yweweler_10,8096,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6388752460479736
+test-five,5_yweweler_11,8144,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6850811839103699
+test-five,5_yweweler_11,8144,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6111785769462585
+test-five,5_yweweler_12,7074,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5769166946411133
+test-five,5_yweweler_12,7074,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5796059966087341
+test-five,5_yweweler_14,7902,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5760890245437622
+test-five,5_yweweler_14,7902,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.59935462474823
+test-five,5_yweweler_15,8006,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6227431297302246
+test-five,5_yweweler_15,8006,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5523803234100342
+test-five,5_yweweler_16,7980,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5956761837005615
+test-five,5_yweweler_16,7980,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.546268105506897
+test-nine,9_yweweler_3,8850,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.588058590888977
+test-nine,9_yweweler_3,8850,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.5779518485069275
+test-nine,9_yweweler_4,6720,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5077565908432007
+test-nine,9_yweweler_4,6720,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6186490654945374
+test-nine,9_yweweler_9,7014,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.6450755000114441
+test-nine,9_yweweler_9,7014,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6728036999702454
+test-nine,9_yweweler_10,6994,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5460478067398071
+test-nine,9_yweweler_10,6994,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.33329883217811584
+test-nine,9_yweweler_11,6960,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.5107117891311646
+test-nine,9_yweweler_11,6960,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6106236577033997
+test-nine,9_yweweler_14,7142,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,original,0.8294181227684021
+test-nine,9_yweweler_14,7142,nicolas,0_nicolas_0 0_nicolas_1 0_nicolas_3,bandpass,0.6213579773902893
+develop,5_george_0,8960,theo,0_theo_4,original,0.7195559144020081
+develop,5_george_1,9222,theo,0_theo_4,original,0.7055672407150269
+develop,5_george_2,7708,theo,0_theo_4,original,0.7452335357666016
+develop,5_george_3,8006,theo,0_theo_4,original,0.668090283870697
+develop,5_george_4,7606,theo,0_theo_4,original,0.6705718636512756
+develop,5_george_6,8794,theo,0_theo_4,original,0.6578715443611145
+test-five,5_george_7,8302,theo,0_theo_4,original,0.6967160701751709
+test-five,5_george_7,8302,theo,0_theo_4,bandpass,0.6311137676239014
+test-five,5_george_8,6480,theo,0_theo_4,original,0.7650132179260254
+test-five,5_george_8,6480,theo,0_theo_4,bandpass,0.6490234136581421
+test-five,5_george_9,7390,theo,0_theo_4,original,0.6538143754005432
+test-five,5_george_9,7390,theo,0_theo_4,bandpass,0.6233673095703125
+test-five,5_george_12,6804,theo,0_theo_4,original,0.7000871896743774
+test-five,5_george_12,6804,theo,0_theo_4,bandpass,0.7013025879859924
+test-five,5_george_14,6758,theo,0_theo_4,original,0.68212890625
+test-five,5_george_14,6758,theo,0_theo_4,bandpass,0.7630006670951843
+test-five,5_george_15,6532,theo,0_theo_4,original,0.687422513961792
+test-five,5_george_15,6532,theo,0_theo_4,bandpass,0.6009366512298584
+test-nine,9_george_0,8378,theo,0_theo_4,original,0.6765227913856506
+test-nine,9_george_0,8378,theo,0_theo_4,bandpass,0.608628511428833
+test-nine,9_george_1,8000,theo,0_theo_4,original,0.4927370548248291
+test-nine,9_george_1,8000,theo,0_theo_4,bandpass,0.6402808427810669
+test-nine,9_george_2,7966,theo,0_theo_4,original,0.6451050639152527
+test-nine,9_george_2,7966,theo,0_theo_4,bandpass,0.5411598086357117
+test-nine,9_george_4,7904,theo,0_theo_4,original,0.6232371926307678
+test-nine,9_george_4,7904,theo,0_theo_4,bandpass,0.6929111480712891
+test-nine,9_george_5,8570,theo,0_theo_4,original,0.6869910359382629
+test-nine,9_george_5,8570,theo,0_theo_4,bandpass,0.6955296993255615
+test-nine,9_george_6,9174,theo,0_theo_4,original,0.6038538217544556
+test-nine,9_george_6,9174,theo,0_theo_4,bandpass,0.6120156049728394
+develop,5_jackson_0,6788,theo,0_theo_4,original,0.6017401218414307
+develop,5_jackson_1,6638,theo,0_theo_4,original,0.6763795018196106
+develop,5_jackson_2,7270,theo,0_theo_4,original,0.6256550550460815
+develop,5_jackson_4,8408,theo,0_theo_4,original,0.505539059638977
+develop,5_jackson_9,9216,theo,0_theo_4,original,0.5116217732429504
+develop,5_jackson_11,7110,theo,0_theo_4,original,0.8279713988304138
+test-five,5_jackson_13,6746,theo,0_theo_4,original,0.6333795189857483
+test-five,5_jackson_13,6746,theo,0_theo_4,bandpass,0.5823132395744324
+test-five,5_jackson_15,6902,theo,0_theo_4,original,0.6271628737449646
+test-five,5_jackson_15,6902,theo,0_theo_4,bandpass,0.5497995615005493
+test-five,5_jackson_23,6494,theo,0_theo_4,original,0.6912571787834167
+test-five,5_jackson_23,6494,theo,0_theo_4,bandpass,0.6679437160491943
+test-five,5_jackson_26,6522,theo,0_theo_4,original,0.5789157152175903
+test-five,5_jackson_26,6522,theo,0_theo_4,bandpass,0.553477942943573
+test-five,5_jackson_27,6470,theo,0_theo_4,original,0.5826104879379272
+test-five,5_jackson_27,6470,theo,0_theo_4,bandpass,0.5989598035812378
+test-five,5_jackson_29,7670,theo,0_theo_4,original,0.6333295106887817
+test-five,5_jackson_29,7670,theo,0_theo_4,bandpass,0.5393468141555786
+test-nine,9_jackson_0,9654,theo,0_theo_4,original,0.7167974710464478
+test-nine,9_jackson_0,9654,theo,0_theo_4,bandpass,0.5329161882400513
+test-nine,9_jackson_1,9046,theo,0_theo_4,original,0.7434167861938477
+test-nine,9_jackson_1,9046,theo,0_theo_4,bandpass,0.5457922220230103
+test-nine,9_jackson_2,9264,theo,0_theo_4,original,0.6319901943206787
+test-nine,9_jackson_2,9264,theo,0_theo_4,bandpass,0.6174837946891785
+test-nine,9_jackson_3,8600,theo,0_theo_4,original,0.6619812250137329
+test-nine,9_jackson_3,8600,theo,0_theo_4,bandpass,0.5960692167282104
+test-nine,9_jackson_4,9306,theo,0_theo_4,original,0.6118776798248291
+test-nine,9_jackson_4,9306,theo,0_theo_4,bandpass,0.6370839476585388
+test-nine,9_jackson_5,9210,theo,0_theo_4,original,0.5628443360328674
+test-nine,9_jackson_5,9210,theo,0_theo_4,bandpass,0.4633809030056
+develop,5_lucas_0,9604,theo,0_theo_4,original,0.7050343751907349
+develop,5_lucas_1,18356,theo,0_theo_4,original,0.6454553604125977
+develop,5_lucas_2,9274,theo,0_theo_4,original,0.6797751784324646
+develop,5_lucas_3,8458,theo,0_theo_4,original,0.6265724897384644
+develop,5_lucas_4,8134,theo,0_theo_4,original,0.6138877868652344
+develop,5_lucas_5,9312,theo,0_theo_4,original,0.615632176399231
+test-five,5_lucas_6,9532,theo,0_theo_4,original,0.5993578433990479
+test-five,5_lucas_6,9532,theo,0_theo_4,bandpass,0.6235799789428711
+test-five,5_lucas_7,9704,theo,0_theo_4,original,0.5864823460578918
+test-five,5_lucas_7,9704,theo,0_theo_4,bandpass,0.6550989151000977
+test-five,5_lucas_8,10590,theo,0_theo_4,original,0.6491105556488037
+test-five,5_lucas_8,10590,theo,0_theo_4,bandpass,0.6933519244194031
+test-five,5_lucas_9,9166,theo,0_theo_4,original,0.5506999492645264
+test-five,5_lucas_9,9166,theo,0_theo_4,bandpass,0.5405174493789673
+test-five,5_lucas_10,8998,theo,0_theo_4,original,0.5738693475723267
+test-five,5_lucas_10,8998,theo,0_theo_4,bandpass,0.5748036503791809
+test-five,5_lucas_11,10416,theo,0_theo_4,original,0.7118937969207764
+test-five,5_lucas_11,10416,theo,0_theo_4,bandpass,0.6621109843254089
+test-nine,9_lucas_0,8174,theo,0_theo_4,original,0.5562981963157654
+test-nine,9_lucas_0,8174,theo,0_theo_4,bandpass,0.5041582584381104
+test-nine,9_lucas_1,8968,theo,0_theo_4,original,0.6435328722000122
+test-nine,9_lucas_1,8968,theo,0_theo_4,bandpass,0.5175653100013733
+test-nine,9_lucas_2,7656,theo,0_theo_4,original,0.6129977703094482
+test-nine,9_lucas_2,7656,theo,0_theo_4,bandpass,0.5090663433074951
+test-nine,9_lucas_3,7252,theo,0_theo_4,original,0.6333935856819153
+test-nine,9_lucas_3,7252,theo,0_theo_4,bandpass,0.4318440556526184
+test-nine,9_lucas_4,7626,theo,0_theo_4,original,0.6558468341827393
+test-nine,9_lucas_4,7626,theo,0_theo_4,bandpass,0.6116447448730469
+test-nine,9_lucas_5,8680,theo,0_theo_4,original,0.5540019273757935
+test-nine,9_lucas_5,8680,theo,0_theo_4,bandpass,0.5198934078216553
+develop,5_nicolas_11,7634,theo,0_theo_4,original,0.5808412432670593
+develop,5_nicolas_12,6672,theo,0_theo_4,original,0.5661864280700684
+develop,5_nicolas_14,6798,theo,0_theo_4,original,0.595022976398468
+develop,5_nicolas_15,6928,theo,0_theo_4,original,0.6625388860702515
+develop,5_nicolas_16,7698,theo,0_theo_4,original,0.5712694525718689
+develop,5_nicolas_28,6606,theo,0_theo_4,original,0.3741248846054077
+test-five,5_nicolas_31,8296,theo,0_theo_4,original,0.3654746115207672
+test-five,5_nicolas_31,8296,theo,0_theo_4,bandpass,0.5742119550704956
+test-five,5_nicolas_33,6562,theo,0_theo_4,original,0.5283482074737549
+test-five,5_nicolas_33,6562,theo,0_theo_4,bandpass,0.7809714078903198
+test-five,5_nicolas_35,7074,theo,0_theo_4,original,0.3893613815307617
+test-five,5_nicolas_35,7074,theo,0_theo_4,bandpass,0.3926331102848053
+test-five,5_nicolas_36,7010,theo,0_theo_4,original,0.7284619808197021
+test-five,5_nicolas_36,7010,theo,0_theo_4,bandpass,0.5247459411621094
+test-five,5_nicolas_37,6690,theo,0_theo_4,original,0.6220778822898865
+test-five,5_nicolas_37,6690,theo,0_theo_4,bandpass,0.6496933102607727
+test-five,5_nicolas_47,6712,theo,0_theo_4,original,0.6471020579338074
+test-five,5_nicolas_47,6712,theo,0_theo_4,bandpass,0.507880687713623
+test-nine,9_nicolas_0,6670,theo,0_theo_4,original,0.35243698954582214
+test-nine,9_nicolas_0,6670,theo,0_theo_4,bandpass,0.25476962327957153
+test-nine,9_nicolas_1,7882,theo,0_theo_4,original,0.5396317839622498
+test-nine,9_nicolas_1,7882,theo,0_theo_4,bandpass,0.5188297033309937
+test-nine,9_nicolas_2,7094,theo,0_theo_4,original,0.5810940861701965
+test-nine,9_nicolas_2,7094,theo,0_theo_4,bandpass,0.4824239909648895
+test-nine,9_nicolas_3,6972,theo,0_theo_4,original,0.6121678948402405
+test-nine,9_nicolas_3,6972,theo,0_theo_4,bandpass,0.5597496032714844
+test-nine,9_nicolas_5,7518,theo,0_theo_4,original,0.43332532048225403
+test-nine,9_nicolas_5,7518,theo,0_theo_4,bandpass,0.4214816093444824
+test-nine,9_nicolas_6,8124,theo,0_theo_4,original,0.40928298234939575
+test-nine,9_nicolas_6,8124,theo,0_theo_4,bandpass,0.39114540815353394
+develop,5_theo_17,7634,theo,0_theo_4,original,0.7941296100616455
+develop,5_theo_19,8990,theo,0_theo_4,original,0.5723706483840942
+develop,5_theo_21,7262,theo,0_theo_4,original,0.6111059188842773
+develop,5_theo_22,8202,theo,0_theo_4,original,0.6933019161224365
+develop,5_theo_23,8554,theo,0_theo_4,original,0.7791218757629395
+develop,5_theo_26,8246,theo,0_theo_4,original,0.5748699903488159
+test-five,5_theo_27,8682,theo,0_theo_4,original,0.5045841932296753
+test-five,5_theo_27,8682,theo,0_theo_4,bandpass,0.5940690040588379
+test-five,5_theo_29,9332,theo,0_theo_4,original,0.5730724930763245
+test-five,5_theo_29,9332,theo,0_theo_4,bandpass,0.5566171407699585
+test-five,5_theo_30,10478,theo,0_theo_4,original,0.5035521388053894
+test-five,5_theo_30,10478,theo,0_theo_4,bandpass,0.45115604996681213
+test-five,5_theo_32,6990,theo,0_theo_4,original,0.8374751806259155
+test-five,5_theo_32,6990,theo,0_theo_4,bandpass,0.7941702008247375
+test-five,5_theo_33,7364,theo,0_theo_4,original,0.7326116561889648
+test-five,5_theo_33,7364,theo,0_theo_4,bandpass,0.4730255603790283
+test-five,5_theo_34,7706,theo,0_theo_4,original,0.7783222794532776
+test-five,5_theo_34,7706,theo,0_theo_4,bandpass,0.6837503910064697
+test-nine,9_theo_3,7186,theo,0_theo_4,original,0.5558847784996033
+test-nine,9_theo_3,7186,theo,0_theo_4,bandpass,0.4958544969558716
+test-nine,9_theo_4,7070,theo,0_theo_4,original,0.7899689674377441
+test-nine,9_theo_4,7070,theo,0_theo_4,bandpass,0.6667248606681824
+test-nine,9_theo_5,7356,theo,0_theo_4,original,0.5899229645729065
+test-nine,9_theo_5,7356,theo,0_theo_4,bandpass,0.42285990715026855
+test-nine,9_theo_7,6976,theo,0_theo_4,original,0.7624136209487915
+test-nine,9_theo_7,6976,theo,0_theo_4,bandpass,0.54026198387146
+test-nine,9_theo_8,6698,theo,0_theo_4,original,0.3367590606212616
+test-nine,9_theo_8,6698,theo,0_theo_4,bandpass,0.4045574963092804
+test-nine,9_theo_9,6696,theo,0_theo_4,original,0.7256166934967041
+test-nine,9_theo_9,6696,theo,0_theo_4,bandpass,0.4589734971523285
+develop,5_yweweler_1,6694,theo,0_theo_4,original,0.438747763633728
+develop,5_yweweler_3,6654,theo,0_theo_4,original,0.47532492876052856
+develop,5_yweweler_4,8016,theo,0_theo_4,original,0.5444804430007935
+develop,5_yweweler_7,7340,theo,0_theo_4,original,0.7017197012901306
+develop,5_yweweler_8,7038,theo,0_theo_4,original,0.5572494268417358
+develop,5_yweweler_9,8426,theo,0_theo_4,original,0.5914714336395264
+test-five,5_yweweler_10,8096,theo,0_theo_4,original,0.6171292066574097
+test-five,5_yweweler_10,8096,theo,0_theo_4,bandpass,0.615520715713501
+test-five,5_yweweler_11,8144,theo,0_theo_4,original,0.5771371722221375
+test-five,5_yweweler_11,8144,theo,0_theo_4,bandpass,0.6229029297828674
+test-five,5_yweweler_12,7074,theo,0_theo_4,original,0.4771362841129303
+test-five,5_yweweler_12,7074,theo,0_theo_4,bandpass,0.5783936381340027
+test-five,5_yweweler_14,7902,theo,0_theo_4,original,0.5980232357978821
+test-five,5_yweweler_14,7902,theo,0_theo_4,bandpass,0.5897939801216125
+test-five,5_yweweler_15,8006,theo,0_theo_4,original,0.6175373792648315
+test-five,5_yweweler_15,8006,theo,0_theo_4,bandpass,0.5575612783432007
+test-five,5_yweweler_16,7980,theo,0_theo_4,original,0.5412084460258484
+test-five,5_yweweler_16,7980,theo,0_theo_4,bandpass,0.4795669913291931
+test-nine,9_yweweler_3,8850,theo,0_theo_4,original,0.5403597354888916
+test-nine,9_yweweler_3,8850,theo,0_theo_4,bandpass,0.419952929019928
+test-nine,9_yweweler_4,6720,theo,0_theo_4,original,0.5200070142745972
+test-nine,9_yweweler_4,6720,theo,0_theo_4,bandpass,0.480775386095047
+test-nine,9_yweweler_9,7014,theo,0_theo_4,original,0.6671039462089539
+test-nine,9_yweweler_9,7014,theo,0_theo_4,bandpass,0.6747680902481079
+test-nine,9_yweweler_10,6994,theo,0_theo_4,original,0.6838991641998291
+test-nine,9_yweweler_10,6994,theo,0_theo_4,bandpass,0.626340925693512
+test-nine,9_yweweler_11,6960,theo,0_theo_4,original,0.580988347530365
+test-nine,9_yweweler_11,6960,theo,0_theo_4,bandpass,0.468299925327301
+test-nine,9_yweweler_14,7142,theo,0_theo_4,original,0.6157253384590149
+test-nine,9_yweweler_14,7142,theo,0_theo_4,bandpass,0.6848998665809631
+develop,5_george_0,8960,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7616686820983887
+develop,5_george_1,9222,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7442940473556519
+develop,5_george_2,7708,theo,0_theo_4 0_theo_5 0_theo_6,original,0.8138623833656311
+develop,5_george_3,8006,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7173758745193481
+develop,5_george_4,7606,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6164332628250122
+develop,5_george_6,8794,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7041733860969543
+test-five,5_george_7,8302,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7224664092063904
+test-five,5_george_7,8302,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6084082126617432
+test-five,5_george_8,6480,theo,0_theo_4 0_theo_5 0_theo_6,original,0.8264750242233276
+test-five,5_george_8,6480,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.7095664739608765
+test-five,5_george_9,7390,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7053583860397339
+test-five,5_george_9,7390,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6966731548309326
+test-five,5_george_12,6804,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7146003246307373
+test-five,5_george_12,6804,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.7333845496177673
+test-five,5_george_14,6758,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7532528042793274
+test-five,5_george_14,6758,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.783299446105957
+test-five,5_george_15,6532,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7354915142059326
+test-five,5_george_15,6532,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5582848191261292
+test-nine,9_george_0,8378,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7217407822608948
+test-nine,9_george_0,8378,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6911221146583557
+test-nine,9_george_1,8000,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5264344811439514
+test-nine,9_george_1,8000,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.743319034576416
+test-nine,9_george_2,7966,theo,0_theo_4 0_theo_5 0_theo_6,original,0.680025577545166
+test-nine,9_george_2,7966,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6019946932792664
+test-nine,9_george_4,7904,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6644460558891296
+test-nine,9_george_4,7904,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.7422232031822205
+test-nine,9_george_5,8570,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7263942956924438
+test-nine,9_george_5,8570,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.7005627751350403
+test-nine,9_george_6,9174,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6449182629585266
+test-nine,9_george_6,9174,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6566611528396606
+develop,5_jackson_0,6788,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5741925239562988
+develop,5_jackson_1,6638,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5640140771865845
+develop,5_jackson_2,7270,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6577742695808411
+develop,5_jackson_4,8408,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5428376793861389
+develop,5_jackson_9,9216,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6403104066848755
+develop,5_jackson_11,7110,theo,0_theo_4 0_theo_5 0_theo_6,original,0.8471537232398987
+test-five,5_jackson_13,6746,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5570635795593262
+test-five,5_jackson_13,6746,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5121491551399231
+test-five,5_jackson_15,6902,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6569265723228455
+test-five,5_jackson_15,6902,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6789583563804626
+test-five,5_jackson_23,6494,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6526926159858704
+test-five,5_jackson_23,6494,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6716976761817932
+test-five,5_jackson_26,6522,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7086113691329956
+test-five,5_jackson_26,6522,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.7238792181015015
+test-five,5_jackson_27,6470,theo,0_theo_4 0_theo_5 0_theo_6,original,0.686170220375061
+test-five,5_jackson_27,6470,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6511886715888977
+test-five,5_jackson_29,7670,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7625420093536377
+test-five,5_jackson_29,7670,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6420955061912537
+test-nine,9_jackson_0,9654,theo,0_theo_4 0_theo_5 0_theo_6,original,0.686684250831604
+test-nine,9_jackson_0,9654,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6062911748886108
+test-nine,9_jackson_1,9046,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7014539241790771
+test-nine,9_jackson_1,9046,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5580567121505737
+test-nine,9_jackson_2,9264,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6285221576690674
+test-nine,9_jackson_2,9264,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.7002118825912476
+test-nine,9_jackson_3,8600,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6676314473152161
+test-nine,9_jackson_3,8600,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6215365529060364
+test-nine,9_jackson_4,9306,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6119889616966248
+test-nine,9_jackson_4,9306,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.7503248453140259
+test-nine,9_jackson_5,9210,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6010817885398865
+test-nine,9_jackson_5,9210,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5018570423126221
+develop,5_lucas_0,9604,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7432506084442139
+develop,5_lucas_1,18356,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7216699123382568
+develop,5_lucas_2,9274,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6638343334197998
+develop,5_lucas_3,8458,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5445851683616638
+develop,5_lucas_4,8134,theo,0_theo_4 0_theo_5 0_theo_6,original,0.665367841720581
+develop,5_lucas_5,9312,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6767971515655518
+test-five,5_lucas_6,9532,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6368014812469482
+test-five,5_lucas_6,9532,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6061904430389404
+test-five,5_lucas_7,9704,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6198370456695557
+test-five,5_lucas_7,9704,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.7337818145751953
+test-five,5_lucas_8,10590,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5760574340820312
+test-five,5_lucas_8,10590,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6628512740135193
+test-five,5_lucas_9,9166,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5847760438919067
+test-five,5_lucas_9,9166,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5619739890098572
+test-five,5_lucas_10,8998,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5201383829116821
+test-five,5_lucas_10,8998,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5930004119873047
+test-five,5_lucas_11,10416,theo,0_theo_4 0_theo_5 0_theo_6,original,0.778824508190155
+test-five,5_lucas_11,10416,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6948623061180115
+test-nine,9_lucas_0,8174,theo,0_theo_4 0_theo_5 0_theo_6,original,0.4579056203365326
+test-nine,9_lucas_0,8174,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.4747738242149353
+test-nine,9_lucas_1,8968,theo,0_theo_4 0_theo_5 0_theo_6,original,0.583808422088623
+test-nine,9_lucas_1,8968,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5107645988464355
+test-nine,9_lucas_2,7656,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5443993806838989
+test-nine,9_lucas_2,7656,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5144220590591431
+test-nine,9_lucas_3,7252,theo,0_theo_4 0_theo_5 0_theo_6,original,0.4840984046459198
+test-nine,9_lucas_3,7252,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.3683817386627197
+test-nine,9_lucas_4,7626,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6552037000656128
+test-nine,9_lucas_4,7626,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6465550661087036
+test-nine,9_lucas_5,8680,theo,0_theo_4 0_theo_5 0_theo_6,original,0.46320828795433044
+test-nine,9_lucas_5,8680,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.4584656059741974
+develop,5_nicolas_11,7634,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5663610100746155
+develop,5_nicolas_12,6672,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5689994096755981
+develop,5_nicolas_14,6798,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6643165349960327
+develop,5_nicolas_15,6928,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7304757833480835
+develop,5_nicolas_16,7698,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5813353061676025
+develop,5_nicolas_28,6606,theo,0_theo_4 0_theo_5 0_theo_6,original,0.4174872636795044
+test-five,5_nicolas_31,8296,theo,0_theo_4 0_theo_5 0_theo_6,original,0.41163188219070435
+test-five,5_nicolas_31,8296,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6366817951202393
+test-five,5_nicolas_33,6562,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5424864292144775
+test-five,5_nicolas_33,6562,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.8328148722648621
+test-five,5_nicolas_35,7074,theo,0_theo_4 0_theo_5 0_theo_6,original,0.45398229360580444
+test-five,5_nicolas_35,7074,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.4367946982383728
+test-five,5_nicolas_36,7010,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7131022810935974
+test-five,5_nicolas_36,7010,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6424674987792969
+test-five,5_nicolas_37,6690,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6106328368186951
+test-five,5_nicolas_37,6690,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6204880475997925
+test-five,5_nicolas_47,6712,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6095821857452393
+test-five,5_nicolas_47,6712,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.47119244933128357
+test-nine,9_nicolas_0,6670,theo,0_theo_4 0_theo_5 0_theo_6,original,0.4115179181098938
+test-nine,9_nicolas_0,6670,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.3939852714538574
+test-nine,9_nicolas_1,7882,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5436927676200867
+test-nine,9_nicolas_1,7882,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6168110370635986
+test-nine,9_nicolas_2,7094,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6508760452270508
+test-nine,9_nicolas_2,7094,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.612316906452179
+test-nine,9_nicolas_3,6972,theo,0_theo_4 0_theo_5 0_theo_6,original,0.649245023727417
+test-nine,9_nicolas_3,6972,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6599472165107727
+test-nine,9_nicolas_5,7518,theo,0_theo_4 0_theo_5 0_theo_6,original,0.4829687476158142
+test-nine,9_nicolas_5,7518,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5682392716407776
+test-nine,9_nicolas_6,8124,theo,0_theo_4 0_theo_5 0_theo_6,original,0.46755191683769226
+test-nine,9_nicolas_6,8124,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.4630991220474243
+develop,5_theo_17,7634,theo,0_theo_4 0_theo_5 0_theo_6,original,0.8208032846450806
+develop,5_theo_19,8990,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6237822771072388
+develop,5_theo_21,7262,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6355962157249451
+develop,5_theo_22,8202,theo,0_theo_4 0_theo_5 0_theo_6,original,0.706276535987854
+develop,5_theo_23,8554,theo,0_theo_4 0_theo_5 0_theo_6,original,0.8107304573059082
+develop,5_theo_26,8246,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6999520063400269
+test-five,5_theo_27,8682,theo,0_theo_4 0_theo_5 0_theo_6,original,0.4745228886604309
+test-five,5_theo_27,8682,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6345837116241455
+test-five,5_theo_29,9332,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6268291473388672
+test-five,5_theo_29,9332,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6815214157104492
+test-five,5_theo_30,10478,theo,0_theo_4 0_theo_5 0_theo_6,original,0.656496524810791
+test-five,5_theo_30,10478,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5864207148551941
+test-five,5_theo_32,6990,theo,0_theo_4 0_theo_5 0_theo_6,original,0.8673341274261475
+test-five,5_theo_32,6990,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.8124737739562988
+test-five,5_theo_33,7364,theo,0_theo_4 0_theo_5 0_theo_6,original,0.74106764793396
+test-five,5_theo_33,7364,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5377955436706543
+test-five,5_theo_34,7706,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7422250509262085
+test-five,5_theo_34,7706,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6667247414588928
+test-nine,9_theo_3,7186,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6346622705459595
+test-nine,9_theo_3,7186,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5443863272666931
+test-nine,9_theo_4,7070,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7722192406654358
+test-nine,9_theo_4,7070,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.7703794836997986
+test-nine,9_theo_5,7356,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6456151008605957
+test-nine,9_theo_5,7356,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.4310149550437927
+test-nine,9_theo_7,6976,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7115519046783447
+test-nine,9_theo_7,6976,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.529537558555603
+test-nine,9_theo_8,6698,theo,0_theo_4 0_theo_5 0_theo_6,original,0.3502885401248932
+test-nine,9_theo_8,6698,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.4151866137981415
+test-nine,9_theo_9,6696,theo,0_theo_4 0_theo_5 0_theo_6,original,0.7326067090034485
+test-nine,9_theo_9,6696,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.4736434817314148
+develop,5_yweweler_1,6694,theo,0_theo_4 0_theo_5 0_theo_6,original,0.42895540595054626
+develop,5_yweweler_3,6654,theo,0_theo_4 0_theo_5 0_theo_6,original,0.539889395236969
+develop,5_yweweler_4,8016,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5758329629898071
+develop,5_yweweler_7,7340,theo,0_theo_4 0_theo_5 0_theo_6,original,0.813726544380188
+develop,5_yweweler_8,7038,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5444455742835999
+develop,5_yweweler_9,8426,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6270959377288818
+test-five,5_yweweler_10,8096,theo,0_theo_4 0_theo_5 0_theo_6,original,0.709815263748169
+test-five,5_yweweler_10,8096,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6760008335113525
+test-five,5_yweweler_11,8144,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5967794060707092
+test-five,5_yweweler_11,8144,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6388519406318665
+test-five,5_yweweler_12,7074,theo,0_theo_4 0_theo_5 0_theo_6,original,0.509626567363739
+test-five,5_yweweler_12,7074,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6144840121269226
+test-five,5_yweweler_14,7902,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5543311834335327
+test-five,5_yweweler_14,7902,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5080599784851074
+test-five,5_yweweler_15,8006,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6297029256820679
+test-five,5_yweweler_15,8006,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5845866203308105
+test-five,5_yweweler_16,7980,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5833236575126648
+test-five,5_yweweler_16,7980,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.47813650965690613
+test-nine,9_yweweler_3,8850,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6227915287017822
+test-nine,9_yweweler_3,8850,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.5135331153869629
+test-nine,9_yweweler_4,6720,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5018607378005981
+test-nine,9_yweweler_4,6720,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.46786853671073914
+test-nine,9_yweweler_9,7014,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5919604301452637
+test-nine,9_yweweler_9,7014,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.6599733233451843
+test-nine,9_yweweler_10,6994,theo,0_theo_4 0_theo_5 0_theo_6,original,0.6752293705940247
+test-nine,9_yweweler_10,6994,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.7067815065383911
+test-nine,9_yweweler_11,6960,theo,0_theo_4 0_theo_5 0_theo_6,original,0.41429850459098816
+test-nine,9_yweweler_11,6960,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.38399991393089294
+test-nine,9_yweweler_14,7142,theo,0_theo_4 0_theo_5 0_theo_6,original,0.5875265598297119
+test-nine,9_yweweler_14,7142,theo,0_theo_4 0_theo_5 0_theo_6,bandpass,0.647881031036377
+develop,5_george_0,8960,yweweler,0_yweweler_5,original,0.49094724655151367
+develop,5_george_1,9222,yweweler,0_yweweler_5,original,0.4980841279029846
+develop,5_george_2,7708,yweweler,0_yweweler_5,original,0.38890010118484497
+develop,5_george_3,8006,yweweler,0_yweweler_5,original,0.3519134521484375
+develop,5_george_4,7606,yweweler,0_yweweler_5,original,0.5239068865776062
+develop,5_george_6,8794,yweweler,0_yweweler_5,original,0.5247067809104919
+test-five,5_george_7,8302,yweweler,0_yweweler_5,original,0.5465396046638489
+test-five,5_george_7,8302,yweweler,0_yweweler_5,bandpass,0.5988982319831848
+test-five,5_george_8,6480,yweweler,0_yweweler_5,original,0.3609009385108948
+test-five,5_george_8,6480,yweweler,0_yweweler_5,bandpass,0.3669787049293518
+test-five,5_george_9,7390,yweweler,0_yweweler_5,original,0.3883710503578186
+test-five,5_george_9,7390,yweweler,0_yweweler_5,bandpass,0.36715829372406006
+test-five,5_george_12,6804,yweweler,0_yweweler_5,original,0.593778133392334
+test-five,5_george_12,6804,yweweler,0_yweweler_5,bandpass,0.44701558351516724
+test-five,5_george_14,6758,yweweler,0_yweweler_5,original,0.38141322135925293
+test-five,5_george_14,6758,yweweler,0_yweweler_5,bandpass,0.414188027381897
+test-five,5_george_15,6532,yweweler,0_yweweler_5,original,0.43718263506889343
+test-five,5_george_15,6532,yweweler,0_yweweler_5,bandpass,0.6238929629325867
+test-nine,9_george_0,8378,yweweler,0_yweweler_5,original,0.34215182065963745
+test-nine,9_george_0,8378,yweweler,0_yweweler_5,bandpass,0.3820607662200928
+test-nine,9_george_1,8000,yweweler,0_yweweler_5,original,0.40572038292884827
+test-nine,9_george_1,8000,yweweler,0_yweweler_5,bandpass,0.39545494318008423
+test-nine,9_george_2,7966,yweweler,0_yweweler_5,original,0.4108543395996094
+test-nine,9_george_2,7966,yweweler,0_yweweler_5,bandpass,0.30483734607696533
+test-nine,9_george_4,7904,yweweler,0_yweweler_5,original,0.3702799081802368
+test-nine,9_george_4,7904,yweweler,0_yweweler_5,bandpass,0.35666555166244507
+test-nine,9_george_5,8570,yweweler,0_yweweler_5,original,0.3826955258846283
+test-nine,9_george_5,8570,yweweler,0_yweweler_5,bandpass,0.3825317323207855
+test-nine,9_george_6,9174,yweweler,0_yweweler_5,original,0.34242019057273865
+test-nine,9_george_6,9174,yweweler,0_yweweler_5,bandpass,0.3889942765235901
+develop,5_jackson_0,6788,yweweler,0_yweweler_5,original,0.4663878083229065
+develop,5_jackson_1,6638,yweweler,0_yweweler_5,original,0.567416250705719
+develop,5_jackson_2,7270,yweweler,0_yweweler_5,original,0.3905211091041565
+develop,5_jackson_4,8408,yweweler,0_yweweler_5,original,0.33921343088150024
+develop,5_jackson_9,9216,yweweler,0_yweweler_5,original,0.48880085349082947
+develop,5_jackson_11,7110,yweweler,0_yweweler_5,original,0.4598281681537628
+test-five,5_jackson_13,6746,yweweler,0_yweweler_5,original,0.5109211802482605
+test-five,5_jackson_13,6746,yweweler,0_yweweler_5,bandpass,0.6123098134994507
+test-five,5_jackson_15,6902,yweweler,0_yweweler_5,original,0.5646888017654419
+test-five,5_jackson_15,6902,yweweler,0_yweweler_5,bandpass,0.4297059178352356
+test-five,5_jackson_23,6494,yweweler,0_yweweler_5,original,0.5474792122840881
+test-five,5_jackson_23,6494,yweweler,0_yweweler_5,bandpass,0.5567828416824341
+test-five,5_jackson_26,6522,yweweler,0_yweweler_5,original,0.3699047565460205
+test-five,5_jackson_26,6522,yweweler,0_yweweler_5,bandpass,0.319026380777359
+test-five,5_jackson_27,6470,yweweler,0_yweweler_5,original,0.38618168234825134
+test-five,5_jackson_27,6470,yweweler,0_yweweler_5,bandpass,0.4570346474647522
+test-five,5_jackson_29,7670,yweweler,0_yweweler_5,original,0.4681486487388611
+test-five,5_jackson_29,7670,yweweler,0_yweweler_5,bandpass,0.369225412607193
+test-nine,9_jackson_0,9654,yweweler,0_yweweler_5,original,0.45367562770843506
+test-nine,9_jackson_0,9654,yweweler,0_yweweler_5,bandpass,0.4228539764881134
+test-nine,9_jackson_1,9046,yweweler,0_yweweler_5,original,0.37090784311294556
+test-nine,9_jackson_1,9046,yweweler,0_yweweler_5,bandpass,0.4169922471046448
+test-nine,9_jackson_2,9264,yweweler,0_yweweler_5,original,0.6008777022361755
+test-nine,9_jackson_2,9264,yweweler,0_yweweler_5,bandpass,0.4384145736694336
+test-nine,9_jackson_3,8600,yweweler,0_yweweler_5,original,0.5180255770683289
+test-nine,9_jackson_3,8600,yweweler,0_yweweler_5,bandpass,0.5125149488449097
+test-nine,9_jackson_4,9306,yweweler,0_yweweler_5,original,0.5042369961738586
+test-nine,9_jackson_4,9306,yweweler,0_yweweler_5,bandpass,0.33100900053977966
+test-nine,9_jackson_5,9210,yweweler,0_yweweler_5,original,0.3914041221141815
+test-nine,9_jackson_5,9210,yweweler,0_yweweler_5,bandpass,0.3097773790359497
+develop,5_lucas_0,9604,yweweler,0_yweweler_5,original,0.5327908396720886
+develop,5_lucas_1,18356,yweweler,0_yweweler_5,original,0.3862861692905426
+develop,5_lucas_2,9274,yweweler,0_yweweler_5,original,0.5637425184249878
+develop,5_lucas_3,8458,yweweler,0_yweweler_5,original,0.6207016706466675
+develop,5_lucas_4,8134,yweweler,0_yweweler_5,original,0.4129280149936676
+develop,5_lucas_5,9312,yweweler,0_yweweler_5,original,0.30023831129074097
+test-five,5_lucas_6,9532,yweweler,0_yweweler_5,original,0.40908798575401306
+test-five,5_lucas_6,9532,yweweler,0_yweweler_5,bandpass,0.49762213230133057
+test-five,5_lucas_7,9704,yweweler,0_yweweler_5,original,0.3927639126777649
+test-five,5_lucas_7,9704,yweweler,0_yweweler_5,bandpass,0.41258704662323
+test-five,5_lucas_8,10590,yweweler,0_yweweler_5,original,0.6688041687011719
+test-five,5_lucas_8,10590,yweweler,0_yweweler_5,bandpass,0.5900004506111145
+test-five,5_lucas_9,9166,yweweler,0_yweweler_5,original,0.3562948703765869
+test-five,5_lucas_9,9166,yweweler,0_yweweler_5,bandpass,0.39476197957992554
+test-five,5_lucas_10,8998,yweweler,0_yweweler_5,original,0.520000159740448
+test-five,5_lucas_10,8998,yweweler,0_yweweler_5,bandpass,0.3511674404144287
+test-five,5_lucas_11,10416,yweweler,0_yweweler_5,original,0.4853653311729431
+test-five,5_lucas_11,10416,yweweler,0_yweweler_5,bandpass,0.44451048970222473
+test-nine,9_lucas_0,8174,yweweler,0_yweweler_5,original,0.6403545141220093
+test-nine,9_lucas_0,8174,yweweler,0_yweweler_5,bandpass,0.47237634658813477
+test-nine,9_lucas_1,8968,yweweler,0_yweweler_5,original,0.549444317817688
+test-nine,9_lucas_1,8968,yweweler,0_yweweler_5,bandpass,0.5005686283111572
+test-nine,9_lucas_2,7656,yweweler,0_yweweler_5,original,0.6221714019775391
+test-nine,9_lucas_2,7656,yweweler,0_yweweler_5,bandpass,0.42161428928375244
+test-nine,9_lucas_3,7252,yweweler,0_yweweler_5,original,0.6760073900222778
+test-nine,9_lucas_3,7252,yweweler,0_yweweler_5,bandpass,0.5817094445228577
+test-nine,9_lucas_4,7626,yweweler,0_yweweler_5,original,0.3811887502670288
+test-nine,9_lucas_4,7626,yweweler,0_yweweler_5,bandpass,0.3043830990791321
+test-nine,9_lucas_5,8680,yweweler,0_yweweler_5,original,0.6961278319358826
+test-nine,9_lucas_5,8680,yweweler,0_yweweler_5,bandpass,0.667633056640625
+develop,5_nicolas_11,7634,yweweler,0_yweweler_5,original,0.4207938313484192
+develop,5_nicolas_12,6672,yweweler,0_yweweler_5,original,0.3115183711051941
+develop,5_nicolas_14,6798,yweweler,0_yweweler_5,original,0.30567148327827454
+develop,5_nicolas_15,6928,yweweler,0_yweweler_5,original,0.2879663407802582
+develop,5_nicolas_16,7698,yweweler,0_yweweler_5,original,0.4680526852607727
+develop,5_nicolas_28,6606,yweweler,0_yweweler_5,original,0.466631144285202
+test-five,5_nicolas_31,8296,yweweler,0_yweweler_5,original,0.3799091577529907
+test-five,5_nicolas_31,8296,yweweler,0_yweweler_5,bandpass,0.41256871819496155
+test-five,5_nicolas_33,6562,yweweler,0_yweweler_5,original,0.4204818606376648
+test-five,5_nicolas_33,6562,yweweler,0_yweweler_5,bandpass,0.3550526797771454
+test-five,5_nicolas_35,7074,yweweler,0_yweweler_5,original,0.37876802682876587
+test-five,5_nicolas_35,7074,yweweler,0_yweweler_5,bandpass,0.31468695402145386
+test-five,5_nicolas_36,7010,yweweler,0_yweweler_5,original,0.44687414169311523
+test-five,5_nicolas_36,7010,yweweler,0_yweweler_5,bandpass,0.468122661113739
+test-five,5_nicolas_37,6690,yweweler,0_yweweler_5,original,0.3457265794277191
+test-five,5_nicolas_37,6690,yweweler,0_yweweler_5,bandpass,0.49265021085739136
+test-five,5_nicolas_47,6712,yweweler,0_yweweler_5,original,0.6377353668212891
+test-five,5_nicolas_47,6712,yweweler,0_yweweler_5,bandpass,0.7515577673912048
+test-nine,9_nicolas_0,6670,yweweler,0_yweweler_5,original,0.3770802617073059
+test-nine,9_nicolas_0,6670,yweweler,0_yweweler_5,bandpass,0.22313782572746277
+test-nine,9_nicolas_1,7882,yweweler,0_yweweler_5,original,0.4642062783241272
+test-nine,9_nicolas_1,7882,yweweler,0_yweweler_5,bandpass,0.3658461272716522
+test-nine,9_nicolas_2,7094,yweweler,0_yweweler_5,original,0.36585521697998047
+test-nine,9_nicolas_2,7094,yweweler,0_yweweler_5,bandpass,0.27978089451789856
+test-nine,9_nicolas_3,6972,yweweler,0_yweweler_5,original,0.4188096523284912
+test-nine,9_nicolas_3,6972,yweweler,0_yweweler_5,bandpass,0.37073808908462524
+test-nine,9_nicolas_5,7518,yweweler,0_yweweler_5,original,0.3566921055316925
+test-nine,9_nicolas_5,7518,yweweler,0_yweweler_5,bandpass,0.2745296359062195
+test-nine,9_nicolas_6,8124,yweweler,0_yweweler_5,original,0.3959886133670807
+test-nine,9_nicolas_6,8124,yweweler,0_yweweler_5,bandpass,0.332027405500412
+develop,5_theo_17,7634,yweweler,0_yweweler_5,original,0.3443616032600403
+develop,5_theo_19,8990,yweweler,0_yweweler_5,original,0.4799984097480774
+develop,5_theo_21,7262,yweweler,0_yweweler_5,original,0.524035632610321
+develop,5_theo_22,8202,yweweler,0_yweweler_5,original,0.514992892742157
+develop,5_theo_23,8554,yweweler,0_yweweler_5,original,0.444442480802536
+develop,5_theo_26,8246,yweweler,0_yweweler_5,original,0.2997339069843292
+test-five,5_theo_27,8682,yweweler,0_yweweler_5,original,0.5368807315826416
+test-five,5_theo_27,8682,yweweler,0_yweweler_5,bandpass,0.2756781578063965
+test-five,5_theo_29,9332,yweweler,0_yweweler_5,original,0.3821576237678528
+test-five,5_theo_29,9332,yweweler,0_yweweler_5,bandpass,0.20976288616657257
+test-five,5_theo_30,10478,yweweler,0_yweweler_5,original,0.21354427933692932
+test-five,5_theo_30,10478,yweweler,0_yweweler_5,bandpass,0.2649393379688263
+test-five,5_theo_32,6990,yweweler,0_yweweler_5,original,0.4221627712249756
+test-five,5_theo_32,6990,yweweler,0_yweweler_5,bandpass,0.3685855269432068
+test-five,5_theo_33,7364,yweweler,0_yweweler_5,original,0.3393835425376892
+test-five,5_theo_33,7364,yweweler,0_yweweler_5,bandpass,0.22640985250473022
+test-five,5_theo_34,7706,yweweler,0_yweweler_5,original,0.5134900808334351
+test-five,5_theo_34,7706,yweweler,0_yweweler_5,bandpass,0.44241368770599365
+test-nine,9_theo_3,7186,yweweler,0_yweweler_5,original,0.429355263710022
+test-nine,9_theo_3,7186,yweweler,0_yweweler_5,bandpass,0.48822295665740967
+test-nine,9_theo_4,7070,yweweler,0_yweweler_5,original,0.3063085675239563
+test-nine,9_theo_4,7070,yweweler,0_yweweler_5,bandpass,0.31576183438301086
+test-nine,9_theo_5,7356,yweweler,0_yweweler_5,original,0.4367195665836334
+test-nine,9_theo_5,7356,yweweler,0_yweweler_5,bandpass,0.5216682553291321
+test-nine,9_theo_7,6976,yweweler,0_yweweler_5,original,0.3888947665691376
+test-nine,9_theo_7,6976,yweweler,0_yweweler_5,bandpass,0.7586043477058411
+test-nine,9_theo_8,6698,yweweler,0_yweweler_5,original,0.2645425796508789
+test-nine,9_theo_8,6698,yweweler,0_yweweler_5,bandpass,0.2691813111305237
+test-nine,9_theo_9,6696,yweweler,0_yweweler_5,original,0.558116614818573
+test-nine,9_theo_9,6696,yweweler,0_yweweler_5,bandpass,0.7616091966629028
+develop,5_yweweler_1,6694,yweweler,0_yweweler_5,original,0.6648377776145935
+develop,5_yweweler_3,6654,yweweler,0_yweweler_5,original,0.4768483340740204
+develop,5_yweweler_4,8016,yweweler,0_yweweler_5,original,0.6755131483078003
+develop,5_yweweler_7,7340,yweweler,0_yweweler_5,original,0.37209025025367737
+develop,5_yweweler_8,7038,yweweler,0_yweweler_5,original,0.6930305361747742
+develop,5_yweweler_9,8426,yweweler,0_yweweler_5,original,0.5106543302536011
+test-five,5_yweweler_10,8096,yweweler,0_yweweler_5,original,0.43020570278167725
+test-five,5_yweweler_10,8096,yweweler,0_yweweler_5,bandpass,0.5074226260185242
+test-five,5_yweweler_11,8144,yweweler,0_yweweler_5,original,0.7265840768814087
+test-five,5_yweweler_11,8144,yweweler,0_yweweler_5,bandpass,0.6055364608764648
+test-five,5_yweweler_12,7074,yweweler,0_yweweler_5,original,0.5772604942321777
+test-five,5_yweweler_12,7074,yweweler,0_yweweler_5,bandpass,0.5017302632331848
+test-five,5_yweweler_14,7902,yweweler,0_yweweler_5,original,0.679865300655365
+test-five,5_yweweler_14,7902,yweweler,0_yweweler_5,bandpass,0.6604949235916138
+test-five,5_yweweler_15,8006,yweweler,0_yweweler_5,original,0.5670431852340698
+test-five,5_yweweler_15,8006,yweweler,0_yweweler_5,bandpass,0.5418034195899963
+test-five,5_yweweler_16,7980,yweweler,0_yweweler_5,original,0.5277243256568909
+test-five,5_yweweler_16,7980,yweweler,0_yweweler_5,bandpass,0.5303525924682617
+test-nine,9_yweweler_3,8850,yweweler,0_yweweler_5,original,0.37785303592681885
+test-nine,9_yweweler_3,8850,yweweler,0_yweweler_5,bandpass,0.3315882086753845
+test-nine,9_yweweler_4,6720,yweweler,0_yweweler_5,original,0.5165200233459473
+test-nine,9_yweweler_4,6720,yweweler,0_yweweler_5,bandpass,0.5106975436210632
+test-nine,9_yweweler_9,7014,yweweler,0_yweweler_5,original,0.47156822681427
+test-nine,9_yweweler_9,7014,yweweler,0_yweweler_5,bandpass,0.4365236461162567
+test-nine,9_yweweler_10,6994,yweweler,0_yweweler_5,original,0.41561028361320496
+test-nine,9_yweweler_10,6994,yweweler,0_yweweler_5,bandpass,0.24049943685531616
+test-nine,9_yweweler_11,6960,yweweler,0_yweweler_5,original,0.6770013570785522
+test-nine,9_yweweler_11,6960,yweweler,0_yweweler_5,bandpass,0.6279370188713074
+test-nine,9_yweweler_14,7142,yweweler,0_yweweler_5,original,0.5698413252830505
+test-nine,9_yweweler_14,7142,yweweler,0_yweweler_5,bandpass,0.39364302158355713
+develop,5_george_0,8960,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5691828727722168
+develop,5_george_1,9222,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5021904706954956
+develop,5_george_2,7708,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3995683789253235
+develop,5_george_3,8006,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3086702525615692
+develop,5_george_4,7606,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6990633606910706
+develop,5_george_6,8794,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.4761529862880707
+test-five,5_george_7,8302,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.4886603057384491
+test-five,5_george_7,8302,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5309003591537476
+test-five,5_george_8,6480,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.368705153465271
+test-five,5_george_8,6480,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.462196946144104
+test-five,5_george_9,7390,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.32966870069503784
+test-five,5_george_9,7390,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.384071946144104
+test-five,5_george_12,6804,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5764772295951843
+test-five,5_george_12,6804,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5239832997322083
+test-five,5_george_14,6758,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3865766227245331
+test-five,5_george_14,6758,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.4827004671096802
+test-five,5_george_15,6532,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.46980738639831543
+test-five,5_george_15,6532,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.6117755174636841
+test-nine,9_george_0,8378,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.34797224402427673
+test-nine,9_george_0,8378,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.46421173214912415
+test-nine,9_george_1,8000,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5500848293304443
+test-nine,9_george_1,8000,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.4610963761806488
+test-nine,9_george_2,7966,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.4865127503871918
+test-nine,9_george_2,7966,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.42045050859451294
+test-nine,9_george_4,7904,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.4694352447986603
+test-nine,9_george_4,7904,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.43422386050224304
+test-nine,9_george_5,8570,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.47786328196525574
+test-nine,9_george_5,8570,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.49552837014198303
+test-nine,9_george_6,9174,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.48722150921821594
+test-nine,9_george_6,9174,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.4692726135253906
+develop,5_jackson_0,6788,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5698016285896301
+develop,5_jackson_1,6638,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6450945138931274
+develop,5_jackson_2,7270,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.515351414680481
+develop,5_jackson_4,8408,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.46350085735321045
+develop,5_jackson_9,9216,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6217789649963379
+develop,5_jackson_11,7110,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5265799760818481
+test-five,5_jackson_13,6746,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5477656126022339
+test-five,5_jackson_13,6746,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.7876790165901184
+test-five,5_jackson_15,6902,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5665680170059204
+test-five,5_jackson_15,6902,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.6269501447677612
+test-five,5_jackson_23,6494,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6579174995422363
+test-five,5_jackson_23,6494,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.7145280241966248
+test-five,5_jackson_26,6522,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.47015321254730225
+test-five,5_jackson_26,6522,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.3435876965522766
+test-five,5_jackson_27,6470,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.45355093479156494
+test-five,5_jackson_27,6470,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.6901113390922546
+test-five,5_jackson_29,7670,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5696597695350647
+test-five,5_jackson_29,7670,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5943883657455444
+test-nine,9_jackson_0,9654,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5950908660888672
+test-nine,9_jackson_0,9654,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.6378591656684875
+test-nine,9_jackson_1,9046,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3898698091506958
+test-nine,9_jackson_1,9046,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5023273229598999
+test-nine,9_jackson_2,9264,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6410172581672668
+test-nine,9_jackson_2,9264,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.6288291215896606
+test-nine,9_jackson_3,8600,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6323591470718384
+test-nine,9_jackson_3,8600,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.7468774318695068
+test-nine,9_jackson_4,9306,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6036381125450134
+test-nine,9_jackson_4,9306,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.4522029161453247
+test-nine,9_jackson_5,9210,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5843749642372131
+test-nine,9_jackson_5,9210,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.42241448163986206
+develop,5_lucas_0,9604,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6432787775993347
+develop,5_lucas_1,18356,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.40263205766677856
+develop,5_lucas_2,9274,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6114598512649536
+develop,5_lucas_3,8458,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6581125855445862
+develop,5_lucas_4,8134,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3471381366252899
+develop,5_lucas_5,9312,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.28497153520584106
+test-five,5_lucas_6,9532,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.375824898481369
+test-five,5_lucas_6,9532,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5583454370498657
+test-five,5_lucas_7,9704,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.34467843174934387
+test-five,5_lucas_7,9704,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.4355301260948181
+test-five,5_lucas_8,10590,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.7101423144340515
+test-five,5_lucas_8,10590,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.6055037975311279
+test-five,5_lucas_9,9166,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.2996891736984253
+test-five,5_lucas_9,9166,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.36938852071762085
+test-five,5_lucas_10,8998,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5168707370758057
+test-five,5_lucas_10,8998,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.43742892146110535
+test-five,5_lucas_11,10416,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5160999298095703
+test-five,5_lucas_11,10416,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5066605806350708
+test-nine,9_lucas_0,8174,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.7260561585426331
+test-nine,9_lucas_0,8174,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5734773874282837
+test-nine,9_lucas_1,8968,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.675470232963562
+test-nine,9_lucas_1,8968,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.66573166847229
+test-nine,9_lucas_2,7656,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.7711849212646484
+test-nine,9_lucas_2,7656,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.6367518901824951
+test-nine,9_lucas_3,7252,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.7100672125816345
+test-nine,9_lucas_3,7252,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.6647865772247314
+test-nine,9_lucas_4,7626,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.439184308052063
+test-nine,9_lucas_4,7626,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.37147650122642517
+test-nine,9_lucas_5,8680,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.7284498810768127
+test-nine,9_lucas_5,8680,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.7765319347381592
+develop,5_nicolas_11,7634,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.45879262685775757
+develop,5_nicolas_12,6672,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3310766816139221
+develop,5_nicolas_14,6798,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.478001207113266
+develop,5_nicolas_15,6928,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.37364792823791504
+develop,5_nicolas_16,7698,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5579581260681152
+develop,5_nicolas_28,6606,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6164543628692627
+test-five,5_nicolas_31,8296,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.4984683096408844
+test-five,5_nicolas_31,8296,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5506067276000977
+test-five,5_nicolas_33,6562,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5654676556587219
+test-five,5_nicolas_33,6562,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.4639644920825958
+test-five,5_nicolas_35,7074,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.592688262462616
+test-five,5_nicolas_35,7074,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.4673249423503876
+test-five,5_nicolas_36,7010,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5468879342079163
+test-five,5_nicolas_36,7010,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.45922887325286865
+test-five,5_nicolas_37,6690,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5170055031776428
+test-five,5_nicolas_37,6690,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.6732273101806641
+test-five,5_nicolas_47,6712,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.7213742136955261
+test-five,5_nicolas_47,6712,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.8316470384597778
+test-nine,9_nicolas_0,6670,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.33248370885849
+test-nine,9_nicolas_0,6670,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.20510326325893402
+test-nine,9_nicolas_1,7882,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5043665766716003
+test-nine,9_nicolas_1,7882,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.44746214151382446
+test-nine,9_nicolas_2,7094,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.39398881793022156
+test-nine,9_nicolas_2,7094,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.3210781216621399
+test-nine,9_nicolas_3,6972,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.470066100358963
+test-nine,9_nicolas_3,6972,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.4488764703273773
+test-nine,9_nicolas_5,7518,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.44073617458343506
+test-nine,9_nicolas_5,7518,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.38675785064697266
+test-nine,9_nicolas_6,8124,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5354143381118774
+test-nine,9_nicolas_6,8124,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.37346598505973816
+develop,5_theo_17,7634,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3829554319381714
+develop,5_theo_19,8990,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6137222051620483
+develop,5_theo_21,7262,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5910569429397583
+develop,5_theo_22,8202,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5452264547348022
+develop,5_theo_23,8554,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.45820730924606323
+develop,5_theo_26,8246,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.4146302044391632
+test-five,5_theo_27,8682,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.559651255607605
+test-five,5_theo_27,8682,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.2976153790950775
+test-five,5_theo_29,9332,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.4229053258895874
+test-five,5_theo_29,9332,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.34859412908554077
+test-five,5_theo_30,10478,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3077988624572754
+test-five,5_theo_30,10478,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.370577871799469
+test-five,5_theo_32,6990,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5215160846710205
+test-five,5_theo_32,6990,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.4243732690811157
+test-five,5_theo_33,7364,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3489803373813629
+test-five,5_theo_33,7364,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.32126882672309875
+test-five,5_theo_34,7706,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5842180252075195
+test-five,5_theo_34,7706,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5036336779594421
+test-nine,9_theo_3,7186,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3838621973991394
+test-nine,9_theo_3,7186,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.45710259675979614
+test-nine,9_theo_4,7070,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3258056044578552
+test-nine,9_theo_4,7070,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.4148550033569336
+test-nine,9_theo_5,7356,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5419166088104248
+test-nine,9_theo_5,7356,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5660113096237183
+test-nine,9_theo_7,6976,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3975261151790619
+test-nine,9_theo_7,6976,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.8939553499221802
+test-nine,9_theo_8,6698,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.3263261914253235
+test-nine,9_theo_8,6698,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.32633063197135925
+test-nine,9_theo_9,6696,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5608072280883789
+test-nine,9_theo_9,6696,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.7990713715553284
+develop,5_yweweler_1,6694,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.8544223308563232
+develop,5_yweweler_3,6654,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.7208108305931091
+develop,5_yweweler_4,8016,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.7851827144622803
+develop,5_yweweler_7,7340,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.4823646545410156
+develop,5_yweweler_8,7038,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.8732881546020508
+develop,5_yweweler_9,8426,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6416422128677368
+test-five,5_yweweler_10,8096,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6428294777870178
+test-five,5_yweweler_10,8096,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.6418747305870056
+test-five,5_yweweler_11,8144,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.8429967761039734
+test-five,5_yweweler_11,8144,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.774523138999939
+test-five,5_yweweler_12,7074,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.8176813125610352
+test-five,5_yweweler_12,7074,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.7311534881591797
+test-five,5_yweweler_14,7902,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.8112450242042542
+test-five,5_yweweler_14,7902,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.781611979007721
+test-five,5_yweweler_15,8006,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.696458101272583
+test-five,5_yweweler_15,8006,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.6156470775604248
+test-five,5_yweweler_16,7980,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.7559582591056824
+test-five,5_yweweler_16,7980,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.744226336479187
+test-nine,9_yweweler_3,8850,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.4851837754249573
+test-nine,9_yweweler_3,8850,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.46177276968955994
+test-nine,9_yweweler_4,6720,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.7440537810325623
+test-nine,9_yweweler_4,6720,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.7350539565086365
+test-nine,9_yweweler_9,7014,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.5551732778549194
+test-nine,9_yweweler_9,7014,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5592712759971619
+test-nine,9_yweweler_10,6994,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.43475010991096497
+test-nine,9_yweweler_10,6994,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.20178526639938354
+test-nine,9_yweweler_11,6960,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6489144563674927
+test-nine,9_yweweler_11,6960,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.7150692939758301
+test-nine,9_yweweler_14,7142,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,original,0.6779009699821472
+test-nine,9_yweweler_14,7142,yweweler,0_yweweler_5 0_yweweler_13 0_yweweler_14,bandpass,0.5101897120475769
