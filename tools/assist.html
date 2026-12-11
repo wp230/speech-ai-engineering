@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 문장 전달하기</title>
+<style>
+* {box-sizing:border-box} body {max-width:50rem;margin:auto;padding:2rem 1.2rem;font:17px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif;color:#203142}
+h1,h2 {line-height:1.4} h2 {font-size:1.25rem;margin-top:2rem} button,input,textarea {font:inherit}
+button {border:1px solid #9eabb7;border-radius:5px;padding:.45rem .8rem;background:white;cursor:pointer}
+button:disabled {opacity:.55;cursor:default} #speak {background:#174b76;color:white}
+textarea,audio {width:100%} textarea {display:block;margin:.4rem 0 1rem;padding:.7rem} output {display:block}
+fieldset {margin:0 0 1em;padding:1em;border:1px solid #d5dce1} label {display:block}
+</style>
+<main><h1>내 문장 전달하기</h1>
+<fieldset><legend>원음</legend>
+<label>녹음 파일 선택 (모노 16비트 WAV, 최대 30초) <input type="file" id="file" accept=".wav,audio/wav"></label>
+<button id="record">녹음 시작</button> <button id="finish" disabled>녹음 끝내기</button>
+<audio id="audio" controls></audio><a id="download" download="my-sentence.wav" hidden>원음 WAV 저장</a> <button id="recognize" disabled>전사하기</button></fieldset>
+<p id="status" role="status"></p>
+<h2>원음 분석</h2><output id="metrics">녹음을 선택하세요.</output>
+<p>모델이 들은 문장</p><output id="original"></output>
+<h2>상대에게 전달할 문장</h2>
+<label for="message">직접 입력하거나 인식 결과를 고치세요.</label>
+<textarea id="message" rows="2"></textarea>
+<button id="speak" disabled>이 문장 읽어 주기</button>
+<button id="stop">읽기 중지</button>
+</main>
+<script>
+const get = id => document.getElementById(id);
+let currentUrl = null;
+let selected = null;
+let version = 0;
+let revision = 0;
+const canSpeak = "speechSynthesis" in window;
+function updateSpeak() { get("speak").disabled = !canSpeak || !get("message").value.trim(); }
+get("message").oninput = () => { revision++; updateSpeak(); };
+get("stop").onclick = () => { if (canSpeak) speechSynthesis.cancel(); };
+function selectFile(file) {
+  selected = file;
+  version++;
+  if (canSpeak) speechSynthesis.cancel();
+  if (currentUrl) URL.revokeObjectURL(currentUrl);
+
+  currentUrl = file ? URL.createObjectURL(file) : null;
+  get("audio").removeAttribute("src");
+  if (currentUrl) get("audio").src = currentUrl;
+  get("audio").load();
+  get("download").hidden = !file;
+  if (file) get("download").href = currentUrl;
+  else get("download").removeAttribute("href");
+  get("recognize").disabled = !file;
+  get("original").textContent = "";
+  get("metrics").textContent = file ? "전사 후 측정값을 확인할 수 있습니다." : "녹음을 선택하세요.";
+  get("status").textContent = "";
+  get("message").value = ""; updateSpeak();
+};
+get("file").onchange = () => selectFile(get("file").files[0]);
+let recorder, timer;
+function monoWav(buffer) {
+  const count = Math.min(buffer.length, buffer.sampleRate * 30);
+  const bytes = new ArrayBuffer(44 + 2*count), view = new DataView(bytes);
+  function tag(offset, text) {
+    for (let i=0; i<text.length; i++) view.setUint8(offset+i, text.charCodeAt(i));
+  }
+  tag(0,"RIFF"); view.setUint32(4,36+2*count,true); tag(8,"WAVE"); tag(12,"fmt ");
+  view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,1,true);
+  view.setUint32(24,buffer.sampleRate,true); view.setUint32(28,2*buffer.sampleRate,true);
+  view.setUint16(32,2,true); view.setUint16(34,16,true); tag(36,"data"); view.setUint32(40,2*count,true);
+  const channels = Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i));
+  for (let i=0;i<count;i++) {
+    let x=0; for(const channel of channels) x+=channel[i]/channels.length;
+    view.setInt16(44+i*2,Math.max(-32768,Math.min(32767,Math.round(x*32768))),true);
+  }
+  return new Blob([bytes],{type:"audio/wav"});
+}
+get("record").disabled = !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder;
+get("record").onclick = async () => {
+  let stream;
+  get("record").disabled=true; get("file").disabled=true;
+  try {
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recorder=new MediaRecorder(stream);
+    const chunks=[];
+    recorder.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+    recorder.onstop=async()=>{
+      clearTimeout(timer);
+      stream.getTracks().forEach(track=>track.stop());
+      get("finish").disabled=true;
+      let ctx;
+      try {
+        ctx=new AudioContext({sampleRate:16000});
+        const bytes=await new Blob(chunks,{type:recorder.mimeType}).arrayBuffer();
+        const wav=monoWav(await ctx.decodeAudioData(bytes));
+        get("file").value=""; selectFile(wav);
+      } catch {
+        get("status").textContent="녹음을 변환하지 못했습니다. WAV 파일을 선택하세요.";
+      } finally {
+        if(ctx) await ctx.close();
+        get("record").disabled=false; get("file").disabled=false;
+      }
+    };
+    recorder.start();
+    get("finish").disabled=false;
+    get("status").textContent="녹음 중입니다. 최대 30초까지 기록합니다.";
+    timer=setTimeout(()=>{if(recorder.state==="recording") recorder.stop();},30000);
+  } catch {
+    stream?.getTracks().forEach(track=>track.stop());
+    get("record").disabled=false; get("file").disabled=false;
+    get("status").textContent="마이크를 열 수 없습니다. 권한을 확인하거나 WAV 파일을 선택하세요.";
+  }
+};
+get("finish").onclick=()=>{ if(recorder?.state==="recording") recorder.stop(); };
+get("recognize").onclick = async () => {
+  const request = ++version, edit = revision;
+  get("recognize").disabled = true;
+  get("status").textContent = "전사 중입니다. 첫 실행에는 모델을 내려받습니다.";
+  try {
+    const response = await fetch("/transcribe", {method:"POST", headers:{"Content-Type":"audio/wav"}, body:selected});
+    const data = await response.json();
+    if (request !== version) return;
+    if (!response.ok) throw Error(data.error || "전사에 실패했습니다.");
+    get("original").textContent = data.text;
+    get("metrics").textContent = data.duration.toFixed(3)+"초, "+data.sample_rate+" Hz, RMS "+data.rms.toFixed(4)+", 피크 "+data.peak.toFixed(4);
+    if (revision === edit && !get("message").value.trim()) get("message").value = data.text;
+    updateSpeak();
+    get("status").textContent = "전사가 끝났습니다. 전달할 문장을 확인하세요.";
+  } catch (error) {
+    if (request === version) get("status").textContent = error.message;
+  } finally {
+    if (request === version) get("recognize").disabled = false;
+  }
+};
+get("speak").onclick = () => {
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(get("message").value.trim());
+  utterance.lang = "ko-KR";
+  utterance.onerror = () => { get("status").textContent = "음성 출력에 실패했습니다. 기기의 한국어 음성을 확인하세요."; };
+  speechSynthesis.speak(utterance);
+};
+if (!canSpeak) get("status").textContent = "이 브라우저는 합성 음성 출력을 지원하지 않습니다.";
+</script></html>
+
+
