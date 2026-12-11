@@ -107,6 +107,8 @@ jobs:
                       totals[name][j] += edits
           assert totals == expected
           PY
+      - name: Check serving measurements
+        run: python tools/check_serving_experiments.py
       - name: Check rendered experiments
         run: |
           python tools/check_book.py --html _build/html

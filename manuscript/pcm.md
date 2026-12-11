@@ -135,6 +135,34 @@ for amplitude in [0.5, 0.001]:
 
 **풀이가 있는 문제** 진폭 0.001인 순음이 적어도 한 개의 양의 눈금에 닿으려면 위 규약에서 몇 비트가 필요한가? 정점이 표본 시각과 일치한다고 가정한다. 9비트의 반 눈금은 $1/512$로 0.001보다 크다. 10비트의 반 눈금은 $1/1024$로 0.001보다 작다. 따라서 이 조건에서는 10비트부터 양의 코드가 생긴다. 5장으로 넘어가기 전에 9와 10을 코드에 넣어 확인해 보자.
 
+### 반 눈금 오차를 실제 한국어 원음에서 재기
+
+합성 순음에서 구한 양자화 오차의 상한이 자연 발화에서도 지켜질까? 같은 문장을 다시 발음하면 숨소리와 발화 시점까지 달라진다. 이번에는 이미 녹음된 파형 하나를 두 파일 형식으로 저장한다. 같은 시각의 두 표본을 직접 빼면 다른 녹음 조건이 섞이지 않는다. 15장에서 쓸 FLEURS 한국어 검증 자료의 1648번 문장이 입력이다. [FLEURS 데이터 카드](https://huggingface.co/datasets/google/fleurs)
+
+```sh
+uv run --locked python tools/fleurs_example.py --example-id 1648 speech-float.wav
+uv run --locked python tools/fleurs_example.py --example-id 1648 --pcm16 speech-pcm16.wav
+```
+
+두 파일 모두 모노 16 kHz이고 표본 수는 74,880개다. 원본은 부동소수점 WAV다. 변환기는 표본에 32,768을 곱한 뒤 가장 가까운 정수로 반올림하고 16비트 범위로 제한한다. 이 문장의 원본 피크는 약 0.14067이므로 포화되는 표본은 없다. 원본과 PCM16을 같은 진폭 단위로 읽어 차이를 계산한다.
+
+```python
+import numpy as np
+import soundfile as sf
+
+before, rate_a = sf.read("speech-float.wav", dtype="float32")
+after, rate_b = sf.read("speech-pcm16.wav", dtype="float32")
+assert rate_a == rate_b == 16000 and before.shape == after.shape == (74880,)
+error = after - before
+expected = np.rint(before.astype("float64") * 32768).astype("int16") / 32768
+np.testing.assert_array_equal(after, expected)
+print(np.count_nonzero(error), abs(error).max(), np.sqrt(np.mean(error**2)))
+```
+
+값이 조금이라도 달라진 표본은 74,725개다. 반면 가장 큰 절대 오차는 $1/65536$이고 RMS 오차는 약 0.00000880이다. ‘달라진 표본 수’와 ‘변화의 크기’가 전혀 다른 질문임을 이 파일 하나에서 볼 수 있다. 가령 모든 표본이 아주 조금씩 달라졌다는 사실만으로 청자가 차이를 알아차릴지 판단할 수 없다. 여기서 확인한 것은 신호의 수치적 차이다.
+
+이 오차가 작으면 뒤의 음성 모델도 같은 문장을 낼까? 27장에서는 이 두 파일을 같은 모델에 각각 넣고, 모델 내부의 정밀도까지 바꿔 네 조합을 관찰한다. 비교가 끝날 때까지 원래의 부동소수점 WAV를 따로 두어야 파일 변환과 모델 변환의 영향을 나누어 읽을 수 있다.
+
 ## WAV인데 왜 첫 실습에서 열리지 않을까?
 
 녹음기에 ‘24비트 WAV’와 ‘32비트 부동소수점 WAV’라는 두 메뉴가 보인다. 두 파일의 확장자가 같아도 표본을 해석하는 규칙은 다르다. 이 책의 첫 분석기는 모노 PCM16만 받는다. 첫 실습을 재현하려면 파일을 그 형식으로 내보내거나 복사본을 변환해야 한다. 24비트 파일의 헤더만 16으로 바꾸면 바이트 세 개씩 짝지어야 할 곳을 두 개씩 읽어 이후의 모든 표본 경계가 달라진다.
@@ -197,3 +225,65 @@ print("wrong and correct", np.column_stack((overflowed, safe_mono)).tolist())
 앞 두 프레임에서 잘못된 계산은 크기를 작게 만들 뿐 아니라 부호까지 바꿨다. 셋째 프레임은 두 방법 모두 0이다. 그 경우에는 입력이 실제로 반대 부호였으므로 평균이 0인 것이 맞다. 독자 파일에서 모노 신호가 지나치게 작을 때는 원본 채널 간 위상, 정수 연산의 범위, 정규화에 쓴 분모를 한 가지씩 바꿔 보자. 세 원인은 모두 작은 파형을 만들 수 있지만 고칠 위치는 서로 다르다.
 
 **풀이가 있는 문제** 48 kHz 스테레오 PCM24 파일에 헤더를 제외한 페이로드가 288,000바이트 있다. 한 시각에 필요한 바이트는 두 채널 곱하기 3바이트인 6바이트이므로 48,000프레임, 즉 1초다. 두 채널을 모노로 평균내기만 하면 같은 시각의 값이 하나로 줄지만 48,000프레임은 유지된다. 16 kHz로도 바꾸려면 재표집한 뒤 16,000프레임이 남아야 한다. 채널 수 변경과 표본율 변경이 각각 어느 축에 작용했는지 계산 순서를 적어 보자.
+
+## 입력 패킷 하나마다 표본율을 새로 바꾸면
+
+22,050 Hz 마이크의 소리를 16,000 Hz 인식기에 보내자. 비율을 약분하면 입력 441표본마다 출력 320표본이다. 마이크가 한 번에 128표본씩 준다면 몇 개를 보내야 할까? $128\times320/441$은 약 92.88이다. 매번 가까운 정수인 93개를 보내면 100개의 온전한 패킷에서 9,300개가 된다. 연속된 12,800표본을 한꺼번에 바꿨을 때의 길이는 약 9,288개다. 조각 안에서 반올림한 나머지를 다음 조각에 넘기지 않으면 시간축이 서서히 어긋난다.
+
+입력 $n$개를 소비했을 때의 누적 출력 목표를 $C(n)=\lfloor n\,320/441+0.5\rfloor$로 적어 보자. 인접한 두 경계 $a,b$ 사이에 배정할 길이는 $C(b)-C(a)$다. 세 구간을 연결해 차를 더하면 안쪽의 $C(a)$들이 상쇄되어 처음과 마지막 경계만 남는다. 다만 누적 길이를 이렇게 맞춰도 변환된 **표본 값**까지 맞는 것은 아니다. 저역통과 필터는 경계 양옆의 소리가 필요하다. 매 조각이 파일 하나인 것처럼 초기화하면 이전 조각의 끝에서 이어지는 파형을 잃는다. [SciPy 다상 필터의 경계 처리](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.resample_poly.html)
+
+이 두 효과를 분리하는 실험을 해 보자. 730 Hz 순음을 한 번에 변환해 기준을 만든다. 같은 변환기의 같은 품질 설정으로 패킷마다 새로 시작한 결과, 한 변환기에 패킷을 차례로 건넨 결과를 비교한다. 끝에서는 더 들어올 표본이 없음을 한 번만 알려 남아 있는 출력을 받는다. 처리하는 동안 출력 배열이 비어도 다음 입력을 받을 수 있다. [Python-SoXR의 스트리밍 API와 마지막 출력](https://python-soxr.readthedocs.io/en/stable/soxr.html)
+
+```{.python .input}
+import soxr
+
+def packet_conversion(x, rate, width):
+    target = 16000
+    one_pass = soxr.resample(x, rate, target, quality="HQ")
+    stream = soxr.ResampleStream(rate, target, 1, dtype=x.dtype, quality="HQ")
+    separate, continuous = [], []
+    for start in range(0, len(x), width):
+        packet = x[start:start+width]
+        separate.append(soxr.resample(packet, rate, target, quality="HQ"))
+        continuous.append(stream.resample_chunk(packet))
+    tail = stream.resample_chunk(x[:0], last=True)
+    continuous.append(tail)
+    separate = np.concatenate(separate)
+    continuous = np.concatenate(continuous)
+    np.testing.assert_allclose(continuous, one_pass, atol=2e-6, rtol=1e-5)
+    common = min(len(separate), len(one_pass))
+    rms_error = np.sqrt(np.mean((separate[:common] - one_pass[:common])**2))
+    return len(one_pass), len(separate), len(tail), rms_error
+
+ticks = np.arange(22050) / 22050
+tone = (.5 * np.sin(2*np.pi*730*ticks)).astype("float32")
+for width in (128, 220, 441):
+    reference_n, reset_n, tail_n, error = packet_conversion(tone, 22050, width)
+    print(width, reference_n, reset_n, tail_n, round(float(error), 5))
+    assert reference_n == 16000
+    if width == 441:
+        assert reset_n == reference_n and error > .001
+```
+
+128표본씩 초기화했을 때 1초 순음의 출력은 16,021표본이다. 441표본씩 초기화하면 정확히 16,000개가 되지만 기준과의 RMS 오차는 약 0.00427이다. 이 두 번째 설정이 경계 실험의 대조군이다. 표본 수 차이가 0이므로 남아 있는 차이를 길이 반올림으로 설명할 수 없다. 반면 변환기 상태를 유지한 세 출력은 모두 기준과 코드의 허용 오차 안에서 일치했다. 길이가 서로 다른 배열의 오차는 처음부터 공통 길이까지만 비교했으므로 뒤에 남은 개수는 별도 열에 기록한다.
+
+### 실제 ‘국물’ 문장의 끝을 보내기
+
+3장의 서울 코퍼스 발췌 파일은 22,050 Hz의 37,302표본이다. 위 함수에서 순음을 다음 두 줄로 바꾸어 보자. 실행하려는 파일은 독자가 직접 만든 발췌 WAV다. 16 kHz로 미리 바꾼 사본은 이 표의 입력과 다르다. [서울 코퍼스의 음원과 주석](https://openslr.org/113)
+
+```python
+import soundfile as sf
+utterance, rate = sf.read("gukmul-context.wav", dtype="float32")
+for width in (128, 220, 441):
+    print(width, packet_conversion(utterance, rate, width))
+```
+
+| 입력 패킷 크기 | 한 번에 변환한 길이 | 매번 초기화한 길이 | 공통 구간 RMS 오차 |
+|---:|---:|---:|---:|
+| 128표본 | 27,067 | 27,102 | 0.02994 |
+| 220표본 | 27,067 | 27,129 | 0.03453 |
+| 441표본 | 27,067 | 27,067 | 0.00025 |
+
+이 환경의 연속 변환기에서 마지막 호출이 돌려준 값은 세 경우 모두 615표본이었다. 16 kHz 시계로 약 38.4 ms다. 입력 쪽에서 마지막 패킷을 다 보냈다고 그 자리에서 연결을 닫으면 이렇게 남은 출력이 빠진다. 이는 관찰한 파일과 설정에서의 수치다. 모든 파일 끝에 615개의 0을 붙이는 규칙으로 고칠 수 없다. 변환기에서 실제로 돌려준 표본을 세고, 마지막 출력을 인식기로 보낸 뒤에 종료를 알려야 한다.
+
+**검산** 25장의 서버는 ‘지금까지 받은 16 kHz 표본 수’를 응답에 넣는다. 위 문장을 220표본마다 독립적으로 변환해 보낸 서버가 27,129라고 답했다면 네트워크에서 62표본이 중복됐다고 판단할 수 있을까? 변환 직후의 수와 서버가 받은 수를 먼저 비교해 어느 단계에서 기준과 갈라졌는지 찾자.

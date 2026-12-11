@@ -9,7 +9,9 @@ from pathlib import Path
 from websockets.asyncio.client import connect
 
 
-async def session(url, audio, name, chunk_ms):
+async def session(url, audio, name, chunk_ms, *, events=False, start_delay=0):
+    if start_delay:
+        await asyncio.sleep(start_delay)
     async with connect(url) as ws:
         start = time.perf_counter()
         end_sent = None
@@ -29,6 +31,11 @@ async def session(url, audio, name, chunk_ms):
             async for msg in ws:
                 event = json.loads(msg)
                 now = time.perf_counter()
+                if events:
+                    update = dict(session=name, event=event["kind"], samples=event["samples"],
+                                  received_ms=round((now-start)*1000), queue_ms=event["queue_ms"],
+                                  service_ms=event["service_ms"], text=event["text"])
+                    print(json.dumps(update, ensure_ascii=False), flush=True)
                 if first is None and event["text"].strip():
                     first = (now-start)*1000
                 if event["kind"] == "final":
@@ -52,7 +59,11 @@ async def main():
     parser.add_argument("--sessions", type=int, choices=range(1, 5), default=1)
     parser.add_argument("--url", default="ws://127.0.0.1:8766")
     parser.add_argument("--chunk-ms", type=int, default=20)
+    parser.add_argument("--events", action="store_true", help="Print each received update as a JSON line before the summary")
+    parser.add_argument("--stagger-ms", type=int, default=0, help="Delay each successive client start by this many milliseconds")
     args = parser.parse_args()
+    if args.stagger_ms < 0:
+        parser.error("--stagger-ms must be nonnegative")
     if not 1 <= args.chunk_ms <= 1000:
         parser.error("Use a chunk size from 1 to 1000 ms")
     with wave.open(str(args.wav)) as src:
@@ -61,7 +72,8 @@ async def main():
         if not 0 < src.getnframes() <= 15*16000:
             parser.error("Use an utterance of up to 15 seconds")
         audio = src.readframes(src.getnframes())
-    await asyncio.gather(*(session(args.url, audio, i+1, args.chunk_ms) for i in range(args.sessions)))
+    await asyncio.gather(*(session(args.url, audio, i+1, args.chunk_ms, events=args.events,
+                                  start_delay=i*args.stagger_ms/1000) for i in range(args.sessions)))
 
 
 if __name__ == "__main__":
