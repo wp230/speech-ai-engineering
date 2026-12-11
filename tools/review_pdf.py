@@ -30,6 +30,12 @@ def main():
         (project / "_quarto.yml").write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
         for name in ["index", *chapters]:
             source = index[:toc.start()] + index[toc.end():] if name == "index" else (manuscript / f"{name}.md").read_text(encoding="utf-8")
+            # The book template numbers chapters. Keep the front matter out of
+            # its counter and avoid printing the Markdown chapter number twice.
+            if name == "index":
+                source = re.sub(r"^(# .+)$", r"\1 {.unnumbered}", source, count=1, flags=re.M)
+            else:
+                source = re.sub(r"^# \d+장 ", "# ", source, count=1)
             target = project / f"{name}.qmd"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(source.replace("```{.python .input}", "```{python}"), encoding="utf-8")
