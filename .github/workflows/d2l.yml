@@ -92,6 +92,29 @@ jobs:
               effective_snr = 10 * np.log10(np.sum(signals[speech]**2) / np.sum(noise**2))
               assert abs(effective_snr - 10) < .01
           PY
+      - name: Reproduce microphone and laryngograph comparisons
+        run: |
+          for offset in 6 16 26; do
+            uv run --locked python tools/ptdb_pitch.py "$RUNNER_TEMP/ptdb" --fetch --offset-ms "$offset" --case F01_sa1 --case F08_sa1 --case F08_sa2 > "$RUNNER_TEMP/ptdb-$offset.csv"
+          done
+          uv run --locked python - <<'PY'
+          import csv, os
+          from pathlib import Path
+          import numpy as np
+          def read(path):
+              with path.open() as f:
+                  return list(csv.DictReader(f))
+          def key(r):
+              return (r["file"], r["offset_ms"], r["region"], r["threshold"])
+          archive = {key(r): r for r in read(Path("experiments/ptdb-pitch.csv"))}
+          assert len(archive) == 40 * 3 * 2 * 3
+          for offset in (6, 16, 26):
+              measured = read(Path(os.environ["RUNNER_TEMP"]) / f"ptdb-{offset}.csv")
+              assert len(measured) == 18
+              for r in measured:
+                  for column in r.keys() - {"file", "offset_ms", "region", "threshold"}:
+                      np.testing.assert_allclose(float(r[column]), float(archive[key(r)][column]), rtol=0, atol=.002)
+          PY
       - name: Reproduce vowel measurements at three frame lengths
         run: |
           curl --fail --location --retry 3 -o "$RUNNER_TEMP/h95.zip" https://raw.githubusercontent.com/santiagobarreda/hillenbrand_et_al_1995/7fee5b548ad3898b1d0be3755253f1cb33ad083d/h95-alldata.zip

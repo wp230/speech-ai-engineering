@@ -19,7 +19,7 @@ FIELDS = ["file", "center_s", "window_ms", "reference_hz", "status", "spectral_h
           "early_lag", "early_score", "early_hz"]
 
 
-def measure(samples, rate, center, window_ms, interval=None):
+def measure(samples, rate, center, window_ms, interval=None, *, interpolate=False):
     if samples.ndim != 1 or not np.isfinite(samples).all():
         raise ValueError("Expected finite samples in one mono channel.")
     mid = round(center * rate)
@@ -46,10 +46,16 @@ def measure(samples, rate, center, window_ms, interval=None):
     early = int(peaks[scores[peaks] >= scores[strongest] - .03][0])
     magnitude = abs(np.fft.rfft(frame * np.hanning(len(frame))))
     peak_bin = 1 + np.argmax(magnitude[1:])
-    return dict(status="measured", spectral_hz=peak_bin*rate/len(frame),
+    result = dict(status="measured", spectral_hz=peak_bin*rate/len(frame),
                 strongest_lag=strongest, strongest_score=scores[strongest],
                 strongest_hz=rate/strongest, early_lag=early,
                 early_score=scores[early], early_hz=rate/early)
+    if interpolate:
+        left, mid, right = scores[early-1:early+2]
+        curvature = left - 2*mid + right
+        offset = .5*(left-right)/curvature if curvature < 0 else 0.
+        result["interpolated_hz"] = rate / (early + offset)
+    return result
 
 
 def records(archive, name):
