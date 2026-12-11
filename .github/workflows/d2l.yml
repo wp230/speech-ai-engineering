@@ -29,6 +29,31 @@ jobs:
               source.setpos(frame["start_sample"])
               assert clip.getnframes() == 400 and source.readframes(400) == clip.readframes(400)
           PY
+      - name: Verify masked and removed samples against the reader WAV
+        run: |
+          uv run --locked python tools/recording_gaps.py "$RUNNER_TEMP/reader.wav" "$RUNNER_TEMP/gap-test" --span .720 .820
+          uv run --locked python - <<'PY'
+          import json, os, sys, wave
+          from pathlib import Path
+          import numpy as np
+          sys.path.insert(0, "tools")
+          from recording_gaps import zero_runs
+          root = Path(os.environ["RUNNER_TEMP"])
+          def codes(path):
+              with wave.open(str(path)) as src:
+                  assert (src.getnchannels(), src.getsampwidth(), src.getframerate()) == (1, 2, 16000)
+                  return np.frombuffer(src.readframes(src.getnframes()), dtype="<i2")
+          source = codes(root / "reader.wav")
+          first, last = 11520, 13120
+          expected = source.copy()
+          expected[first:last] = 0
+          np.testing.assert_array_equal(codes(root / "gap-test/muted.wav"), expected)
+          np.testing.assert_array_equal(codes(root / "gap-test/cut.wav"), np.r_[source[:first], source[last:]])
+          frame = json.loads((root / "reader-frame/frame.json").read_text())
+          runs = [list(pair) for pair in zero_runs(source, 320)]
+          assert frame["zero_runs_20ms"] == runs
+          assert zero_runs(np.array([0, 0, 7, 0, 8, 0, 0]), 2) == [(0, 2), (5, 7)]
+          PY
       - name: Check matched acoustic conditions
         run: |
           uv run --locked --group d2l python tools/room_conditions.py "$RUNNER_TEMP/reader.wav" "$RUNNER_TEMP/conditions"

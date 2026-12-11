@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 from matplotlib.figure import Figure
 
+from recording_gaps import zero_runs
+
 
 def run_chapter(name):
     path = Path(__file__).resolve().parents[1] / "manuscript" / name
@@ -60,7 +62,8 @@ def main():
         parser.error("the selected frame crosses the unpadded end of the recording")
     start = index * hop
     record = dict(sample_rate=fs, frame=index, start_sample=start, stop_sample=start+width,
-                  start_seconds=start/fs, stop_seconds=(start+width)/fs, mel_shape=mel["features"].shape)
+                  start_seconds=start/fs, stop_seconds=(start+width)/fs, mel_shape=mel["features"].shape,
+                  zero_runs_20ms=zero_runs(pcm["samples"], (fs + 49) // 50))
     with wave.open(str(args.wav), "rb") as src:
         src.setpos(start)
         frame = src.readframes(width)

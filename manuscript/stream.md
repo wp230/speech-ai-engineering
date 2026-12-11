@@ -44,6 +44,60 @@ uv run --locked --group asr python tools/assist_demo.py
 
 15초까지 계속 보낸 별도 시험에서는 중간 응답이 15회 도착했고 최종 응답은 240,000표본이었다. 브라우저에서 내려받은 WAV의 헤더 뒤 480,000바이트와 실제 WebSocket으로 전송된 바이트를 차례로 비교하니 모두 같았다. 표본 수만 비교하면 중간 조각 둘이 뒤바뀌는 오류를 놓칠 수 있으므로, 전송 경로를 바꾸는 실습에서는 순서까지 대조한다.
 
+## 보내기 전에 빠진 소리를 서버가 알 수 있을까?
+
+서버가 중간 응답에 `samples=16000`을 썼다. 이는 이 연결로 받은 모노 PCM16을 16,000표본 읽었다는 뜻이다. 녹음 시작부터 첫 1초를 온전히 받았다고 단정하려면, 마이크가 만든 표본이 서버까지 어떤 순서로 전달됐는지도 알아야 한다. 4장의 ‘국물’ 실험을 이번에는 **전송 전**에 수행해 보자.
+
+3장의 22,050 Hz 발췌본을 먼저 16 kHz로 바꾸고, 20 ms씩 나누어 0부터 번호를 매긴다. 36번 묶음은 11,520번 표본에서 시작한다. 36번부터 40번까지의 다섯 묶음이 바로 0.720–0.820초다. 한 연결은 그대로 보내고, 두 번째는 이 묶음만 같은 바이트 수의 0으로 채우고, 세 번째는 이 묶음을 송신 목록에서 뺀다. 각 연결에 있는 바이트는 순서대로 모두 도착한다. 이 실험에서 결손을 만든 곳은 클라이언트다.
+
+```python
+import numpy as np
+import soundfile as sf
+from scipy.signal import resample_poly
+
+samples, rate = sf.read("gukmul-context.wav")
+assert rate == 22050 and samples.ndim == 1
+resampled = resample_poly(samples, 320, 441)
+pcm16 = np.clip(np.rint(32768 * resampled), -32768, 32767).astype("<i2")
+sf.write("context16.wav", pcm16, 16000, subtype="PCM_16")
+```
+
+4장의 도구를 이번에는 16 kHz 파일에 적용한다. 한 터미널에서 이 장의 서버를 실행한 뒤 다른 터미널에서 세 파일을 같은 설정으로 보낸다. 이 방법으로 만든 전송열은 위 실험의 세 송신 목록과 각각 바이트 단위로 같다. 원본에서 잘라 낸 뒤 따로 재표본화하는 17장의 오프라인 실험과는 연산 순서가 다르므로 경계 표본까지 같다고 가정하지 않는다.
+
+```sh
+uv run --locked python tools/recording_gaps.py context16.wav stream-gap --span .720 .820
+uv run --locked --group asr python tools/stream_load.py context16.wav --events
+uv run --locked --group asr python tools/stream_load.py stream-gap/muted.wav --events
+uv run --locked --group asr python tools/stream_load.py stream-gap/cut.wav --events
+```
+
+| 송신 입력 | 첫 중간 응답의 표본 수 | 첫 중간 전사 | 최종 표본 수 |
+|---|---:|---|---:|
+| 원본 | 16,000 | 집에 사고 올 공물를 | 27,068 |
+| 다섯 묶음을 0으로 채움 | 16,000 | 집에 사고 올 공 | 27,068 |
+| 다섯 묶음을 송신 전에 뺌 | 16,000 | 집에서 사고 올 공을 끊을 | 25,468 |
+
+세 번째 중간 입력은 원본 0–0.720초와 0.820–1.100초를 이어 붙인 것이다. 받은 표본의 합은 1초이지만 마지막으로 참조한 원본의 오른쪽 경계는 1.100초다. 두 번째와 세 번째 실행의 최종 전사는 모두 “집에 사고 올 공을 끓이는”이었다. 두 번 모두 클라이언트가 보낸 표본 수와 서버가 돌려준 표본 수의 단언문을 통과했다. 그 단언문의 분모는 이미 전송 조작이 끝난 파일이다.
+
+### 수집 위치와 전송 위치를 구분해 기록하기
+
+녹음 단계에서 각 묶음에 원래 시작 표본 번호를 남겼다면 무엇을 더 알 수 있을까? 35번 묶음은 11,200번에서 시작해 11,520번 직전에 끝난다. 다음으로 관측한 41번의 시작은 13,120번이다. 두 수의 차이인 1,600표본이 녹음 시계에서 비었다. 첫 1초 응답을 디버깅할 때 서버가 받은 누계와 함께 이 간격을 보관하면, 빠진 위치를 원음의 어느 부분에서 찾아야 할지 정할 수 있다.
+
+```{.python .input}
+capture_blocks = [(i * 320, 320) for i in range(53) if not 36 <= i < 41]
+missing = []
+expected_start = 0
+for actual_start, count in capture_blocks:
+    if actual_start > expected_start:
+        missing.append((expected_start, actual_start))
+    expected_start = actual_start + count
+assert missing == [(11520, 13120)]
+```
+
+이 코드는 순서가 보존되고 중복이 없는 조각들 사이의 **내부 공백**을 찾는다. 마지막 묶음 자체가 빠지면 다음 시작 번호가 오지 않는다. 종료 시점에 수집기가 센 마지막 표본 번호를 별도로 받아야 끝의 공백도 계산할 수 있다. 0으로 바꾼 경우에는 번호가 모두 연속이므로 순번 검사로 내용 손실을 발견할 수 없다. 수집 위치에서 남긴 원음과 보낸 내용을 대조할 수 있을 때에만 어느 단계에서 표본이 바뀌었는지 좁혀 갈 수 있다.
+
+실제 RTP 헤더를 읽을 때에도 순번은 보낸 패킷을 세고 타임스탬프는 첫 표본의 수집 시점을 나타낸다. 위의 단순 WebSocket 실습에는 두 RTP 필드가 없다. 운영 로그에서 수집 시계까지 보고해야 한다면 번호를 매기는 위치부터 정해야 한다. **연습** 무음을 감지해 전송을 생략한 구간과 장치가 자료를 주지 않은 구간이 둘 다 같은 길이일 때, 수신 측에서 두 사건을 구분하려면 송신 측이 무엇을 함께 보내야 할까? [RFC 3550 제5.1절의 순번과 타임스탬프 정의](https://www.rfc-editor.org/rfc/rfc3550#section-5.1)
+
 ## 마이크에 요청한 형식과 실제로 받은 형식
 
 스트리밍 서버는 ‘16 kHz 모노 PCM16’이라는 계약을 지켜야 한다. 브라우저에서 `getUserMedia({audio:{channelCount:1}})`로 마이크를 열었으니 16 kHz 모노를 받았다고 써도 될까? 채널 수는 표본율을 정하지 않는다. 게다가 단순한 숫자 제약은 일반적으로 선호값으로 취급될 수 있다. 요청한 조건, 선택된 트랙의 설정, Web Audio 그래프의 처리 표본율, 서버에 실제로 보낸 바이트를 서로 다른 위치에서 읽어야 한다. [MDN의 트랙 설정 읽기](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings)
