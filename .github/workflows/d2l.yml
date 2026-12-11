@@ -140,6 +140,23 @@ jobs:
               for condition, expected_counts in zip(conditions, errors):
                   assert error_counts(groups[(size, *condition)], threshold) == expected_counts
           PY
+      - name: Verify offset sign, polarity and channel power
+        run: |
+          PYTHONPATH=tools uv run --locked --group d2l python - <<'PY'
+          import numpy as np
+          from compare_channels import correlation_curve, retained_power
+          x = np.random.default_rng(117).normal(size=4096)
+          y = np.zeros_like(x)
+          y[:-7] = -x[7:]
+          lags, corr = correlation_curve(x, y, 32)
+          best = np.nanargmax(abs(corr))
+          assert lags[best] == -7
+          np.testing.assert_allclose(corr[best], -1.)
+          for _, _, db in retained_power(x, x, 48000):
+              np.testing.assert_allclose(db, 0., atol=1e-12)
+          for _, _, db in retained_power(x, -x, 48000):
+              assert db == -np.inf
+          PY
       - name: Recalculate the Korean CTC transcript margins
         run: |
           PYTHONPATH=tools uv run --locked --group d2l python - <<'PY'
