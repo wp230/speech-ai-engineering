@@ -58,3 +58,46 @@ uv run --locked python tools/measure_rate.py seoul/s13m26m5.flac --span 422.9471
 자신의 WAV를 재생하면서 첫 음절과 마지막 음절의 경계, 내부 쉼을 초 단위로 적는다. 되풀이하거나 중간에서 멈춘 음절을 어떻게 셌는지도 기록한다. 위 명령에서 파일, 두 시간 범위와 음절 수를 바꾸면 된다. 쉼이 없으면 `--pause`를 생략하고 두 쉼이 있다면 겹치지 않는 범위를 두 번 준다. 겹친 쉼을 단순 합산하면 같은 시간을 이중으로 빼므로 프로그램은 해당 입력을 거부한다.
 
 다른 청자가 있다면 목표 문장을 먼저 보여 주지 않고 들린 내용을 적도록 한다. 그 응답은 `--listener-transcript`에 따로 입력할 수 있다. 같은 속도라도 ‘무엇을 이해했는가’에는 별도 응답이 필요하다. 이 코퍼스 예제에서는 들린 소리를 표기한 연구진의 주석으로 음절을 세었고, 상대방이 내용을 얼마나 이해했는지 평가한 응답은 없다. 그래서 결과의 `listener_transcript`는 `null`이다. 22장의 장기 기록에서도 측정하지 않은 값을 0점으로 바꾸지 않는다.
+
+## 속도 표 옆에 실제 청자 응답을 놓는 법
+
+한국어 예제에서 청자 응답이 비어 있는 자리에 무슨 값을 넣어야 할까? 목표 단어를 본 적이 없는 청자가 무엇을 들었는지 받아쓴 별도 실험 기록을 보자. Clarity의 첫 예측 대회(CPC1)는 보청기 처리를 거친 영어 문장을 청자에게 들려주고 받아쓴 결과를 공개했다. 여기서 한 행의 단위는 화자 한 명이나 문장 하나가 아니라 **장면, 처리 시스템, 청자의 조합**이다. 이 결과를 한국어 화자의 속도와 연결하려면 같은 입력을 같은 청취 조건에서 다시 평가해야 한다. [CPC1 데이터의 청자 반응과 채점 항목](https://claritychallenge.org/docs/cpc1/data/cpc1_data)
+
+공식 평가 응답 파일에서 장면 `S08595`, 시스템 `E001`에 해당하는 두 행을 고른다. 목표 문장의 단어 수는 8이고 청자마다 알아들은 단어 수가 별도로 있다. 청자가 무엇을 적었는지는 `response`, 대회가 인정한 정답 단어 수는 `hits`다. 코드가 실행되는 첫 회에는 공개 JSON을 내려받을 네트워크가 필요하다. [고정한 원 응답 파일](https://github.com/claritychallenge/clarity/blob/9df6486fb0bddc7619b3b99f1b3a5c72c109a3ec/recipes/cpc1/test_listener_responses/CPC1.test.json)
+
+```{.python .input}
+import json
+from urllib.request import urlopen
+
+revision = "9df6486fb0bddc7619b3b99f1b3a5c72c109a3ec"
+url = (f"https://raw.githubusercontent.com/claritychallenge/clarity/{revision}/"
+       "recipes/cpc1/test_listener_responses/CPC1.test.json")
+with urlopen(url, timeout=30) as response:
+    responses = json.load(response)
+selected = {r["listener"]: r for r in responses
+            if r["scene"] == "S08595" and r["system"] == "E001"}
+assert set(selected) == {"L0239", "L0208"}
+for listener, hits in [("L0239", 6), ("L0208", 8)]:
+    row = selected[listener]
+    assert (row["hits"], row["n_words"]) == (hits, 8)
+    percent = 100 * hits / row["n_words"]
+    assert percent == row["correctness"]
+    print(listener, row["response"], percent)
+```
+
+첫 청자는 흰 봉투에 관한 문장에서 색을 적지 않았고 관사도 다르게 적었다. 채점은 6/8, 75%였다. 둘째 청자의 응답은 8/8, 100%였다. 장면과 시스템 식별자는 같지만 청자 식별자와 재생 음량 기록은 다르며, 청자별 처리 결과의 신호 식별자도 별개다. 원인을 재생 음량이나 개인 특성 하나로 돌릴 수 없다.
+
+서울 코퍼스 예제에서는 경계 하나를 바꿔 계산한 두 속도가 있고 자유 받아쓰기 응답은 없다. CPC1의 이 두 행에서는 받아쓰기 응답이 실제로 있지만 이 실습에서 음절 경계를 재지 않았다. 이처럼 출처와 분모가 다른 열을 분리하면 ‘5.59음절/초로 말하면 75%가 전달된다’ 같은, 어느 실험에서도 측정하지 않은 결론을 막을 수 있다. 실제 서비스의 명료도 보고서에도 누구에게 어떤 신호를 들려주었는지, 어떤 기준으로 응답을 채점했는지 함께 남긴다.
+
+같은 사건에서 원음 길이와 청취 점수를 실제로 연결하려면 장면 식별자를 사용한다. 예를 들어 공식 시험 배포본의 `clarity_data/scenes/S08520_target.wav`는 44,100 Hz의 단일 채널에 223,587표본, 즉 5.070초다. 방이나 보청기 처리를 거치기 전의 목표 신호다. 20 ms RMS 창을 10 ms씩 옮겨 이 파일의 최대 RMS보다 30 dB 낮은 값을 처음, 마지막으로 넘는 프레임을 찾으면 범위는 2.010–3.610초였다. 파일 길이에는 말하기 전후 시간도 들어 있고, 이 임계값의 경계 역시 사람이 들은 음절 경계와는 다른 관측이다. [시험 음원 배포본](https://zenodo.org/records/17046604) [주최 측의 음성 시각 및 신호 종류 설명](https://claritychallenge.org/docs/cpc1/data/cpc1_data)
+
+```{.python .input}
+rows = {r["signal"]: r for r in responses if r["scene"] == "S08520"}
+for signal in ["S08520_L0216_E001", "S08520_L0224_E003"]:
+    row = rows[signal]
+    print(signal, row["hits"], "/", row["n_words"], round(row["correctness"], 1))
+assert rows["S08520_L0216_E001"]["hits"] == 1
+assert rows["S08520_L0224_E003"]["hits"] == 6
+```
+
+원래 목표 녹음은 하나다. 그런데 그 장면에서 서로 다른 시스템을 거쳐 들은 두 청자의 응답은 7단어 중 1단어와 6단어였다. 따라서 표본 수나 목표 구간의 길이만으로 청자가 알아들은 단어 수를 복원할 수 없다. 청자와 처리 시스템이 함께 달라졌으므로 이 차이를 보청기 하나의 성능 차이로 해석할 수도 없다. 자기 녹음으로 반복할 때에는 원본 파일, 상대에게 실제로 들려준 파일, 청자의 응답을 구분해 기록하자.
