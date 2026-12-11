@@ -21,6 +21,10 @@ torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'win32' or sys_platf
 d2lbook = { git = "https://github.com/d2l-ai/d2l-book", rev = "2322e565deda1605451bc3976be3f21c731223cc" }
 
 [dependency-groups]
+asr = [
+    "soundfile>=0.14.0",
+    "transformers>=4.53,<4.54",
+]
 d2l = [
     "d2lbook",
     "ipython<9",
