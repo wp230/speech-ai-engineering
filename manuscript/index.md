@@ -18,7 +18,9 @@
 11장 어텐션 <attention>
 12장 문장 받아쓰기 <asr-task>
 13장 CTC 정렬 <ctc>
+16장 적응 학습과 CER <cer>
 20장 발화 속도 <rate>
 ```
+
 
 
