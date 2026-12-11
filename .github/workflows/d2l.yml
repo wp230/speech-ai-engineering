@@ -245,6 +245,30 @@ jobs:
               scores = {key: error_count(reference, normalized(text)) for key, text in hypotheses.items()}
               assert scores == asr["edits"] == dict(zip(("ctc","beam_1","beam_3"), edits))
           PY
+      - name: Reproduce isolated digit template matching
+        run: |
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/digits.zip" https://codeload.github.com/Jakobovski/free-spoken-digit-dataset/zip/26eb9aaf76e81b692f806f9140c2d2777410d7a1
+          uv run --locked --group d2l python tools/digit_dtw.py "$RUNNER_TEMP/digits.zip" --csv "$RUNNER_TEMP/predictions.csv"
+          python - "$RUNNER_TEMP/predictions.csv" <<'PY'
+          import csv, sys
+          from pathlib import Path
+          def rows(p):
+              with Path(p).open(encoding="utf-8") as f:
+                  return list(csv.DictReader(f))
+          expected = rows("experiments/digit-dtw.csv")
+          actual = rows(sys.argv[1])
+          assert len(expected) == len(actual) == 180
+          assert len({r["query"] for r in actual}) == 180
+          for a, b in zip(actual, expected):
+              for column in a:
+                  if column.endswith("_distance"):
+                      assert abs(float(a[column]) - float(b[column])) < 1e-4
+                  else:
+                      assert a[column] == b[column]
+              for method in ("straight","dtw"):
+                  digit, speaker, take = a[method+"_template"].split("_")
+                  assert speaker != a["speaker"] and take == "0" and digit == a[method+"_digit"]
+          PY
       - name: Check rendered experiments
         run: |
           python tools/check_book.py --html _build/html
