@@ -385,7 +385,8 @@ jobs:
           PY
       - name: Compare all eight transducer graph combinations on the runner
         run: |
-          uv run --locked --group transducer python tools/zipformer_precision.py "$RUNNER_TEMP/transducer/model" "$RUNNER_TEMP/digits.zip" --fetch --csv "$RUNNER_TEMP/zipformer-precision.csv"
+          lscpu | grep -E 'Model name|Architecture' | tee "$RUNNER_TEMP/zipformer-probe.txt"
+          uv run --locked --group transducer python tools/zipformer_precision.py "$RUNNER_TEMP/transducer/model" "$RUNNER_TEMP/digits.zip" --fetch --csv "$RUNNER_TEMP/zipformer-precision.csv" --inspect 2_theo_48.wav | tee -a "$RUNNER_TEMP/zipformer-probe.txt"
           python - "$RUNNER_TEMP/zipformer-precision.csv" <<'PY'
           import csv, sys
           from pathlib import Path
@@ -402,6 +403,12 @@ jobs:
               assert sum(score_text(r[case]) == r["reference"] for r in windows) == correct
               differences = [w["file"] for w,r in zip(windows,runner) if w[case] != r[case]]
               print(case, "runner transcripts differing from Windows", differences)
+          historical = {row["file"]:row.copy() for row in windows}
+          diffs = read("experiments/zipformer-linux-differences.csv")
+          assert len(diffs) == len({(r["file"],r["combination"]) for r in diffs}) == 53
+          for row in diffs:
+              historical[row["file"]][row["combination"]] = row["runner_text"]
+          assert sum(score_text(r["QQQ"]) == r["reference"] for r in historical.values()) == 55
           timing = read("experiments/zipformer-cpu.csv")
           assert len({(r["file"], r["pass"], r["version"]) for r in timing}) == len(timing) == 1440
           assert all(int(r["encoder_ns"])+int(r["search_ns"])==int(r["total_ns"]) for r in timing)
@@ -409,7 +416,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: zipformer-cpu-transcripts
-          path: ${{ runner.temp }}/zipformer-precision.csv
+          path: |
+            ${{ runner.temp }}/zipformer-precision.csv
+            ${{ runner.temp }}/zipformer-probe.txt
       - name: Recalculate the Korean stop measurements and context-dependent errors
         run: |
           curl --fail --location --retry 3 -o "$RUNNER_TEMP/korean-stops.ut8" 'https://journals.plos.org/plosone/article/file?type=supplementary&id=info:doi/10.1371/journal.pone.0240682.s002'

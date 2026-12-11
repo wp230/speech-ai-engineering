@@ -41,6 +41,19 @@ def compare_first(frames, other_frames, first, second):
     print("All winners identical")
 
 
+def probe_input(features, parts, searches):
+    # Coarse grid gives a portable comparison point after the feature extractor.
+    for scale in (8, 16):
+        grid = np.rint(features.astype(np.float64) * scale).astype("<i2")
+        locked = grid.astype(np.float32) / scale
+        print("probe scale", scale, "int16 SHA-256", sha256(grid.tobytes()).hexdigest(), "shape", grid.shape)
+        states = {v: encode(parts["encoder", v], locked) for v in "FQ"}
+        for v, frames in states.items():
+            print("probe", v*3, "first encoder values", frames[0, :4].tolist(),
+                  "events", searches[v, v].greedy(frames))
+        compare_first(states["F"], states["Q"], searches["F", "F"], searches["Q", "Q"])
+
+
 def benchmark(features_by_file, parts, searches, output):
     rows = []
     for repeat in range(4):
@@ -115,6 +128,7 @@ def main():
             rows.append(row)
             if name == args.inspect:
                 compare_first(enc["F"], enc["Q"], searches["F", "F"], searches["Q", "Q"])
+                probe_input(features, parts, searches)
     print("encoder/decoder/joiner, bytes, exact, changed text, newly correct, newly wrong")
     for case in CASES:
         size = sum(sizes[role, v] for role, v in zip(("encoder", "decoder", "joiner"), case))
