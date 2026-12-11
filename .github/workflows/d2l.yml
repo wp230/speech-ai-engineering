@@ -132,6 +132,24 @@ jobs:
                       totals[name][j] += edits
           assert totals == expected
           PY
+      - name: Reproduce paired speaker and recording resampling
+        run: |
+          uv run --locked python - <<'PY'
+          import sys
+          sys.path.insert(0, "tools")
+          import numpy as np
+          from paired_speakers import adaptation_counts, digit_counts, recording_distribution, speaker_distribution
+          digits, scores = digit_counts()
+          x, p = recording_distribution(scores)
+          np.testing.assert_allclose([p.sum(), x @ p], [1, 100 / 180])
+          np.testing.assert_allclose(x[np.searchsorted(np.cumsum(p), [.025, .975])], 100 * np.array([-12, 14]) / 180)
+          for counts, size, num, den in [(digits, 46656, [-14, 16], 180),
+                                         (adaptation_counts(), 3125, [-150, -69], 210)]:
+              dist = speaker_distribution(counts)
+              assert len(dist) == size
+              bounds = np.quantile(dist, [.025, .975], method="inverted_cdf")
+              np.testing.assert_allclose(bounds, 100 * np.array(num) / den)
+          PY
       - name: Check serving measurements
         run: python tools/check_serving_experiments.py
       - name: Check vowel likelihoods on held-out speakers
