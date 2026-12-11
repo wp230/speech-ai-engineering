@@ -1,6 +1,6 @@
 # 7장 모델 입력의 한 열에서 원음을 다시 찾을 수 있을까?
 
-6장의 한 프레임에 201개 주파수 눈금이 있다. 이웃한 눈금의 전력을 삼각형 가중치로 더하면 몇 개의 대역으로 요약할 수 있다. 아래에서는 HTK Mel 눈금에서 등간격인 점을 Hz로 되돌려 삼각형의 경계를 잡는다. 대역 면적 정규화는 끄고 자연로그를 취한다. 필터의 종류, 패딩, 로그 밑이 다르면 같은 녹음으로도 값이 달라진다. [librosa Mel 필터의 htk 및 norm 옵션](https://librosa.org/doc/latest/generated/librosa.filters.mel.html)
+6장의 한 프레임에 201개 주파수 눈금이 있다. 이웃한 눈금의 전력을 삼각형 가중치로 더하면 몇 개의 대역으로 요약할 수 있다. 아래에서는 HTK Mel 눈금에서 등간격인 점을 Hz로 되돌려 삼각형의 경계를 잡는다. 대역 면적 정규화는 끄고 자연로그를 취한다. 필터의 종류, 패딩, 로그 밑이 다르면 같은 녹음으로도 값이 달라진다. [librosa Mel 필터의 htk 및 norm 옵션](https://librosa.org/doc/0.11.0/generated/librosa.filters.mel.html)
 
 ```{.python .input}
 import os

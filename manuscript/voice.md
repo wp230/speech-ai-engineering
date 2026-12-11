@@ -17,6 +17,27 @@
 
 ## 배음 간격과 대역의 높이
 
+아래 그림에서 위 줄은 소리가 생겨 마이크에 도달하는 순서다. 아래 줄은 각 단계와 관련해 관찰할 양이다. 기류가 들어오고 성대에서 주기성이 생기면 음원의 스펙트럼 $U(f)$에는 배음들이 나타난다. 성도의 주파수 응답을 $H(f)$라고 할 때, 이 선형 모형에서 출력의 스펙트럼은 $U(f)H(f)$가 된다. 음원에서 아주 약한 배음은 공명 때문에 다른 배음보다 두드러질 수 있다. 애초에 음원에 없는 주파수 성분은 이 곱만으로 새로 생기지 않는다.
+
+```{.python .input}
+import matplotlib.pyplot as plt
+
+fig, path_ax = plt.subplots(figsize=(8, 1.7))
+stages = [("Breath", "airflow"), ("Vocal folds", "source U(f)"),
+          ("Vocal tract", "filter H(f)"), ("Microphone", "recorded signal")]
+for i, (stage, quantity) in enumerate(stages):
+    path_ax.text(i, .68, stage, ha="center", va="center", fontsize=11,
+                 bbox=dict(boxstyle="round,pad=.45", fc="#e9f3f9", ec="#27739e"))
+    path_ax.text(i, .22, quantity, ha="center", fontsize=10)
+    if i < len(stages)-1:
+        path_ax.annotate("", (i+.66,.68), (i+.32,.68),
+                         arrowprops=dict(arrowstyle="->", color="#294451"))
+path_ax.set(xlim=(-.5, 3.55), ylim=(-.05, 1.1))
+path_ax.axis("off")
+fig.tight_layout()
+plt.show()
+```
+
 125 Hz 음원의 배음은 125, 250, 375 Hz처럼 일정한 간격으로 놓인다. 다음 모형은 그 위치를 고정하고 필터의 중심만 바꾼다. 점의 가로 위치와 세로 높이 중 어느 쪽이 달라질지 먼저 예상하자.
 
 ```{.python .input}
@@ -39,7 +60,7 @@ plt.show()
 
 ## 실제 한 화자의 두 녹음을 겹쳐 보기
 
-Hillenbrand 연구팀은 미국 영어의 여러 모음을 같은 틀에 넣어 녹음하고, 모음 핵의 시간과 포먼트 측정값을 기록했다. 여기서는 같은 화자 m01의 *hod*와 *heed*를 쓴다. 두 녹음에 화자 식별자가 있고, 각 파일의 어느 시점에서 모음을 측정했는지 공개되어 있기 때문이다. 한국어 ‘아’와 ‘이’는 이 방법을 독자 자신의 발화로 반복할 때 사용한다. [연구 논문](https://doi.org/10.1121/1.411872) / [녹음과 주석을 담은 고정 버전](https://github.com/santiagobarreda/hillenbrand_et_al_1995/tree/7fee5b548ad3898b1d0be3755253f1cb33ad083d)
+Hillenbrand 연구팀은 미국 영어의 여러 모음을 같은 틀에 넣어 녹음하고, 모음 핵의 시간과 포먼트 측정값을 기록했다. 여기서는 같은 화자 m01의 *hod*와 *heed*를 쓴다. 두 녹음에 화자 식별자가 있고, 각 파일의 어느 시점에서 모음을 측정했는지 공개되어 있기 때문이다. 한국어 ‘아’와 ‘이’는 이 방법을 독자 자신의 발화로 반복할 때 사용한다. [연구 논문](https://pubmed.ncbi.nlm.nih.gov/7759650/) / [녹음과 주석을 담은 고정 버전](https://github.com/santiagobarreda/hillenbrand_et_al_1995/tree/7fee5b548ad3898b1d0be3755253f1cb33ad083d)
 
 아래 명령을 책 저장소 루트에서 실행한다. Windows PowerShell에서는 첫 명령의 `curl`을 `curl.exe`로 쓴다. 결과 폴더 `vowels-m01`은 새 이름을 지정한다. 내려받은 ZIP 안에는 원음과 주석이 함께 들어 있다. 프로그램은 두 WAV를 원래 길이로 꺼내고, 첫 번째 판독자가 표시한 안정 시점을 중심으로 40 ms씩 골라 그림과 측정값을 저장한다.
 

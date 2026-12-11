@@ -42,7 +42,7 @@ print("estimated resonances (Hz)", np.round(estimated))
 
 ## 모든 시각에 F0를 기록해도 될까?
 
-끝에 무음 구간을 붙인 뒤 pYIN으로 기본주파수와 유성 여부를 함께 추정한다. 경계에 걸친 프레임을 피하려고 각 구간의 안쪽만 검사한다. 무성 구간에 0 Hz를 채우고 평균하면 화자가 침묵할수록 평균 음높이가 떨어지는 이상한 보고서가 나온다. 결측값과 유효 프레임 비율을 함께 남기자. [librosa pYIN의 출력 정의](https://librosa.org/doc/main/generated/librosa.pyin.html)
+끝에 무음 구간을 붙인 뒤 pYIN으로 기본주파수와 유성 여부를 함께 추정한다. 경계에 걸친 프레임을 피하려고 각 구간의 안쪽만 검사한다. 무성 구간에 0 Hz를 채우고 평균하면 화자가 침묵할수록 평균 음높이가 떨어지는 이상한 보고서가 나온다. 결측값과 유효 프레임 비율을 함께 남기자. [librosa pYIN의 출력 정의](https://librosa.org/doc/0.11.0/generated/librosa.pyin.html)
 
 ```{.python .input}
 signal = np.r_[vowel / np.max(abs(vowel)), np.zeros(fs//2)]
@@ -73,7 +73,7 @@ $$\hat{x}[n]= -\sum_{k=1}^{p}a_kx[n-k],\qquad e[n]=x[n]-\hat{x}[n].$$
 
 ## 같은 화자, 같은 파일에서 연구 기록과 비교하기
 
-2장에서 쓴 ZIP의 `timedata.dat`는 모음의 시작과 끝, 판독자 두 명이 고른 안정 시점을 담는다. `vowdata.dat`에는 안정 구간에서 보고한 F0와 포먼트가 있다. *hod*에서 두 판독자가 고른 시각은 254 ms와 268 ms이고 *heed*에서는 218 ms와 285 ms다. 두 번째 단어에서는 사람이 고른 위치만 67 ms 다르다. 중앙부의 어느 한 프레임과 논문의 값을 대조할 때에도 시점과 알고리즘 차이가 함께 남는다. [Hillenbrand 등의 녹음 및 주석](https://github.com/santiagobarreda/hillenbrand_et_al_1995/tree/7fee5b548ad3898b1d0be3755253f1cb33ad083d) / [원 논문의 측정 방법](https://doi.org/10.1121/1.411872)
+2장에서 쓴 ZIP의 `timedata.dat`는 모음의 시작과 끝, 판독자 두 명이 고른 안정 시점을 담는다. `vowdata.dat`에는 안정 구간에서 보고한 F0와 포먼트가 있다. *hod*에서 두 판독자가 고른 시각은 254 ms와 268 ms이고 *heed*에서는 218 ms와 285 ms다. 두 번째 단어에서는 사람이 고른 위치만 67 ms 다르다. 중앙부의 어느 한 프레임과 논문의 값을 대조할 때에도 시점과 알고리즘 차이가 함께 남는다. [Hillenbrand 등의 녹음 및 주석](https://github.com/santiagobarreda/hillenbrand_et_al_1995/tree/7fee5b548ad3898b1d0be3755253f1cb33ad083d) / [원 논문의 측정 방법](https://pubmed.ncbi.nlm.nih.gov/7759650/)
 
 | 파일과 측정 | F0 (Hz) | F1 (Hz) | F2 (Hz) | F3 (Hz) |
 |---|---:|---:|---:|---:|
