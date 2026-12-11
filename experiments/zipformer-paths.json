@@ -1,0 +1,190 @@
+{
+  "model_revision": "e8add5377a6cb7b629b5a0e08d6afe7a73442814",
+  "utterances": [
+    {
+      "file": "2_jackson_0.wav",
+      "audio_sha256": "214bac0c813b584410e3cb8cace2673d256b3fd735810bd516b2bfd0c2298620",
+      "feature_shape": [
+        50,
+        80
+      ],
+      "encoder_shape": [
+        11,
+        512
+      ],
+      "greedy_events": [
+        [
+          1,
+          "▁HE"
+        ],
+        [
+          5,
+          "RE"
+        ]
+      ],
+      "beam_width": 4,
+      "beam": [
+        {
+          "pieces": [
+            "▁HE",
+            "RE"
+          ],
+          "retained_logp": -1.4074674225398602
+        },
+        {
+          "pieces": [
+            "▁WHO"
+          ],
+          "retained_logp": -2.126235715773957
+        },
+        {
+          "pieces": [
+            "▁HIM"
+          ],
+          "retained_logp": -2.889431585229852
+        },
+        {
+          "pieces": [
+            "▁WHO",
+            "M"
+          ],
+          "retained_logp": -5.143772512543213
+        }
+      ],
+      "targets": [
+        {
+          "pieces": [
+            "▁TWO"
+          ],
+          "regular_logp": -4.4852360598167245,
+          "diagonal_logp": -4.398569865138609,
+          "peak_frame": 0,
+          "peak_path_share": 0.5798797536842867,
+          "before_blank_logp": -1.1275842865630101,
+          "after_blank_logp": -0.1330054837519003,
+          "piece_logp": -4.860588141314597
+        },
+        {
+          "pieces": [
+            "▁T",
+            "W",
+            "O"
+          ],
+          "regular_logp": -16.588097946483227,
+          "diagonal_logp": -15.254015123665424
+        },
+        {
+          "pieces": [
+            "▁TO"
+          ],
+          "regular_logp": -3.766746304510036,
+          "diagonal_logp": -3.761776511808969,
+          "peak_frame": 0,
+          "peak_path_share": 0.6411077051287954,
+          "before_blank_logp": -1.1275842865630101,
+          "after_blank_logp": -0.005565115005033132,
+          "piece_logp": -3.3211792191191627
+        },
+        {
+          "pieces": [
+            "▁HE",
+            "RE"
+          ],
+          "regular_logp": -1.401358468788692,
+          "diagonal_logp": -1.3875906838355285
+        }
+      ]
+    },
+    {
+      "file": "2_jackson_1.wav",
+      "audio_sha256": "d2422f0c91208802a0daab5ee36ef661fa166cfcfa380791a5e1d866481ee594",
+      "feature_shape": [
+        55,
+        80
+      ],
+      "encoder_shape": [
+        12,
+        512
+      ],
+      "greedy_events": [
+        [
+          1,
+          "▁TO"
+        ]
+      ],
+      "beam_width": 4,
+      "beam": [
+        {
+          "pieces": [
+            "▁TWO"
+          ],
+          "retained_logp": -1.260812403304112
+        },
+        {
+          "pieces": [
+            "▁TO"
+          ],
+          "retained_logp": -1.5531472442424588
+        },
+        {
+          "pieces": [
+            "▁TO",
+            "O"
+          ],
+          "retained_logp": -2.2182945144212547
+        },
+        {
+          "pieces": [
+            "▁T",
+            "I",
+            "LL"
+          ],
+          "retained_logp": -3.2037345659359175
+        }
+      ],
+      "targets": [
+        {
+          "pieces": [
+            "▁TWO"
+          ],
+          "regular_logp": -1.269244947103829,
+          "diagonal_logp": -1.2578277671031368,
+          "peak_frame": 1,
+          "peak_path_share": 0.75355052574598,
+          "before_blank_logp": -2.534404611744039,
+          "after_blank_logp": -0.009442444768510048,
+          "piece_logp": -1.2218113900796104
+        },
+        {
+          "pieces": [
+            "▁T",
+            "W",
+            "O"
+          ],
+          "regular_logp": -15.933979969000662,
+          "diagonal_logp": -14.109599746375762
+        },
+        {
+          "pieces": [
+            "▁TO"
+          ],
+          "regular_logp": -1.5542360351803453,
+          "diagonal_logp": -1.552814428953457,
+          "peak_frame": 1,
+          "peak_path_share": 0.707913990709573,
+          "before_blank_logp": -2.534404611744039,
+          "after_blank_logp": -0.0010772807685787266,
+          "piece_logp": -1.1115029813424278
+        },
+        {
+          "pieces": [
+            "▁HE",
+            "RE"
+          ],
+          "regular_logp": -5.073086629995345,
+          "diagonal_logp": -5.05958717967105
+        }
+      ]
+    }
+  ]
+}

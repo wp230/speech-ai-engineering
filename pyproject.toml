@@ -47,3 +47,7 @@ d2l = [
 labels = [
     "praat-parselmouth==0.4.7",
 ]
+transducer = [
+    "kaldi-native-fbank==1.22.3",
+    "onnxruntime==1.22.0",
+]

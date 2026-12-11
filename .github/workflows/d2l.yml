@@ -162,6 +162,38 @@ jobs:
           assert [float(row.split()[-1]) for row in rows[:3]] == [61.3, 46.37, 28.82]
           assert [float(row.split("s/word ")[1].split()[0]) for row in rows[3:]] == [16.516, 11.9805, 2.5543, 2.677]
           PY
+      - name: Reproduce the two Zipformer paths and feature measurements
+        run: |
+          stage="$RUNNER_TEMP/transducer"
+          mkdir -p "$stage"
+          base=https://raw.githubusercontent.com/Jakobovski/free-spoken-digit-dataset/26eb9aaf76e81b692f806f9140c2d2777410d7a1/recordings
+          for take in 0 1; do
+            curl --fail --location --retry 3 "$base/2_jackson_$take.wav" -o "$stage/2_jackson_$take.wav"
+            uv run --locked --group transducer python tools/transducer_trace.py "$stage/model" "$stage/2_jackson_$take.wav" --fetch > "$stage/$take.json"
+          done
+          uv run --locked --group transducer python - "$stage" <<'PY'
+          import json, sys
+          from pathlib import Path
+          import numpy as np
+          sys.path.insert(0, "tools")
+          from zipformer_features import filterbank, manual_filterbank, read_16k
+          stage = Path(sys.argv[1])
+          ref = json.loads(Path("experiments/zipformer-paths.json").read_text())["utterances"]
+          for take, archived in enumerate(ref):
+              data = json.loads((stage / f"{take}.json").read_text())
+              for k in ("audio_sha256", "encoder_shape", "feature_shape", "greedy_events", "beam_width"):
+                  assert data[k] == archived[k]
+              for group in ("targets", "beam"):
+                  for actual, want in zip(data[group], archived[group], strict=True):
+                      assert actual["pieces"] == want["pieces"]
+                      for k in want.keys() - {"pieces"}:
+                          np.testing.assert_allclose(actual[k], want[k], atol=.002, rtol=0)
+          wave = read_16k(stage / ref[0]["file"])
+          native = filterbank(wave)
+          assert native.shape == (50, 80)
+          np.testing.assert_allclose(manual_filterbank(wave), native, atol=.001, rtol=0)
+          PY
+
       - name: Check serving measurements
         run: python tools/check_serving_experiments.py
       - name: Check vowel likelihoods on held-out speakers
