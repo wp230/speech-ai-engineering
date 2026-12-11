@@ -13,6 +13,8 @@ jobs:
       - run: uv sync --locked --python 3.11
       - run: uv run --locked python tools/review_pdf.py
       - run: python tools/check_book.py --pdf _book/speech-ai-engineering.pdf
+      - name: Count chapter pages by part
+        run: python tools/page_counts.py _book/speech-ai-engineering.pdf >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: review
