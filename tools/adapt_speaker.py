@@ -15,6 +15,7 @@ from transformers.modeling_outputs import BaseModelOutput
 
 from compare_asr import WHISPER
 from compare_precision import error_count, normalized
+from fleurs_example import EXAMPLES, recordings
 
 WORDS = "zero one two three four five six seven eight nine".split()
 DIGEST = "beaca4fb849cad13103b2cffba913b3d7fdb5f15222da4ddd07187b3c38a757a"
@@ -28,7 +29,9 @@ def score_text(text):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="FSDD archive used in chapter 10")
-    parser.add_argument("--korean-wav", type=Path, help="Optional original chapter 15 FLEURS WAV")
+    probe = parser.add_mutually_exclusive_group()
+    probe.add_argument("--korean-wav", type=Path, help="Optional original chapter 15 FLEURS WAV")
+    probe.add_argument("--korean-set", action="store_true", help="Score the first five Korean validation rows")
     args = parser.parse_args()
     contents = args.archive.read_bytes()
     if hashlib.sha256(contents).hexdigest() != DIGEST:
@@ -73,21 +76,26 @@ def main():
             results.append((file, word, text, error_count(word, score_text(text))))
         return results
 
-    @torch.no_grad()
-    def korean_probe():
-        if not args.korean_wav:
-            return None
-        if hashlib.sha256(args.korean_wav.read_bytes()).hexdigest() != "90f4ab01258b2cc1004c2eb2323d87e9cd22e2ca9997b4b4bd2bea26a1dbb4ce":
+    probes = []
+    if args.korean_set:
+        probes = list(recordings(range(len(EXAMPLES))))
+    elif args.korean_wav:
+        wav = args.korean_wav.read_bytes()
+        if hashlib.sha256(wav).hexdigest() != EXAMPLES[1][1]:
             parser.error("--korean-wav must be the original chapter 15 WAV")
-        audio, rate = sf.read(args.korean_wav, dtype="float32")
+        probes.append((EXAMPLES[1][0], "가나안에는 큰 숲이 없었기 때문에 나무가 무척 비쌌다", wav))
+
+    @torch.no_grad()
+    def korean_probe(reference, wav):
+        audio, rate = sf.read(io.BytesIO(wav), dtype="float32")
         inputs = processor(audio, sampling_rate=rate, return_attention_mask=True, return_tensors="pt")
         ids = model.generate(**inputs, language="ko", task="transcribe", do_sample=False, max_new_tokens=128)
         text = processor.batch_decode(ids, skip_special_tokens=True)[0].strip()
-        ref = normalized("가나안에는 큰 숲이 없었기 때문에 나무가 무척 비쌌다")
+        ref = normalized(reference)
         return dict(text=text, edits=error_count(ref, normalized(text)), chars=len(ref))
 
     before = evaluate()
-    korean_before = korean_probe()
+    korean_before = [korean_probe(ref, wav) for _, ref, wav in probes]
     optimizer = torch.optim.AdamW(block.parameters(), lr=0.0001)
     # The split, epoch count, and learning rate are fixed before scoring.
     for _ in range(2):
@@ -100,8 +108,9 @@ def main():
             loss.backward()
             optimizer.step()
     after = evaluate()
-    if args.korean_wav:
-        print(json.dumps(dict(korean_before=korean_before, korean_after=korean_probe()), ensure_ascii=False))
+    for (identifier, ref, wav), previous in zip(probes, korean_before):
+        print(json.dumps(dict(id=identifier, reference=ref, korean_before=previous,
+                              korean_after=korean_probe(ref, wav)), ensure_ascii=False))
     chars = sum(len(word) for _,word,_,_ in before)
     for old,new in zip(before,after):
         print(json.dumps(dict(file=old[0], target=old[1], before=old[2], after=new[2],
