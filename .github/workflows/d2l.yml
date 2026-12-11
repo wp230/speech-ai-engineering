@@ -109,6 +109,18 @@ jobs:
           PY
       - name: Check serving measurements
         run: python tools/check_serving_experiments.py
+      - name: Check vowel likelihoods on held-out speakers
+        run: |
+          uv run --locked --group d2l python tools/vowel_mixtures.py "$RUNNER_TEMP/h95.zip" > "$RUNNER_TEMP/mixtures.txt"
+          python - "$RUNNER_TEMP/mixtures.txt" <<'PY'
+          import sys
+          from pathlib import Path
+          lines = Path(sys.argv[1]).read_text().splitlines()
+          assert lines[0] == "train/test files 452 104 speakers 113 26"
+          assert [s for s in lines if s.startswith("features=")] == [
+              "features=1 components=1 correct=66/104", "features=1 components=2 correct=66/104",
+              "features=2 components=1 correct=83/104", "features=2 components=2 correct=87/104"]
+          PY
       - name: Check held-out speaker trials against chapter 21
         run: |
           PYTHONPATH=tools python - <<'PY'
