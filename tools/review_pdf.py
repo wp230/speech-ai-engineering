@@ -23,6 +23,7 @@ def main():
 
     with tempfile.TemporaryDirectory() as temp:
         project = Path(temp)
+        shutil.copytree(manuscript / "figures", project / "figures")
         config = yaml.safe_load((root / "_quarto.yml").read_text(encoding="utf-8"))
         config["book"]["subtitle"] = "디지털 신호처리에서 발화 보조와 재활공학까지"
         config["book"]["chapters"] = [f"{name}.qmd" for name in ["index", *chapters]]
