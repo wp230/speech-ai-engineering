@@ -2,7 +2,7 @@
 
 권현석 저, 디지털 신호처리에서 발화 보조와 재활공학까지
 
-[전권 집필 검토본 PDF](https://github.com/wp230/speech-ai-engineering/releases/tag/full-draft-preview) / [M1 시범 절 보관본](https://github.com/wp230/speech-ai-engineering/releases/tag/m1-preview)
+[최신 집필 검토본 PDF](https://wp230.github.io/speech-ai-engineering/speech-ai-engineering.pdf) / [첫 전권 검토본 보관본](https://github.com/wp230/speech-ai-engineering/releases/tag/full-draft-preview) / [M1 시범 절 보관본](https://github.com/wp230/speech-ai-engineering/releases/tag/m1-preview)
 
 [웹 교재 읽기](https://wp230.github.io/speech-ai-engineering/) / [발화 보조 실습](manuscript/aac.md)
 

@@ -1,5 +1,5 @@
 name: Book
-on: [push, workflow_dispatch]
+on: [workflow_call, workflow_dispatch]
 jobs:
   render:
     runs-on: ubuntu-24.04

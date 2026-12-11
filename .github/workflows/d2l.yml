@@ -1,6 +1,11 @@
 name: D2L HTML
 on: [push, pull_request, workflow_dispatch]
+concurrency:
+  group: speech-book-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
+  pdf:
+    uses: ./.github/workflows/book.yml
   book:
     runs-on: ubuntu-22.04
     steps:
@@ -20,13 +25,8 @@ jobs:
         with:
           name: speech-ai-d2l-html
           path: _build/html
-      - name: Package public book
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _build/html
   publish:
-    needs: book
+    needs: [book, pdf]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
@@ -39,6 +39,18 @@ jobs:
       group: book-pages
       cancel-in-progress: false
     steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: speech-ai-d2l-html
+          path: site
+      - uses: actions/download-artifact@v4
+        with:
+          name: review
+          path: site
+      - name: Package web and print editions together
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
       - name: Publish the verified book
         id: deployment
         uses: actions/deploy-pages@v4
