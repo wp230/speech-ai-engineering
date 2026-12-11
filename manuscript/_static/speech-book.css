@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
 /*
  * Sphinx adaptation of the smolix/d2l-neu theme by its contributors.
  * Upstream revision e1227f2b2fae26199e33f27219bfd80589c918c5
@@ -6,7 +8,7 @@
  * https://creativecommons.org/licenses/by-sa/4.0/
  */
 :root {
-  --book-font: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+  --book-font: 'Source Sans 3', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
   --book-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 .mdl-layout { font-family: var(--book-font); color: #3a4049; }
@@ -48,3 +50,11 @@
   .document .page-content { padding: 16px 14px 40px; }
   .page-content h1 { font-size: 28px; }
 }
+.globaltoc .mdl-navigation a.reference {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--book-font);
+}
+.page-content .highlight pre span { font-family: var(--book-mono); }
