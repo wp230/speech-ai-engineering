@@ -227,3 +227,65 @@ for seconds in (1., 2.):
 공개 예제 전체에서는 9.9999 dB였다. 그러나 1.000–1.025초는 21.78 dB, 2.000–2.025초는 −1.02 dB였다. 같은 볼륨으로 섞었는데 음수까지 나온 이유는 말소리와 배경의 크기가 시간에 따라 다르게 변하기 때문이다. 한 파일에 적힌 ‘10 dB’를 모든 음소가 같은 조건에서 전달됐다는 설명으로 바꾸면 특히 작은 구간의 어려움을 놓친다. 자기 파일에서 두 성분 중 하나가 완전히 0인 구간은 유한한 비를 정할 수 없으므로 별도로 표시한다.
 
 **15장에 넘길 기록** 가장 차이가 클 것으로 예상하는 단어 하나를 전사 결과를 보기 전에 적는다. 네 조건의 파일 이름, 기준 녹음의 표본율, 예상한 단어의 대략적인 시각도 남긴다. 전체 SNR이 같아도 해당 단어의 어떤 25 ms를 골랐는지에 따라 관찰값이 달라지는지 확인한다.
+
+## 파형을 0으로 채웠는데 특징의 끝값이 왜 0이 아닐까?
+
+이 장의 첫 실습은 24개의 HTK Mel 대역을 쓰고 원음 안에 온전히 들어온 창만 센다. 그런데 Whisper tiny에 4.68초의 WAV를 넣으면 80행 3,000열이 나온다. 10 ms 간격으로 4.68초를 읽었는데 열이 3,000개라는 사실부터 설명해 보자. 15장과 27장의 고정된 전처리기는 16 kHz의 입력을 30초, 곧 480,000표본으로 채운다. 400표본 Hann 창의 중심을 160표본씩 옮기고 마지막 경계 열을 버린다. 따라서 모델에 건네는 행렬에는 실제 발화 끝보다 뒤에 놓인 열도 있다. 이 설정에서 원음 표본에 대응하는 마스크는 앞의 468열에 1을 준다. 이는 창 안에서 1표본이라도 소리가 났는지를 검사한 값과는 다르다. [Transformers 4.53.3의 Whisper 특징 추출기](https://huggingface.co/docs/transformers/v4.53.3/en/model_doc/whisper#transformers.WhisperFeatureExtractor)
+
+전력 행렬에 80개의 Slaney Mel 필터를 곱한 값을 $E$라고 하자. 구현은 $L=\log_{10}(\max(E,10^{-10}))$을 구하고, 그 녹음의 모든 대역과 모든 시각에서 가장 큰 $L$을 $m$으로 둔다. 출력은 $(\max(L,m-8)+4)/4$다. 예를 들어 한 녹음의 최대 전력이 1이면 $m=0$이고 원래 전력이 완전히 0인 칸의 최종 값은 −1이다. 다른 녹음의 최대 전력이 0.1이면 $m=-1$이고 똑같이 조용한 칸에서 −1.25가 나온다. 구간 하나의 특징에 다른 시각의 최댓값도 관여한다. [해당 버전 전처리의 로그와 범위 제한 구현](https://github.com/huggingface/transformers/blob/v4.53.3/src/transformers/models/whisper/feature_extraction_whisper.py)
+
+```{.python .input}
+def scale_whisper_power(energy):
+    logs = np.log10(np.maximum(energy, 1e-10))
+    return (np.maximum(logs, logs.max()-8) + 4) / 4
+
+np.testing.assert_allclose(scale_whisper_power(np.array([1., 0.])), [1., -1.])
+np.testing.assert_allclose(scale_whisper_power(np.array([.1, 0.])), [.75, -1.25])
+```
+
+### 공식 추출기와 직접 만든 행렬 대조하기
+
+4장의 `speech-float.wav`와 `speech-pcm16.wav`를 같은 폴더에 둔다. 아래 코드를 `check_features.py`로 저장한 뒤 `uv run --locked --group asr python check_features.py`로 실행한다. 필터는 Slaney 눈금과 면적 정규화를 사용하고 Hann 창은 주기형으로 만든다. 직접 계산한 24만 칸과 공식 추출기 출력을 모두 대조한다. 어느 한 그림이 눈으로 비슷해 보인다는 판단보다 강한 검산이다. 이 구현은 실습용 모노 파일 하나, 16 kHz, 최대 30초에 맞췄다.
+
+```python
+import librosa
+import numpy as np
+import soundfile as sf
+from transformers import WhisperFeatureExtractor
+
+extractor = WhisperFeatureExtractor()
+weights = librosa.filters.mel(sr=16000, n_fft=400, n_mels=80,
+                              htk=False, norm="slaney")
+window = np.hanning(401)[:-1]
+
+def whisper_features(wave):
+    padded = np.pad(wave, (0, 480000 - len(wave)))
+    centered = np.pad(padded, (200, 200), mode="reflect")
+    frames = np.lib.stride_tricks.sliding_window_view(centered, 400)[::160][:-1]
+    power = abs(np.fft.rfft(frames * window, axis=1))**2
+    log_mel = np.log10(np.maximum(weights @ power.T, 1e-10))
+    return (np.maximum(log_mel, log_mel.max()-8) + 4) / 4
+
+def compare_inputs(path):
+    wave, rate = sf.read(path, dtype="float32")
+    assert rate == 16000 and wave.ndim == 1 and 0 < len(wave) <= 480000
+    api = extractor(wave, sampling_rate=rate, return_attention_mask=True)
+    model_input = api.input_features[0]
+    manual = whisper_features(wave)
+    np.testing.assert_allclose(manual, model_input, atol=2e-5, rtol=1e-5)
+    return model_input, api.attention_mask[0]
+
+a, mask_a = compare_inputs("speech-float.wav")
+b, mask_b = compare_inputs("speech-pcm16.wav")
+assert a.shape == b.shape == (80, 3000)
+np.testing.assert_array_equal(mask_a, mask_b)
+d = abs(a-b)
+print(int(mask_a.sum()), np.unravel_index(d.argmax(), d.shape))
+print(float(d.max()), float(d[:, -1].max()), float(d[:, :468].mean()))
+```
+
+CPU에서 측정한 두 모델 입력의 최대 절대 차이는 약 0.01217이었다. 이 차이가 난 위치는 0부터 세어 Mel 대역 62, 시간 열 69다. 69번 열의 중심은 약 0.69초이므로 4장의 원음에서 어느 부근을 펼쳐 볼지 알 수 있다. 앞의 468열 전체에서 절대 차이의 평균은 약 0.000786이다. 이 값들은 모델 특징의 단위다. 원음에서 측정한 반 눈금 $1/65536$과 단위가 달라 두 숫자의 단순한 비를 신호 이득으로 부를 수 없다.
+
+맨 마지막 열은 두 파일 모두에서 0으로 채운 PCM만 본다. 그런데 특징값은 원본에서 약 −1.011239, PCM16에서 약 −1.011243으로 조금 달랐다. 각 파일의 로그 범위를 정한 최댓값이 반올림의 영향을 다르게 받았기 때문이다. 마지막 열의 서로 다른 값을 보고 문장 끝에 추가 발음이 검출됐다고 기록하면 안 된다. 9장에서는 두 특징 배열을 같은 인식기에 넣은 뒤 어느 출력 단계에서 다른 토큰이 처음 선택됐는지 비교한다.
+
+**연습** 직접 만든 변환에서 $m$을 각 시간 열마다 계산하도록 바꿔 보자. 완전히 조용한 열에서 어떤 값이 될지 먼저 손으로 계산한다. 코드에서 `np.testing.assert_allclose`가 실패한다면 입력 WAV와 텐서의 모양이 같은데도 왜 기존 Whisper에 그대로 넣을 수 없는지 설명해 보자.
