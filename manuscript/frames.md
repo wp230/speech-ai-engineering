@@ -75,3 +75,39 @@ for start in [0, 160, 320]:
 0.490초에 시작하는 25 ms 창의 중심은 0.5025초다. 마이크가 실시간으로 보내는 표본을 사용한다면 0.5025초가 됐을 때는 아직 창의 절반밖에 받지 못했다. 전체 창을 평가하려면 0.515초까지의 입력이 도착해야 한다. 화면의 가로축 시각과 실제로 결과를 표시할 수 있는 시각을 혼동하면 25장의 지연 예산에서 이 대기가 빠진다.
 
 **연습** 첫 설정의 49번째 인덱스가 보는 표본 범위를 적고, 전환점 전후 표본 수를 센다. 창을 절반으로 줄이되 이동 간격은 유지하면 겹치는 구간과 주파수 눈금은 각각 어떻게 달라질까? 7장에서는 같은 좌표를 실제 발화 녹음에 적용한다.
+
+## 마이크가 400개씩 보내 주지 않는다면
+
+창 길이는 분석자가 정하지만 한 번에 도착하는 표본 수는 장치가 정한다. 첫 호출에서 239개, 두 번째에서 161개를 받았다고 하자. 둘을 합쳐 첫 창을 만들 수 있다. 그 뒤 400개를 전부 버리면 160번에서 시작해야 할 두 번째 창의 앞부분까지 사라진다. 첫 창을 출력한 뒤 버릴 양은 이동 간격인 160개다. 160번부터 399번까지의 240개는 다음 호출에서 다시 쓴다.
+
+아래 코드는 아직 다음 창을 완성하지 못한 표본을 보관한다. 검산할 때는 제일 먼저 주파수 값 대신 **창의 시작 표본 번호**를 대조한다. 같은 입력에서 160번으로 시작해야 할 열이 400번으로 옮겨졌다면 FFT 내부를 아무리 점검해도 시간축 오류는 고쳐지지 않는다.
+
+```{.python .input}
+def stream_spectrum(chunks, width, hop):
+    if not 0 < hop <= width:
+        raise ValueError("Use overlapping or adjacent windows")
+    pending = np.empty(0)
+    start = 0
+    window = np.hanning(width)
+    for chunk in chunks:
+        pending = np.concatenate((pending, chunk))
+        while len(pending) >= width:
+            yield start, np.fft.rfft(pending[:width] * window)
+            pending = pending[hop:]
+            start += hop
+
+# 같은 녹음을 장치에서 서로 다른 크기로 받았다고 가정한다.
+cuts = [239, 400, 401, 1234, 7777, 8000, 8001]
+received = list(stream_spectrum(np.split(x, cuts), 400, 160))
+expected_starts = np.arange(0, len(x) - 400 + 1, 160)
+expected = np.stack([np.fft.rfft(x[s:s+400] * np.hanning(400))
+                     for s in expected_starts])
+np.testing.assert_array_equal([s for s, _ in received], expected_starts)
+np.testing.assert_allclose(np.stack([v for _, v in received]), expected)
+assert not list(stream_spectrum([x[:399]], 400, 160))
+print("frames", len(received), "final start", received[-1][0])
+```
+
+이 1초 신호에서는 98개 열이 생기고 마지막 시작은 15,520번이다. 이 창이 읽는 마지막 표본은 15,919번이다. 녹음 끝에 남은 80개는 어느 완전한 새 창도 만들지 못한다. 마지막 호출이 끝났을 때 메모리에는 이 80개 외에 직전 창과 겹쳤던 표본도 남아 있으므로, 단순히 버퍼 길이를 출력해서 ‘분석에서 빠진 시간’이라고 부르면 틀린다. 끝을 0으로 채워 열을 하나 더 만드는 규약도 가능하다. 그때는 새 열에서 실제 녹음이 차지한 표본 수를 함께 적어야 한다.
+
+**검산** 같은 녹음을 단 한 번에 전달해도 위의 98개 시작 번호와 복소 스펙트럼이 유지되어야 한다. 반대로 각 호출을 독립된 파일로 여기고 끝의 미완성 창을 버리면, 도착 크기가 우연히 달라졌다는 이유만으로 다른 특징을 얻게 된다. 25장에서 네트워크 패킷을 자를 때도 이 두 경계를 구분한다.

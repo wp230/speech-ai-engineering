@@ -85,12 +85,22 @@ def main():
                         help="Annotated vowel onset and offset in seconds for each WAV")
     parser.add_argument("--order", type=int, default=12, choices=range(6, 21))
     args = parser.parse_args()
-    examples = {}
+    listener_votes = {}
     if args.archive:
         names = ["m01ah.wav", "m01iy.wav"]
         with ZipFile(args.archive) as outer, ZipFile(io.BytesIO(outer.read("men.zip"))) as inner:
             examples = {name: inner.read(name) for name in names}
             rows = [line.split() for line in outer.read("timedata.dat").decode("latin1").splitlines()]
+            categories = "iy ih ei eh ae ah aw oa oo uw uh er".split()
+            for line in outer.read("iddata.dat").decode("latin1").splitlines():
+                fields = line.split()
+                if fields and fields[0] in {"m01ah.w", "m01iy.w"}:
+                    counts = [int(v) for v in fields[2:14]]
+                    if len(counts) != len(categories) or sum(counts) != 20:
+                        raise ValueError("Unexpected response counts in iddata.dat")
+                    listener_votes[Path(fields[0]).stem] = dict(zip(categories, counts))
+            if len(listener_votes) != len(names):
+                raise ValueError("Missing original listener responses")
         annotation = {r[0]: [float(v)/1000 for v in r[1:]] for r in rows
                       if r and r[0]+".wav" in names}
         inputs = [io.BytesIO(examples[name]) for name in names]
@@ -123,6 +133,8 @@ def main():
                 reason = "outside vowel interval"
         if record["f0_hz"] is None and reason is None:
             reason = "no voiced pitch estimate"
+        if args.archive:
+            record["original_listener_votes"] = listener_votes[Path(name).stem]
         record["vowel_interval_s"] = interval
         record["withheld_reason"] = reason
         record["vowel_f0_hz"] = record["f0_hz"] if reason is None else None
