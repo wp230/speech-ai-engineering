@@ -4,7 +4,7 @@
 
 [검토본 내려받기](https://github.com/wp230/speech-ai-engineering/releases/tag/m1-preview)
 
-[전체 목차](목차.md) / [집필 마일스톤](https://github.com/wp230/speech-ai-engineering/milestones?state=all)
+[전체 목차](목차.md) / [집필 마일스톤](마일스톤.md)
 
 [집필 가이드](집필과-검증.md)
 
@@ -39,4 +39,5 @@ uv run --locked python tools/review_pdf.py
 
 
 웹 교재의 기본 CSS는 [smolix/d2l-neu의 원본](https://github.com/smolix/d2l-neu/blob/e1227f2b2fae26199e33f27219bfd80589c918c5/_d2l-style.css)을 사용한다. speech-book.css는 같은 프로젝트의 Quarto 테마를 Sphinx 구조에 맞게 옮긴 파일이다. 두 스타일의 출처는 smolix/d2l-neu 기여자이며 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따른다.
+
 
