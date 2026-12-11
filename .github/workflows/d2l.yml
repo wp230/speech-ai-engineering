@@ -48,6 +48,39 @@ jobs:
               effective_snr = 10 * np.log10(np.sum(signals[speech]**2) / np.sum(noise**2))
               assert abs(effective_snr - 10) < .01
           PY
+      - name: Reproduce vowel measurements at three frame lengths
+        run: |
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/h95.zip" https://raw.githubusercontent.com/santiagobarreda/hillenbrand_et_al_1995/7fee5b548ad3898b1d0be3755253f1cb33ad083d/h95-alldata.zip
+          for width in 20 40 80; do
+            uv run --locked --group d2l python tools/pitch_candidates.py --archive "$RUNNER_TEMP/h95.zip" --window-ms "$width" > "$RUNNER_TEMP/pitch$width.csv"
+          done
+          python - <<'PY'
+          import csv, os
+          from collections import Counter
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          runs = {}
+          for width in (20, 40, 80):
+              with (root / f"pitch{width}.csv").open() as source:
+                  rows = list(csv.DictReader(source))
+              assert len(rows) == len({r["file"] for r in rows}) == 1668
+              assert len({r["file"][:3] for r in rows}) == 139
+              assert {r["status"] for r in rows} == {"measured", "frame outside nucleus"}
+              runs[width] = {r["file"]: r for r in rows if r["status"] == "measured"}
+          common = set.intersection(*(set(run) for run in runs.values()))
+          def match(r, col):
+              return abs(float(r[col]) / float(r["reference_hz"]) - 1) <= .05
+          expected = {20: (1657,1540,1161), 40: (1571,1503,1182), 80: (1225,1186,1186)}
+          for width, run in runs.items():
+              assert (len(run), sum(match(r,"early_hz") for r in run.values()),
+                      sum(match(run[k],"early_hz") for k in common)) == expected[width]
+          full = runs[40].values()
+          assert sum(match(r,"spectral_hz") for r in full) == 29
+          assert Counter((match(r,"strongest_hz"), match(r,"early_hz")) for r in full) == {
+              (True, True):1290, (True, False):10, (False, True):213, (False, False):58}
+          for column, count in [("spectral_hz",0), ("strongest_hz",161), ("early_hz",16)]:
+              assert sum(.475 <= float(r[column])/float(r["reference_hz"]) <= .525 for r in full) == count
+          PY
       - name: Rescore archived Korean transcripts
         run: |
           python - <<'PY'
