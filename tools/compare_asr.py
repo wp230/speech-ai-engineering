@@ -17,6 +17,17 @@ CTC = ("kresnik/wav2vec2-large-xlsr-korean", "629c9a3501c10ba128bf3fa1eebb12af3b
 WHISPER = ("openai/whisper-tiny", "169d4a4341b33bc18d8881c4b69c2e104e1cc0af")
 
 
+def read_mono_16k(path):
+    samples, rate = sf.read(path, dtype="float32", always_2d=True)
+    if not 0 < len(samples) <= 30 * rate:
+        raise ValueError(f"{path}: use one non-empty utterance of at most 30 seconds")
+    factor = gcd(rate, 16000)
+    audio = resample_poly(samples.mean(axis=1), 16000 // factor, rate // factor)
+    if len(audio) < 400 or not np.isfinite(audio).all():
+        raise ValueError(f"{path}: CTC needs at least 400 finite samples at 16 kHz")
+    return audio
+
+
 @torch.inference_mode()
 def transcribe_ctc(audios, keep_ids):
     name, revision = CTC
@@ -65,13 +76,10 @@ def main():
         parser.error("Reference must contain at least one scored character")
     audios = []
     for path in args.audio:
-        samples, rate = sf.read(path, dtype="float32", always_2d=True)
-        if not 0 < len(samples) <= 30 * rate:
-            parser.error(f"{path}: use one non-empty utterance of at most 30 seconds")
-        factor = gcd(rate, 16000)
-        audio = resample_poly(samples.mean(axis=1), 16000 // factor, rate // factor)
-        if len(audio) < 400 or not np.isfinite(audio).all():
-            parser.error(f"{path}: CTC needs at least 400 finite samples at 16 kHz")
+        try:
+            audio = read_mono_16k(path)
+        except ValueError as error:
+            parser.error(str(error))
         audios.append(audio)
 
     torch.set_num_threads(2)

@@ -140,6 +140,36 @@ jobs:
               for condition, expected_counts in zip(conditions, errors):
                   assert error_counts(groups[(size, *condition)], threshold) == expected_counts
           PY
+      - name: Recalculate the Korean CTC transcript margins
+        run: |
+          PYTHONPATH=tools uv run --locked --group d2l python - <<'PY'
+          import json
+          from pathlib import Path
+          import numpy as np
+          import torch
+          from ctc_candidates import evaluate, swap_frames
+          expected = [
+              ("seoul-ctc", None, 20, [-2.43151,-2.72577,-5.74591,-6.04017,-20.13402]),
+              ("seoul-ctc-muted", [6400,6800], 21, [-2.56724,-2.60015,-4.66748,-4.70039,-18.81262]),
+          ]
+          for filename, mute, frame, reference in expected:
+              data = json.loads(Path(f"experiments/{filename}.json").read_text())
+              logp, blank, targets, scores = evaluate(data)
+              assert logp.shape == (84,13) and data["vocabulary_size"] == 1205
+              assert data["frame_stride"] == 320 and data["frame_width"] == 400
+              assert data["mute_samples"] == mute
+              np.testing.assert_allclose(scores, reference, rtol=0, atol=6e-6)
+              other = 1 - np.exp(logp).sum(axis=1)
+              assert (other > 0).all()
+              restored = torch.from_numpy(np.column_stack([logp, np.log(other)]))
+              for tokens, score in zip(targets, scores):
+                  loss = torch.nn.functional.ctc_loss(restored[:,None,:], torch.tensor(tokens),
+                      (len(logp),), (len(tokens),), blank=blank, reduction="sum")
+                  np.testing.assert_allclose(score, -loss.item(), atol=1e-9)
+              cols = [data["ids"].index(i) for i in (261,905)]
+              changes = swap_frames(logp, blank, targets[:2], cols)
+              assert np.flatnonzero(changes < 0).tolist() == [frame]
+          PY
       - name: Check rendered experiments
         run: |
           python tools/check_book.py --html _build/html
