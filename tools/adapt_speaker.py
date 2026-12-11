@@ -14,7 +14,7 @@ from transformers import AutoProcessor, WhisperForConditionalGeneration
 from transformers.modeling_outputs import BaseModelOutput
 
 from compare_asr import WHISPER
-from compare_precision import error_count, normalized
+from text_scoring import error_count, normalized
 from fleurs_example import EXAMPLES, recordings
 
 WORDS = "zero one two three four five six seven eight nine".split()

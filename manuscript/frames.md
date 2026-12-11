@@ -161,3 +161,60 @@ np.testing.assert_allclose(opposite[20][1], -received[20][1])
 ```
 
 마지막 두 줄은 무엇을 저장할지 결정하는 데 쓰는 반례다. 모든 표본의 부호를 뒤집은 녹음은 입력 배열이 달라도 모든 창에서 같은 크기 스펙트럼을 갖는다. 따라서 크기만 남긴 스펙트로그램으로는 적어도 이 두 배열을 구별할 수 없다. 7장에서는 전력을 Mel 대역별로 합하면서 어떤 세부 차이가 더 사라지는지도 보게 된다. 33장의 발화 보조 실습이 나중에 원음의 정확한 구간을 들려줄 수 있는 이유는 그 특징을 거꾸로 풀어서가 아니라 원래 녹음과 표본 좌표를 함께 가지고 있기 때문이다.
+
+## 네트워크 경계에서 방의 꼬리가 끊어진다면
+
+5장의 두 표본 방에 짧은 입력 네 개를 보낸다. 샘플이 $[2,-1,3,1]$일 때 첫 두 표본만 먼저 왔다고 하자. 이 조각의 합성곱은 $[2,0,-0.5]$다. 다음 조각 $[3,1]$의 합성곱은 $[3,2.5,0.5]$다. 두 결과를 단순히 이어 붙이면 길이가 6인데 전체 입력의 합성곱 길이는 $4+2-1=5$다. 늘어난 한 칸은 실제로 시간이 더 흘렀다는 표시일까?
+
+첫 출력의 마지막 −0.5는 원음 2번 시각에 도착해야 할 꼬리다. 둘째 출력의 첫 3도 원음 2번에 들어간다. 둘은 서로 다른 소리를 같은 시각에 더해야 하는 항이다. 따라서 올바른 합은 $[2,0,2.5,2.5,0.5]$다. 각 조각의 입력 시작 인덱스를 출력에서도 그대로 사용하는 방법을 겹쳐 더하기(overlap-add)라고 부른다. 6장의 STFT 복원에서 분석 창을 여러 번 곱한 효과를 보정했던 것과 달리 여기서 겹치는 양은 **필터의 기억 길이**가 결정한다. [SciPy의 overlap-add 합성곱](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.oaconvolve.html)
+
+```{.python .input}
+def convolve_chunks(chunks, impulse):
+    if not len(impulse):
+        raise ValueError("Use a non-empty impulse response")
+    has_input = False
+    tail = np.zeros(len(impulse) - 1)
+    for chunk in chunks:
+        if not len(chunk):
+            continue
+        has_input = True
+        filtered = np.convolve(chunk, impulse)
+        filtered[:len(tail)] += tail
+        yield filtered[:len(chunk)]
+        tail = filtered[len(chunk):]
+    if has_input and len(tail):
+        yield tail
+
+short_input = np.array([2., -1., 3., 1.])
+two_paths = np.array([1., .5])
+pieces = list(convolve_chunks([short_input[:2], short_input[2:]], two_paths))
+np.testing.assert_allclose(np.concatenate(pieces), [2., 0., 2.5, 2.5, .5])
+print("output for two chunks and final tail", [p.tolist() for p in pieces])
+```
+
+각 호출에서 현재 입력 길이만큼만 내보내고 나머지를 다음 호출로 넘겼다. 마지막 실제 입력이 끝난 뒤에는 꼬리를 한 번 더 내보낸다. 이 마지막 한 번이 없다면 문장 끝의 반사음이 잘린다. 입력 길이에 딱 맞춘 파일이 필요한 7장의 비교 실험에서는 자른 길이와 사라진 부분의 에너지를 명시한다. 재생기처럼 방의 울림까지 끝까지 전달해야 하는 프로그램이라면 꼬리를 내보내야 한다.
+
+### 한 패킷보다 응답이 길어도 같은가?
+
+이 방식이 성립하려면 입력 조각이 방 응답보다 길어야 할까? 첫 조각을 오직 한 표본만 보냈다고 생각해 보자. 그 한 표본도 응답 길이 전체에 영향을 준다. 다음 한 표본을 받으면 아직 남은 이전 꼬리와 새 필터 출력을 겹치는 위치에 더하면 된다. 아래에서는 이동 간격을 규칙적으로 맞추지 않고 길이 1인 조각, 빈 조각, 응답보다 긴 조각을 섞어 시험한다.
+
+```{.python .input}
+rng_room = np.random.default_rng(13)
+known_input = rng_room.normal(size=257)
+known_room = np.zeros(17)
+known_room[[0, 6, 16]] = [1., .4, -.2]
+packets = np.split(known_input, [1, 2, 2, 12, 103, 104, 250])
+whole = np.convolve(known_input, known_room)
+streamed = np.concatenate(list(convolve_chunks(packets, known_room)))
+np.testing.assert_allclose(streamed, whole, atol=1e-12)
+forgetful = np.concatenate([np.convolve(p, known_room)[:len(p)]
+                            for p in packets if len(p)])
+different = np.flatnonzero(abs(forgetful - whole[:len(known_input)]) > 1e-10)
+print("first disagreement", different[0], "omitted tail", len(whole) - len(known_input))
+assert different[0] == 6
+assert not list(convolve_chunks([np.empty(0)], known_room))
+```
+
+첫 차이가 패킷이 갈린 1번이나 2번이 아니라 6번에서 나타난다. 이 방에서 처음으로 0이 아닌 지연 성분이 여섯 표본 뒤에 오기 때문이다. 6번 시각에는 첫 표본의 반사가 도착해야 하지만 상태를 잊은 처리기는 그 값을 갖고 있지 않다. ‘마지막 몇 글자가 사라진다’는 버그를 만났을 때에도 글자 단위부터 살피기 전에 표본 단위에서 청크 경계를 통과한 결과를 비교할 수 있다.
+
+**어디까지 기다릴 것인가?** 길이 2,320인 방 응답을 8 kHz에서 사용하면 마지막 입력 이후의 완전한 꼬리는 최대 2,319표본, 약 290 ms다. 그렇다고 시스템이 첫 출력을 내기 전에 반드시 290 ms를 기다려야 하는 것은 아니다. 인과적인 필터의 첫 출력은 첫 입력과 응답의 첫 계수로 계산할 수 있다. 실제 대기는 처리기를 몇 표본씩 호출하는지에도 달려 있다. 25장의 서비스 지연 예산을 세울 때 첫 출력의 대기, 마지막 꼬리의 길이, 배치가 차기를 기다린 시간을 별도로 기록해 보자.

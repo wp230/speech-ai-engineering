@@ -93,3 +93,64 @@ np.testing.assert_allclose(long_pair[[20, 21, 22]], [1, 0, 1], atol=1e-12)
 0.1초 구간에서는 두 주파수가 각각 20번, 22번 눈금에 일치하고 그 사이 21번 눈금의 크기는 수치 오차 수준이다. 25 ms 구간의 뒤를 0으로 채운 그림에서는 원래 짧은 관찰의 퍼짐을 더 촘촘히 읽게 된다. 40 Hz가 10 Hz로 줄었다는 숫자 하나로 두 성분을 구별하는 능력까지 네 배 좋아졌다고 할 수 없다. 반대로 길게 관찰할수록 말소리가 그동안 바뀔 가능성도 높아진다. 어느 시점에 무슨 소리가 났는지를 알아보기 위해 6장에서는 짧은 관찰을 반복한다. [SciPy의 스펙트럼 분석 설명](https://docs.scipy.org/doc/scipy/tutorial/signal.html)
 
 **연습** 210 Hz가 정확히 정수 눈금에 놓이도록 실제 관찰 구간을 0.1초로 바꿔 보자. 실행하기 전에 표본 수, 눈금 간격, 최고점 인덱스를 적고 첫 실습의 단언문을 새 조건에 맞춰 바꾸자. 이번에는 원래 400표본만 쓰고 뒤를 0으로 채운 뒤 최고점의 위치뿐 아니라 이웃 눈금의 크기까지 대조한다.
+
+## 방이 바뀌면 같은 소리의 스펙트럼도 달라질까?
+
+스피커에서 손뼉처럼 짧은 소리를 한 번 냈다. 마이크에는 직접 온 소리가 먼저, 벽을 돌아온 소리가 조금 늦게 도착한다. 두 번째 도착이 첫 도착보다 한 표본 늦고 진폭은 절반이라고 단순화해 보자. 스피커에 넣은 표본이 $x[n]$이라면 마이크에서 얻는 값은 $y[n]=x[n]+0.5x[n-1]$이다. 입력의 각 표본이 뒤에 짧은 꼬리를 하나 남긴다. 같은 방에서 입력이 두 배가 되면 출력도 두 배가 되고, 입력을 한 표본 늦추면 출력도 한 표본 늦게 들어온다고 가정했다.
+
+이 방에 단위 충격 $[1,0,0,\ldots]$을 넣으면 $[1,0.5,0,\ldots]$가 된다. 이를 임펄스 응답 $h$라고 한다. 임의의 입력은 위치와 크기가 다른 충격들의 합으로 쓸 수 있다. 첫 표본이 2라면 위치 0에 $2h$를, 두 번째가 −1이라면 위치 1에 $-h$를 놓고 더한다. 이 생각을 일반화한 것이 합성곱 $y[n]=\sum_m h[m]x[n-m]$이다. 한 시각의 출력에는 여러 시각의 입력이 함께 들어간다. [Smith의 The Delta Function and Impulse Response](https://www.dspguide.com/ch6/1.htm)
+
+### 세 표본짜리 말소리, 두 표본짜리 방
+
+입력 $[2,-1,3]$을 앞의 방에 넣어 보자. 0번에서는 2, 1번에서는 현재 값 −1과 앞에서 온 꼬리 1이 상쇄돼 0이다. 2번에서는 $3-0.5=2.5$다. 소스가 끝난 다음 표본에도 마지막 3의 꼬리 1.5가 남는다. 따라서 출력은 $[2,0,2.5,1.5]$가 된다. 입력 길이 $N$과 응답 길이 $M$을 알면 마지막 조합의 인덱스는 $(N-1)+(M-1)$이고, 출력 길이는 $N+M-1$이다.
+
+```{.python .input}
+source = np.array([2., -1., 3.])
+room_ir = np.array([1., .5])
+direct_sum = np.zeros(len(source) + len(room_ir) - 1)
+for start, sample in enumerate(source):
+    direct_sum[start:start + len(room_ir)] += sample * room_ir
+np.testing.assert_allclose(direct_sum, [2., 0., 2.5, 1.5])
+np.testing.assert_allclose(direct_sum, np.convolve(source, room_ir))
+print("after the final input", direct_sum[-1])
+```
+
+다음에는 5장의 주파수 눈금을 사용해 같은 값을 계산한다. 같은 길이로 변환한 두 복소 스펙트럼을 눈금별로 곱하고 역변환하면 원형 합성곱을 얻는다. 여기서 ‘원형’이라는 말은 마지막 눈금 뒤가 첫 눈금으로 돌아간다는 뜻이다. 배열을 네 칸으로 충분히 넓혀 두면 되돌아와 겹치는 항이 없다. 세 칸만 쓰면 네 번째 출력이 0번에 더해진다. [SciPy의 FFT 합성곱과 출력 범위](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.fftconvolve.html)
+
+```{.python .input}
+def multiply_in_frequency(a, b, size):
+    coefficients = np.fft.rfft(a, size) * np.fft.rfft(b, size)
+    return np.fft.irfft(coefficients, size)
+
+long_enough = multiply_in_frequency(source, room_ir, 4)
+too_short = multiply_in_frequency(source, room_ir, 3)
+np.testing.assert_allclose(long_enough, direct_sum, atol=1e-12)
+np.testing.assert_allclose(too_short, [3.5, 0., 2.5], atol=1e-12)
+print("linear", long_enough.round(2), "circular", too_short.round(2))
+```
+
+두 경우 모두 정상적인 유한한 숫자를 반환한다. 결과의 모양만 검사하면 잘못을 놓칠 수 있다. 원래 소스보다 먼저 반사음이 들린 것 같은 결과를 만났을 때에는 FFT 길이, 시간축의 시작점, 끝의 꼬리를 처리한 방법을 확인한다. 실시간으로 긴 문장을 나눠 처리한다면 앞 조각의 마지막 입력이 만든 꼬리를 다음 조각의 앞부분에 더해야 같은 방을 유지할 수 있다.
+
+### 반사가 어느 주파수를 약하게 만드는가?
+
+경로 차이가 $D$표본인 두 경로 모형을 $h[n]=\delta[n]+a\delta[n-D]$라고 두자. 복소 주파수 응답은 $H(f)=1+a\exp(-2\pi i fD/f_s)$다. 직접음과 늦은 소리가 같은 방향인 주파수에서는 크기가 $1+a$, 반대 방향인 곳에서는 $|1-a|$가 된다. 1장에서 마이크 두 개를 합칠 때 썼던 위상 계산이 이번에는 **한 마이크에 들어오는 두 경로**에 나타난다.
+
+```{.python .input}
+room_rate, delay_samples, reflected = 8000, 8, .5
+response = np.zeros(delay_samples + 1)
+response[[0, -1]] = [1., reflected]
+plot_length = 800
+frequencies = np.fft.rfftfreq(plot_length, 1 / room_rate)
+measured = abs(np.fft.rfft(response, plot_length))
+predicted = abs(1 + reflected * np.exp(-2j*np.pi*frequencies*delay_samples/room_rate))
+np.testing.assert_allclose(measured, predicted)
+fig, ax = plt.subplots(figsize=(6.6, 3))
+ax.plot(frequencies, measured)
+ax.set(xlabel="Frequency (Hz)", ylabel="Magnitude", xlim=(0, 4000), ylim=(0, 1.6))
+fig.tight_layout()
+plt.show()
+```
+
+8 kHz에서 8표본은 1 ms다. 500 Hz에서는 반 주기라서 크기가 0.5가 되고, 1 kHz에서는 한 주기라서 1.5가 된다. 주파수마다 비율이 다른 까닭에 녹음 전체에 스칼라 이득 하나를 곱해 방의 효과를 모두 취소할 수 없다. 실제 방에서는 여러 반사가 겹치며 마이크와 말하는 사람이 움직일 수 있다. 뒤의 실습에서는 공개된 방 응답을 같은 문장에 적용해 어느 정도까지 이 모형으로 비교할 수 있는지 살펴본다.
+
+**검산** $a=1$이고 처음으로 두 경로가 반 주기 어긋나는 주파수에서는 어떤 일이 생길까? 사라진 성분을 되찾으려고 그 눈금에서 $Y(f)/H(f)$를 계산하면 분모가 0이 된다. 측정 잡음이 있으면 분모가 작기만 해도 잡음이 확대될 수 있다. ‘필터의 수식을 안다’는 말과 ‘안정적으로 원음을 복원할 수 있다’는 말 사이의 차이를 이 한 눈금에서 확인하자.

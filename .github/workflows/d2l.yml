@@ -29,6 +29,25 @@ jobs:
               source.setpos(frame["start_sample"])
               assert clip.getnframes() == 400 and source.readframes(400) == clip.readframes(400)
           PY
+      - name: Check matched acoustic conditions
+        run: |
+          uv run --locked --group d2l python tools/room_conditions.py "$RUNNER_TEMP/reader.wav" "$RUNNER_TEMP/conditions"
+          uv run --locked --group d2l python - <<'PY'
+          import os
+          from pathlib import Path
+          import numpy as np
+          import soundfile as sf
+          root = Path(os.environ["RUNNER_TEMP"]) / "conditions"
+          signals = {}
+          for name in ("dry", "room", "noise", "both"):
+              signals[name], rate = sf.read(root / f"{name}.wav")
+              assert rate == 8000 and signals[name].shape == (37440,)
+          noise = signals["noise"] - signals["dry"]
+          np.testing.assert_allclose(signals["both"] - signals["room"], noise, atol=2/32768)
+          for speech in ("dry", "room"):
+              effective_snr = 10 * np.log10(np.sum(signals[speech]**2) / np.sum(noise**2))
+              assert abs(effective_snr - 10) < .01
+          PY
       - name: Check rendered experiments
         run: |
           python tools/check_book.py --html _build/html
