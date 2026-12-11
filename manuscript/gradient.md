@@ -68,3 +68,58 @@ print("stable loss", round(actual.item(), 4))
 ```
 
 **결과 해석** 모든 클래스에 공통인 상수를 더해도 손실과 판정은 그대로다. 반면 두 점수 모두에 10을 곱하면 순위는 유지되지만 정답에 부여한 확률은 달라진다. 두 변환을 위 코드에 적용해 어느 쪽에서 손실이 변하는지 확인해 보자. 16장에서 읽을 문자 오류율도 최종 전사가 같으면 변하지 않으므로, 학습 손실과 오류율이 매번 함께 움직일 이유는 없다.
+
+## 같은 기울기에서 학습률만 바꾸면
+
+8장에서는 어느 스피커 표본이 마이크에 얼마만큼 되들어오는지 최소제곱으로 구했다. 이번에는 그 문제를 가중치 하나로 줄여, 왜 단순히 손실이 작아지는 방향을 안다고 학습이 끝나지 않는지 확인하자. 실제 경로가 입력을 0.6배로 만든다고 가정한다. 재생 표본 $r_i$에 대해 관측값은 $m_i=0.6r_i$다. 후보 $w$로 예측한 $wr_i$와 관측값의 차를 제곱한 뒤 평균낸다.
+
+$$L(w)=\frac{1}{2N}\sum_i(wr_i-m_i)^2
+=\frac{q}{2}(w-0.6)^2,\qquad q=\frac{1}{N}\sum_i r_i^2.$$
+
+앞에 $1/2$를 둔 것은 미분할 때 지수 2와 상쇄되게 하기 위해서다. $q$는 입력의 평균제곱이고, 이번에는 $[-1,1,-1,1]$을 넣어 $q=1$로 만든다. 미분하면 $q(w-0.6)$이다. 현재 $w=0$이면 기울기가 −0.6이므로 가중치를 양의 방향으로 움직여야 한다. 그러나 0.1을 움직일지 2를 움직일지는 기울기 부호만으로 정해지지 않는다. [D2L의 경사 하강법과 학습률](https://d2l.ai/chapter_optimization/gd.html)
+
+학습률을 $\eta$로 두고 기울기를 한 번 빼면 새 오차는 다음과 같다.
+
+$$w_{t+1}-0.6=(1-\eta q)(w_t-0.6).$$
+
+이 식에는 다음 단계를 예측하는 데 필요한 숫자가 하나 있다. 배율 $1-\eta q$가 0과 1 사이이면 매번 같은 쪽에서 목표에 가까워진다. −1과 0 사이이면 목표를 넘나들면서 오차의 크기가 줄어든다. −1이면 거리는 그대로이고, −1보다 작으면 방향을 바꿀 때마다 더 멀어진다. $q=1$인 다음 실험에서 각 줄의 네 숫자를 실행 전에 종이에 적어 보자.
+
+```{.python .input}
+calibration = torch.tensor([-1., 1., -1., 1.], dtype=torch.float64)
+
+def learn_gain(playback, learning_rate, steps):
+    observed = 0.6 * playback
+    weight = torch.zeros((), dtype=playback.dtype, requires_grad=True)
+    history = [weight.item()]
+    for _ in range(steps):
+        objective = ((weight * playback - observed)**2).mean() / 2
+        grad, = torch.autograd.grad(objective, weight)
+        weight = (weight - learning_rate * grad).detach().requires_grad_()
+        history.append(weight.item())
+    return history
+
+for eta in (.5, 1., 1.5, 2., 2.5):
+    track = learn_gain(calibration, eta, 3)
+    predicted = [0.6 - 0.6 * (1 - eta)**step for step in range(4)]
+    torch.testing.assert_close(torch.tensor(track), torch.tensor(predicted))
+    print(eta, [round(value, 3) for value in track])
+```
+
+학습률 1은 이 특별한 문제에서 한 번에 0.6에 도달한다. 1.5는 첫 시도에 0.9로 넘어가지만 다음에는 0.45, 그다음에는 0.675로 가까워진다. 2에서는 0과 1.2를 오가므로 첫 업데이트 뒤 손실이 전혀 줄지 않는다. 2.5에서는 1.5, −0.75, 2.625로 멀어진다. 코드가 오류를 내지 않고 숫자를 계속 출력하더라도 학습 과정은 실패할 수 있다.
+
+### 입력 단위가 학습률에 끼치는 영향
+
+재생 표본과 마이크 관측값을 둘 다 10배로 기록했다고 하자. 정답 경로의 계수는 여전히 0.6이다. 하지만 $q$는 1에서 100으로 커지고 곡선은 더 가팔라진다. 같은 초기 위치에서 처음 보게 되는 기울기는 −0.6에서 −60으로 바뀐다. 입력 단위가 변했는데 학습률 1을 고집하면 첫 업데이트는 60이 된다. 반대로 학습률을 0.01로 조정하면 첫 결과가 다시 0.6이다.
+
+```{.python .input}
+large_units = 10 * calibration
+unchanged_step = learn_gain(large_units, 1.0, 1)[-1]
+adjusted_step = learn_gain(large_units, .01, 1)[-1]
+assert abs(unchanged_step - 60) < 1e-10
+assert abs(adjusted_step - .6) < 1e-10
+print("same gain, changed units", unchanged_step, adjusted_step)
+```
+
+이것은 모든 신경망에 맞는 학습률 공식을 찾은 결과가 아니다. 잡음이 없고, 학습하는 계수가 하나이고, 같은 자료 전체로 제곱 손실을 계산하는 경우의 닫힌 식이다. 대신 파인튜닝 손실이 갑자기 커졌을 때 점검할 구체적인 관찰을 제공한다. 로더가 표본을 정규화하는 위치, 미니배치에서 취한 합과 평균, 첫 배치의 기울기 크기를 기록해야 같은 학습률이 실제로 같은 크기의 업데이트였는지 알 수 있다.
+
+**실험 노트** $q=4$인 입력에서 진동하면서도 수렴하는 학습률 하나와 발산하는 학습률 하나를 먼저 고른다. 손실 이력만 보았을 때에는 최적점을 넘나들고 있는지 알기 어렵다. 같은 표에 $w_t$, 손실, 다음 기울기 부호를 함께 적어 자기가 예상한 방향까지 확인하자.

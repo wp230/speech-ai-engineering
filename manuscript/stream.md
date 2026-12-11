@@ -43,3 +43,60 @@ uv run --locked --group asr python tools/assist_demo.py
 브라우저 기능 시험에는 3장의 ‘국물’ 대화 원음을 가상 마이크로 입력했다. 16,000표본에서 받은 중간 전사는 ‘집에 사고 올 공룡’이었다. 중지 후 24,832표본에서 모델이 반환한 최종 전사는 ‘집에 사고 올 공무을 끓여야 하는’으로 바뀌었다. 기다리는 동안 편집기에 적어 둔 ‘사골 국물을 주세요.’는 그대로였다. 이 시험의 입력에는 브라우저 캡처가 들어가고 중지 시각도 다르므로 15장의 파일 직접 입력 결과와 비교할 때는 표본 범위부터 확인한다. 가상 장치 시험이 확인한 것은 표본 전달과 수정 보존이다. 실제 장치의 감도나 사용자가 어느 문장을 원했는지는 이 실행에서 측정하지 않았다.
 
 15초까지 계속 보낸 별도 시험에서는 중간 응답이 15회 도착했고 최종 응답은 240,000표본이었다. 브라우저에서 내려받은 WAV의 헤더 뒤 480,000바이트와 실제 WebSocket으로 전송된 바이트를 차례로 비교하니 모두 같았다. 표본 수만 비교하면 중간 조각 둘이 뒤바뀌는 오류를 놓칠 수 있으므로, 전송 경로를 바꾸는 실습에서는 순서까지 대조한다.
+
+## 마이크에 요청한 형식과 실제로 받은 형식
+
+스트리밍 서버는 ‘16 kHz 모노 PCM16’이라는 계약을 지켜야 한다. 브라우저에서 `getUserMedia({audio:{channelCount:1}})`로 마이크를 열었으니 16 kHz 모노를 받았다고 써도 될까? 채널 수는 표본율을 정하지 않는다. 게다가 단순한 숫자 제약은 일반적으로 선호값으로 취급될 수 있다. 요청한 조건, 선택된 트랙의 설정, Web Audio 그래프의 처리 표본율, 서버에 실제로 보낸 바이트를 서로 다른 위치에서 읽어야 한다. [MDN의 트랙 설정 읽기](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings)
+
+8장에서는 스피커의 재생 신호를 알고 있을 때 선형 경로를 추정해 되돌아온 성분을 뺐다. 브라우저가 반향 제거를 제공하면 엔지니어는 장치 내부 계수에 접근하지 않고도 기능을 요청할 수 있다. 이때 `echoCancellation: {exact: true}`는 반향 제거가 켜진 트랙을 요구하고, 단순한 `true`는 요청을 만족하는 설정을 선호하게 한다. 필수 조건을 만족할 수 없으면 요청 자체가 실패할 수 있다. [MDN의 echoCancellation 제약](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/echoCancellation)
+
+### 같은 브라우저에서 두 번 열기
+
+로컬 실습 페이지를 열고 녹음을 멈춘 상태에서 브라우저 개발자 도구의 콘솔에 다음 함수를 입력한다. 브라우저가 마이크 사용 허가를 요청할 수 있다. 이 함수는 장치를 열고 선택한 설정을 읽은 뒤 트랙을 닫는다. 첫 호출의 장치를 닫고 나서 두 번째 조건을 시험해야 두 트랙을 동시에 열어 생기는 제약이 섞이지 않는다.
+
+```javascript
+async function microphoneSettings(echo) {
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: {
+      channelCount: 1,
+      echoCancellation: {exact: echo},
+      noiseSuppression: false,
+      autoGainControl: false
+    }
+  });
+  try {
+    const actual = stream.getAudioTracks()[0].getSettings();
+    const context = new AudioContext({sampleRate: 16000});
+    try {
+      const input = context.createMediaStreamSource(stream);
+      input.disconnect();
+      return {
+        requestedEcho: echo, trackEcho: actual.echoCancellation,
+        channels: actual.channelCount, trackHz: actual.sampleRate,
+        graphHz: context.sampleRate, noiseSuppression: actual.noiseSuppression,
+        autoGainControl: actual.autoGainControl
+      };
+    } finally {
+      await context.close();
+    }
+  } finally {
+    stream.getTracks().forEach(track => track.stop());
+  }
+}
+console.table([await microphoneSettings(false), await microphoneSettings(true)]);
+```
+
+Windows의 Edge 158.0.4370.61에서 브라우저의 가상 입력 장치를 사용해 두 번 연 결과는 다음과 같다. 두 호출 모두 소음 억제와 자동 이득의 반환값은 false였다. 반향 제거의 품질을 비교하기 위한 실험은 아니다. 실제 스피커와 마이크 간 경로가 없는 조건에서 **API의 어느 위치에 어떤 값이 있었는지** 확인했다.
+
+| 반향 제거 필수 요청 | 트랙이 보고한 반향 제거 | 트랙 채널 수 | 트랙 표본율 | Web Audio 그래프 표본율 |
+|---|---|---:|---:|---:|
+| 끔 | false | 2 | 44,100 Hz | 16,000 Hz |
+| 켬 | true | 1 | 48,000 Hz | 16,000 Hz |
+
+같은 브라우저에 모노를 요청했지만 첫 조건에서 트랙은 2채널을 보고했다. 또 두 경우 모두 오디오 그래프의 표본율은 16 kHz였다. 그러므로 서버에서 16 kHz를 받았다는 사실로 마이크 트랙이나 장치의 물리적인 변환기가 처음부터 16 kHz였다고 추론할 수 없다. 장치와 브라우저, 설정이 다르면 표 자체가 달라질 수 있으니 독자는 자기 결과를 그대로 적는다. 브라우저가 어떤 속성을 제공하지 않으면 그 값을 ‘꺼짐’과 구분해 ‘보고되지 않음’으로 기록한다.
+
+### 문장이 자기 자신을 다시 인식할 때
+
+사용자가 ‘읽어 주기’를 눌러 장치가 합성음을 낸 동안 전사 창에 같은 문장이 다시 떴다고 하자. 첫 질문은 ‘왜 모델이 같은 문장을 두 번 냈는가?’일 수 있다. 로그를 조사할 때에는 점검할 곳이 하나 더 있다. 스피커의 합성음이 마이크로 돌아와 **두 번째 입력 사건**이 실제로 생겼을 수도 있다. 이때까지 알아야 할 것은 재생 시작과 끝, 마이크가 열려 있던 시간, 실제 캡처한 PCM의 표본 범위, 서버의 발화 식별자다. 화면에 같은 문자열이 두 번 나타난 것만으로 두 원인을 구별할 수 없다.
+
+스피커 대신 이어폰으로 같은 합성음을 재생한 조건, 재생 중 마이크를 닫은 조건, 사용자가 재생 중 말을 겹친 조건을 각각 기록하는 실험을 설계해 보자. 마이크를 닫으면 재생음이 들어오는 길도 없어지지만 그동안 사용자가 한 말도 받을 수 없다. AEC를 켠 트랙의 메타데이터가 true라는 사실만으로 사용자의 겹친 말을 얼마나 보존했는지는 알 수 없다. 그 질문을 조사하려면 근거리 발화, 스피커 재생 기준, 처리 전후 관측 또는 독립된 청취 결과가 필요하다. 30장의 ‘취소’가 눌렸는지는 버튼과 재생 이벤트로 측정하고, 상대가 요청을 알아들었는지는 따로 확인하는 것과 같은 구분이다.

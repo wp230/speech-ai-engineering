@@ -95,3 +95,71 @@ for point, hidden, decision in zip(corners, positive_parts, listen_score > 0):
 중간에서 음수를 그대로 둔 채 두 열을 더하면 모든 점에서 0이다. ReLU의 음수 절단을 거쳤을 때에만 한쪽 방향의 차이가 다른 쪽의 음수에 의해 상쇄되지 않는다. 두 선형층만 연달아 놓아도 될 것 같지만 $(xW_1+b_1)W_2+b_2=x(W_1W_2)+(b_1W_2+b_2)$이므로 하나의 아핀 변환으로 묶인다. **층 수를 하나 더 적는 것**과 중간에 실제 비선형 연산을 넣는 것의 차이가 이 네 줄에서 드러난다.
 
 **입력을 바꿔 검산하기** $(0.2,0.8)$은 차이 0.6으로 선택되고 $(0.3,0.7)$은 차이 0.4로 제외될 것이다. 두 점을 코드에 추가해 확인한다. 두 대역을 같은 양만큼 높이면 차이는 유지되지만, 한 대역의 단위만 바꾸면 앞의 0.5라는 문턱이 다른 의미를 갖는다. 이 때문에 다음 장에서 가중치가 학습된 값을 설명하려면 학습 시 입력의 단위부터 보존해야 한다.
+
+## 스피커가 한 말을 마이크에서 빼려면
+
+발화 보조 앱이 “국물이 뜨거워요”를 스피커로 읽어 준다. 옆에 놓인 마이크에도 그 소리가 들어온다. 사용자가 바로 말을 이어 가면 입력에는 사용자의 소리와 장치가 조금 전 낸 소리가 섞인다. 7장의 배경 말소리와 달리 **장치에 보낸 재생 신호**는 프로그램이 가지고 있을 수 있다. 이 정보를 이용해 마이크에 되돌아온 성분을 추정하는 것이 음향 반향 제거(AEC)의 출발점이다. [Speex 매뉴얼의 Echo Cancellation과 재생 기준 신호](https://www.speex.org/docs/manual/speex-manual/node7.html)
+
+재생 표본을 $r[n]$, 사용자가 낸 소리를 $s[n]$, 마이크 입력을 $m[n]$이라 하자. 방과 스피커 경로를 짧은 선형 필터로 근사하면 $m[n]=s[n]+\sum_{k=0}^{K-1}h_k r[n-k]$다. 5장에서는 계수 $h$를 알고 결과를 계산했다. 이번에는 재생 신호와 마이크 신호에서 계수를 거꾸로 구하고 싶다. 앞에서 대역 두 개를 모아 선형 점수를 냈던 식이 이번에는 이전 시각의 표본들을 모아 에코 표본 하나를 예측하는 식이 된다.
+
+### 한 행이 어떤 표본을 보는가?
+
+계수가 세 개라면 2번 시각의 행은 $[r[2],r[1],r[0]]$이고, 3번 시각의 행은 $[r[3],r[2],r[1]]$이다. $r=[1,2,0,-1]$이고 시작 전은 0이라면 1번 행은 $[2,1,0]$이다. 가중치가 $[0,0.6,0]$일 때 1번의 예측은 0.6이다. 0번 가중치가 0이라서 같은 시각의 재생 표본 2는 이 출력에 기여하지 않는다. 지연 순서를 뒤집으면 여전히 행렬 곱이 실행되지만 다른 물리적 경로를 얻게 된다.
+
+```{.python .input}
+def playback_history(reference, taps):
+    padded = np.pad(reference, (taps - 1, 0))
+    chronological = np.lib.stride_tricks.sliding_window_view(padded, taps)
+    return chronological[:, ::-1]
+
+example_history = playback_history(np.array([1., 2., 0., -1.]), 3)
+np.testing.assert_array_equal(example_history[1], [2., 1., 0.])
+print(example_history)
+```
+
+사용자가 잠시 말하지 않는 교정 구간에서는 $s[n]=0$인 조건을 만들 수 있다. 각 행을 모은 행렬 $R$에 계수 후보 $w$를 곱한다. 관측한 마이크 벡터 $m$과 예측 $Rw$의 차가 작아지도록 $\sum_n(m[n]-(Rw)[n])^2$를 최소화한다. 이것이 최소제곱 문제다. `lstsq`의 첫 출력이 계수이며 세 번째 출력인 계수행렬의 랭크는 **서로 구분할 수 있는 독립적인 방향이 몇 개인지** 알려 준다. [NumPy lstsq의 해와 랭크 반환값](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html)
+
+```{.python .input}
+echo_rng = np.random.default_rng(51)
+taps = 8
+true_path = np.zeros(taps)
+true_path[[3, 7]] = [.6, -.2]
+calibration_audio = echo_rng.normal(0, .1, 640)
+design = playback_history(calibration_audio, taps)
+mic_alone = design @ true_path
+estimated, _, rank, _ = np.linalg.lstsq(design, mic_alone, rcond=None)
+assert rank == taps
+np.testing.assert_allclose(estimated, true_path, atol=1e-12)
+print("estimated path", estimated.round(3))
+```
+
+새 재생 신호를 만들어 방금 맞춘 계수를 시험하자. 새로운 구간에서는 사용자가 동시에 말하는 상황을 흉내 내려고 별도의 240 Hz 신호를 더한다. 평가는 교정에 사용하지 않은 재생 표본으로 한다. 신호를 합친 사람이므로 우리가 보존하려는 근거리 성분의 정답을 안다. 잔차의 RMS가 작기만 하면 좋은 필터라고 판정했다면, 모든 입력을 0으로 보내는 장치도 통과했을 것이다. 그래서 잔차가 **사용자 성분과 일치하는지** 확인한다.
+
+```{.python .input}
+next_playback = echo_rng.normal(0, .1, 800)
+new_design = playback_history(next_playback, taps)
+near_tone = .04 * np.sin(2 * np.pi * 240 * np.arange(800) / 8000)
+mic_together = new_design @ true_path + near_tone
+cleaned = mic_together - new_design @ estimated
+np.testing.assert_allclose(cleaned, near_tone, atol=1e-12)
+wrong_timing = playback_history(np.r_[0., next_playback[:-1]], taps)
+after_slip = mic_together - wrong_timing @ estimated
+print("one sample slip RMS error", np.sqrt(np.mean((after_slip-near_tone)**2)))
+```
+
+### 교정 파일을 바꾸면 계수가 달라지는 이유
+
+교정 내내 스피커가 같은 상수 값만 냈다고 가정해 보자. 처음 시작하는 경계가 지난 뒤의 모든 행은 똑같다. 어느 한 지연의 계수를 0.1 늘리고 다른 지연의 계수를 0.1 줄여도 예측은 그대로다. 최적화가 끝나고 숫자 여덟 개를 받았다는 사실만으로 진짜 경로를 유일하게 알아낸 것은 아니다.
+
+```{.python .input}
+constant_design = playback_history(np.ones(100), taps)[taps-1:]
+constant_mic = constant_design @ true_path
+ambiguous, _, low_rank, _ = np.linalg.lstsq(constant_design, constant_mic, rcond=None)
+assert low_rank == 1
+np.testing.assert_allclose(constant_design @ ambiguous, constant_mic)
+assert not np.allclose(new_design @ ambiguous, new_design @ true_path)
+```
+
+방향을 하나만 구별할 수 있는 교정 자료에서는 계수 합 0.4를 맞출 수 있지만 지연 세 표본과 일곱 표본에 각각 얼마가 속하는지는 정할 수 없다. 교정 자료의 오차가 거의 0인데도 새 재생 신호에서 틀릴 수 있는 구체적인 사례다. 실제 음향 반향 제거기는 장치 간 지연과 시간축, 스피커의 비선형 왜곡, 사용자가 동시에 말하는 구간, 경로가 변하는 상황을 다뤄야 한다. 여기서 확인한 범위는 같은 시계로 만든 짧은 선형 경로의 계산과 실패 조건까지다.
+
+**검산** 테스트 중에 실제 경로의 지연을 한 표본 바꾸거나 재생 기준의 시작을 한 표본 미뤄 보자. 어느 변경이 예측과 마이크의 시간 정렬을 깨뜨리는지 그림으로 그린다. 25장에서 구현한 서버가 합성 출력의 문자열만 알고 실제 재생 표본과 시각을 받지 못했다면 위 식의 어느 입력을 준비할 수 없는지도 설명해 보자.
