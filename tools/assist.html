@@ -29,6 +29,21 @@ fieldset {margin:0 0 1em;padding:1em;border:1px solid #d5dce1} label {display:bl
 <label><input type="checkbox" id="consent"> 이 원음을 이 창에서 다시 사용할 수 있도록 보관합니다.</label>
 <button id="saveClip">현재 원음 보관</button>
 <ul id="clips"></ul>
+<details><summary>합성 결과 두 개 비교하기</summary>
+<fieldset id="pairFiles"><legend>비교할 WAV</legend>
+<label>조건 1 <input type="file" id="firstTrial" accept=".wav,audio/wav"></label>
+<label>조건 2 <input type="file" id="secondTrial" accept=".wav,audio/wav"></label>
+<button id="startTrial" disabled>순서 섞어 듣기</button></fieldset>
+<div id="pairTrial" hidden>
+<p>A</p><audio id="trialA" aria-label="A 듣기" controls></audio>
+<p>B</p><audio id="trialB" aria-label="B 듣기" controls></audio>
+<label>들린 차이 <textarea id="trialNote" rows="2"></textarea></label>
+<label>다시 사용할 출력 <select id="trialChoice"><option value="">선택하세요</option>
+<option>A</option><option>B</option><option>판단 보류</option></select></label>
+<button id="revealTrial" disabled>조건 확인</button>
+<output id="pairResult" aria-live="polite"></output>
+<button id="clearTrial">비교 지우기</button></div>
+</details>
 <h2>세션 비교</h2>
 <label>과제와 녹음 조건 <input id="condition" placeholder="예: 같은 문장 읽기, 책상 마이크"></label>
 <button id="saveSession">현재 측정 기록</button>
@@ -167,6 +182,53 @@ function appendClip(list, label, blob){
   li.append(audio,remove);list.append(li);
   return li;
 }
+const trialInputs = [get("firstTrial"), get("secondTrial")];
+const trialPlayers = [get("trialA"), get("trialB")];
+let trialOrder = [];
+for (const input of trialInputs) {
+  input.onchange = () => {
+    get("startTrial").disabled = !trialInputs.every(el => el.files.length);
+  };
+}
+get("startTrial").onclick = () => {
+  trialOrder = Math.random() < 0.5 ? [0, 1] : [1, 0];
+  trialPlayers.forEach((player, i) => {
+    player.src = URL.createObjectURL(trialInputs[trialOrder[i]].files[0]);
+  });
+  get("pairFiles").hidden = true;
+  get("pairTrial").hidden = false;
+};
+get("trialChoice").onchange = () => {
+  get("revealTrial").disabled = !get("trialChoice").value;
+};
+get("revealTrial").onclick = () => {
+  const labels = trialOrder.map((j, i) =>
+    (i === 0 ? "A" : "B") + " = 조건 " + (j + 1) + " (" + trialInputs[j].files[0].name + ")");
+  get("pairResult").textContent = labels.join(" / ") + " / 선택: " + get("trialChoice").value;
+  get("revealTrial").disabled = true;
+  get("trialChoice").disabled = true;
+  get("trialNote").readOnly = true;
+};
+get("clearTrial").onclick = () => {
+  for (const player of trialPlayers) {
+    player.pause();
+    const url = player.src;
+    player.removeAttribute("src");
+    player.load();
+    URL.revokeObjectURL(url);
+  }
+  trialOrder = [];
+  trialInputs.forEach(input => { input.value = ""; });
+  get("trialNote").value = "";
+  get("trialNote").readOnly = false;
+  get("trialChoice").selectedIndex = 0;
+  get("trialChoice").disabled = false;
+  get("pairResult").textContent = "";
+  get("pairTrial").hidden = true;
+  get("pairFiles").hidden = false;
+  get("startTrial").disabled = true;
+  get("revealTrial").disabled = true;
+};
 function refreshComparisons(){
   let previous=null;
   for(const row of get("sessions").children){

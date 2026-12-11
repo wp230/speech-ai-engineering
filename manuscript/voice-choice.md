@@ -24,3 +24,39 @@ uv run --locked --group asr python tools/assist_demo.py
 | 개인화 합성기 등록 | 사용 범위에 동의한 녹음과 호환 화자 인코더 | 새 문장 생성 때 사용하는 조건 |
 
 **연습** “음성 파일은 지워 주세요. 이미 만든 합성 목소리도 지워지나요?”라는 질문을 받았다. 이 실습에서 삭제 버튼을 눌러 직접 확인할 수 있는 범위와, 향후 개인화 모델을 운영할 때 등록 자료, 파생 벡터, 모델 사본 각각에서 확인해야 할 범위를 그려 보자.
+
+## 실제 등록 음성으로 조건 바꾸기
+
+23장에서는 512개의 값이 같은 벡터를 단위 길이로 정규화해 음향 모델에 넣었다. 이제 같은 모델에 실제 등록 녹음으로 얻은 벡터를 준다. 이 예제의 화자는 자신의 목소리를 직접 녹음해 합성 연구용으로 공개한 Thorsten Müller다. 배포자가 ‘Ground truth’로 구분한 두 독일어 원음을 등록에 쓴다. 생성할 단어는 23장과 같은 영어 *two*다. 여기서 시험하는 질문은 등록 입력을 바꿨을 때 출력이 달라지는가이다. [화자 본인의 공개 자료 설명](https://thorsten-voice.de/en/about/recordings/) [두 샘플의 원문과 출처](https://github.com/thorstenMueller/Thorsten-Voice/blob/29d0c153c55d8ffaa0ebf8ed1ecc879bff9fdf27/docs/audio_compare.md)
+
+21장의 화자 검증기에서 뽑은 벡터도 길이가 512일 수 있다. 그러나 벡터를 학습한 모델이 다르면 같은 번호의 좌표가 같은 정보를 담는다고 볼 근거가 없다. 이 실습에서는 SpeechT5의 공개 학습 예제가 사용하는 SpeechBrain x-vector 인코더를 선택했다. 16 kHz 모노 파형에서 뽑은 벡터를 한 번 정규화해 보관한다. 디코더는 이 벡터를 시간축 방향으로 반복하고 각 시점의 입력 표현 옆에 붙여 선형층에 넣는다. 문장을 구성하는 토큰을 그대로 두고도 합성 시점마다 조건이 영향을 줄 수 있는 구조다. [SpeechT5의 화자 벡터 생성 예제](https://huggingface.co/learn/audio-course/chapter6/fine-tuning) [사용 버전의 디코더 구현](https://github.com/huggingface/transformers/blob/v4.53.3/src/transformers/models/speecht5/modeling_speecht5.py)
+
+### 등록과 합성
+
+아래 명령은 새 파일 이름을 사용한다. Windows PowerShell에서는 `curl`을 `curl.exe`로 실행한다. `2_jackson_0.wav`는 23장에서 이미 사용한 비교용 원음이다. 등록 스크립트는 서로 호환되는 PyTorch와 torchaudio 버전을 자체 잠금 파일에서 읽어 별도 환경에서 실행한다. 첫 실행에는 모델과 라이브러리를 다운로드한다.
+
+```sh
+curl -fL https://raw.githubusercontent.com/thorstenMueller/Thorsten-Voice/29d0c153c55d8ffaa0ebf8ed1ecc879bff9fdf27/docs/samples/sample01-gt.wav -o enrollment-1.wav
+curl -fL https://raw.githubusercontent.com/thorstenMueller/Thorsten-Voice/29d0c153c55d8ffaa0ebf8ed1ecc879bff9fdf27/docs/samples/sample02-gt.wav -o enrollment-2.wav
+uv run --locked --script tools/enroll_voice.py enrollment-1.wav voice-1.npy
+uv run --locked --script tools/enroll_voice.py enrollment-2.wav voice-2.npy
+uv run --locked --group asr python tools/vocoder_pair.py 2_jackson_0.wav two two-fixed
+uv run --locked --group asr python tools/vocoder_pair.py 2_jackson_0.wav two two-first --speaker-vector voice-1.npy
+uv run --locked --group asr python tools/vocoder_pair.py 2_jackson_0.wav two two-second --speaker-vector voice-2.npy
+```
+
+| 조건 | 등록 녹음 길이 | 예측 Mel 프레임 | 생성 길이 |
+|---|---:|---:|---:|
+| 23장의 상수 벡터 | 사용하지 않음 | 18 | 0.288초 |
+| 같은 화자의 첫 녹음 | 2.570초 | 22 | 0.352초 |
+| 같은 화자의 둘째 녹음 | 1.400초 | 20 | 0.320초 |
+
+같은 시드와 영어 입력을 유지했다. 실제 등록 벡터 둘의 코사인 유사도는 0.9479였고, 두 파형은 길이부터 달랐다. 같은 사람도 다른 문장을 읽어 얻은 유한한 녹음 두 개에서 완전히 같은 조건을 얻지는 못했다. 세 실행에서 `measured.wav`의 바이트는 모두 같았다. 실제 녹음에서 추출한 Mel을 보코더에 넣는 경로에는 등록 벡터가 관여하지 않기 때문이다. 조건을 바꿨는데 이 파일까지 달라졌다면 입력 원음, 특징 추출, 보코더 또는 실행 환경도 바뀌었는지 먼저 확인한다.
+
+### 무엇을 들려줄지 고르고 등록을 지우기
+
+30장의 로컬 화면에서 **합성 결과 두 개 비교하기**를 연다. 조건 1에는 `two-first/predicted.wav`, 조건 2에는 `two-second/predicted.wav`를 고른다. ‘순서 섞어 듣기’를 누르면 어떤 등록 조건인지 표시하지 않고 A와 B를 재생할 수 있다. 들린 차이를 적고 다시 사용할 출력 하나 또는 ‘판단 보류’를 고른 뒤 ‘조건 확인’을 누른다. 파일 이름이 둘 다 같아도 조건 번호로 어느 등록에서 왔는지 대조할 수 있다. ‘비교 지우기’는 이번 청취 메모와 브라우저에서 연 오디오 참조를 비운다.
+
+등록을 철회하는 실습에서는 **자신이 이 실습에서 만든** `enrollment-1.wav`와 `voice-1.npy`를 작업 폴더에서 지운 뒤 첫 등록 조건으로 합성을 다시 시도한다. 벡터를 찾지 못해 생성할 수 없어야 한다. 이미 만든 `two-first/predicted.wav`는 여전히 독립된 파일이어서 따로 보관하거나 지울 수 있다. 이 예제는 화자마다 모델을 재학습하지 않기 때문에 등록 벡터를 없애는 동작과 공용 모델 가중치를 지우는 동작을 혼동할 필요가 없다. 원본, 파생 벡터, 이미 전달된 출력 중 어느 것에 접근권이 남는지 설명하는 일도 음성 보존 시스템 설계의 일부다.
+
+**결과 해석** 표의 길이와 벡터 유사도는 직접 측정한 값이다. 어느 버전이 본인 목소리처럼 들리는지, 어느 음성이 의사소통에 더 편한지는 이 수치에서 정해지지 않는다. 듣는 사람이 비교 화면에서 적은 관찰을 그 사람의 선택으로 남긴다.

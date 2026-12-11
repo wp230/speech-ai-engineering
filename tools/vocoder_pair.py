@@ -16,7 +16,20 @@ def main():
     parser.add_argument("wav", type=Path)
     parser.add_argument("text", help="English text spoken in the recording")
     parser.add_argument("output", type=Path, help="New output directory")
+    parser.add_argument("--speaker-vector", type=Path, help="Local 512-value SpeechBrain x-vector from enroll_voice.py")
     args = parser.parse_args()
+    # Chapter 23 uses a constant baseline. Chapter 24 replaces only this input.
+    condition = torch.nn.functional.normalize(torch.ones(1, 512))
+    if args.speaker_vector:
+        try:
+            vector = np.load(args.speaker_vector, allow_pickle=False)
+        except (OSError, ValueError) as error:
+            parser.error(f"Could not read the enrollment vector: {error}")
+        if (not isinstance(vector, np.ndarray) or vector.shape != (512,)
+                or vector.dtype.kind != "f" or not np.isfinite(vector).all()
+                or not np.isclose(np.linalg.norm(vector), 1., atol=1e-4)):
+            parser.error("Use a finite unit-length (512,) vector from enroll_voice.py")
+        condition = torch.from_numpy(vector.astype(np.float32)).unsqueeze(0)
     torch.manual_seed(11)
     torch.set_num_threads(2)
     synth = "microsoft/speecht5_tts"
@@ -30,8 +43,6 @@ def main():
     audio = resample_poly(data.mean(axis=1), 16000//factor, rate//factor)
     measured = processor(audio_target=audio, sampling_rate=16000, return_tensors="pt").input_values[0]
     tokens = processor(text=args.text, return_tensors="pt").input_ids
-    # Explicitly synthetic condition, not an embedding from a named person.
-    condition = torch.nn.functional.normalize(torch.ones(1, 512))
     predicted = model.generate_speech(tokens, condition)
     args.output.mkdir(exist_ok=False, parents=True)
     for name, mel in [("measured", measured), ("predicted", predicted)]:
