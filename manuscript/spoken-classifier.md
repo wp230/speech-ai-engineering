@@ -208,3 +208,54 @@ np.testing.assert_allclose(extended[:, :observed.shape[1]].mean(axis=1), observe
 ```
 
 이 검산은 원음에 새 소리를 더하지 않고 특징 행렬 뒤에 완전히 빈 프레임만 붙였다. 원음의 끝에 0표본을 더한 뒤 STFT부터 다시 계산하면 신호와 여백이 섞이는 경계 창도 새로 생길 수 있다. 6장의 창 범위를 기록해 둬야 두 실험을 같은 것으로 혼동하지 않는다.
+
+## 0.8을 넘으면 사용자에게 바로 보여 줘도 될까?
+
+숫자 후보와 함께 점수를 화면에 표시한다고 하자. ‘0’에 0.99라는 숫자가 붙으면 독자는 비슷한 경우 백 번 중 아흔아홉 번 정도 맞힐 것이라고 기대할 수 있다. 가장 가까운 중심을 찾는 분류기는 후보의 순서를 제공한다. 그 순서를 확률처럼 읽으려면 점수 크기와 관측된 정답률도 대조해야 한다. 이번에는 같은 900건을 용도 셋으로 나눠, 분류기가 똑같은 숫자를 출력해도 확인 화면으로 보내는 건수가 어떻게 바뀌는지 측정한다.
+
+세 중심까지의 제곱거리에 마이너스를 붙여 점수 $z_j=-d_j$로 쓴다. 양수 $T$로 나눈 뒤 softmax를 적용하면 $p_j=\exp(z_j/T)/\sum_k\exp(z_k/T)$다. 모든 후보에 같은 양수로 나누므로 순서는 그대로다. 두 후보만 있는 손계산에서 점수 차이가 4라면 첫 후보의 확률은 $1/(1+\exp(-4/T))$다. $T=1$에서는 약 0.982, $T=4$에서는 약 0.731이다. 두 경우 모두 첫 후보가 이기지만 0.8을 넘는 경우는 첫째뿐이다. 온도 조정이라는 이름은 $T$가 커질수록 확률이 여러 후보로 퍼지는 데서 이해할 수 있다. Guo 등은 학습된 분류기의 출력에 이 방법을 적용했다. 여기서는 거리 기반 분류기의 점수 크기를 시험한다. [Guo 등의 온도 조정 연구](https://proceedings.mlr.press/v70/guo17a.html)
+
+**훈련, 조정, 평가의 역할** george, lucas, nicolas, yweweler의 녹음 600건으로 세 숫자의 중심만 구한다. 이미 정한 여백 포함 평균을 쓴다. theo의 150건에서는 후보 온도 여섯 개를 비교해 정답에 준 평균 음의 로그 확률이 가장 작은 온도를 고른다. jackson의 150건은 선택이 끝난 뒤 한 번 평가한다. 앞에서 보고한 다섯 화자 훈련과 달리 이번 중심은 네 화자로 만들었다. 어느 단계에서 누구의 정답을 보았는지가 바뀌므로 두 표의 차이를 온도 하나의 효과로 읽지 않도록 하자.
+
+```{.python .input}
+from scipy.special import log_softmax
+
+speaker_names = np.asarray(speakers)
+targets = np.asarray(labels)
+pool = np.stack([f.mean(axis=1) for f in features])
+calibrate = speaker_names == "theo"
+evaluate = speaker_names == "jackson"
+fit = ~(calibrate | evaluate)
+centers = np.stack([pool[fit & (targets == digit)].mean(axis=0) for digit in range(3)])
+scores = -((pool[:, None, :] - centers[None, :, :])**2).sum(axis=2)
+
+def assess(indices, temperature):
+    logp = log_softmax(scores[indices] / temperature, axis=1)
+    truth = targets[indices]
+    best = logp.argmax(axis=1)
+    loss = -logp[np.arange(len(truth)), truth].mean()
+    accepted = logp.max(axis=1) >= np.log(.8)
+    correct = best == truth
+    return loss, int(correct.sum()), int(accepted.sum()), int((correct & accepted).sum())
+
+grid = [1, 4, 16, 64, 256, 1024]
+chosen = min(grid, key=lambda temperature: assess(calibrate, temperature)[0])
+print("calibration losses", [round(assess(calibrate, t)[0], 3) for t in grid])
+assert chosen == 256
+assert (fit.sum(), calibrate.sum(), evaluate.sum()) == (600, 150, 150)
+for value in [1, chosen]:
+    print(value, assess(evaluate, value))
+assert assess(evaluate, 1)[1:] == (50, 150, 50)
+assert assess(evaluate, chosen)[1:] == (50, 1, 1)
+```
+
+theo에서 여섯 온도의 평균 손실은 작은 온도부터 58.294, 14.612, 3.831, 1.416, 1.066, 1.077이었다. 그래서 256을 고른다. 거리의 단위와 범위가 달라지면 이 숫자도 달라진다. 손실 계산에는 `log_softmax`를 사용해 작은 확률을 먼저 0으로 반올림한 뒤 로그를 취하는 문제를 줄였다. [SciPy의 log_softmax 계산](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.log_softmax.html)
+
+| jackson의 녹음 150건 | 평균 음의 로그 확률 | 전체 정답 | 0.8 이상인 건수 | 그중 정답 |
+|---|---:|---:|---:|---:|
+| 원래 점수, $T=1$ | 110.182 | 50 | 150 | 50 |
+| 조정한 점수, $T=256$ | 1.054 | 50 | 1 | 1 |
+
+처음에는 150건 모두에서 최대 확률이 0.8을 넘었다. 그중 100건은 틀렸다. 온도를 바꾸자 평균 손실은 크게 줄었지만 분류가 맞은 녹음은 여전히 50건이다. ‘0.8 이상에서 100% 정답’이라고만 쓰면 150건 중 한 건에 대한 관찰이라는 사실이 사라진다. 나머지 149건을 모두 확인 화면으로 보낸다면 거의 모든 입력에서 추가 행동을 요구하는 셈이다. 한 모델을 검토할 때에는 전체 정답, 문턱을 넘은 건수, 그 안의 정답, 사용자에게 돌아가는 확인 요청을 함께 세자.
+
+**설계 문제** 모든 후보 점수가 정확히 같으면 $T$에 관계없이 세 확률 모두 $1/3$이다. 이 모델은 언제나 0.8 문턱에서 보류되고 정답의 평균 음의 로그 확률은 $\log 3$이다. 위 표에서 1.054가 이 기준보다 얼마나 낮은지 계산해 보자. 30장에서 발화 보조기의 후보 선택 화면을 설계할 때 이 숫자 세 개짜리 영어 실험의 0.8을 그대로 채택할 근거는 없다. 거기서 다시 측정해야 할 대상은 사용자가 고른 전달문과 수정에 든 행동 수다.
