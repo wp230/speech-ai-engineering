@@ -1,0 +1,6 @@
+.venv/
+_book/
+.quarto/
+.jupyter_cache/
+*_files/
+__pycache__/

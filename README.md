@@ -1,0 +1,22 @@
+# 음성 AI 엔지니어링
+
+권현석 · 디지털 신호처리에서 발화 보조와 재활공학까지
+
+[검토본 내려받기](https://github.com/wp230/speech-ai-engineering/releases/tag/m1-preview) · [전체 목차](목차.md) · [집필 가이드](집필과-검증.md)
+
+## 대표 절
+
+- [5장 FFT](fft.qmd) — 25밀리초 관찰에서 210 Hz가 어떤 눈금에 나타나는가?
+- [13장 CTC](ctc.qmd) — 세 프레임에서 같은 글자 두 개가 나올 확률은 얼마인가?
+- [20장 발화 속도](rate.qmd) — 쉼 경계만 바꾸면 어느 측정값이 달라지는가?
+
+## 직접 읽고 실행하기
+
+Quarto 1.11.9, uv, Noto Sans CJK KR 글꼴을 설치한 뒤 저장소 루트에서 실행한다. GitHub Actions는 Ubuntu CPU 환경에서 동일한 원고의 단언문과 두 출력 형식을 검사한다.
+
+```sh
+uv sync --locked --python 3.11
+uv run --locked quarto render
+```
+
+웹 검토본은 `_book/index.html`, 인쇄 검토본은 같은 폴더의 PDF다. 예측값을 바꿔 검산하려면 해당 장의 실행 셀을 수정하고 다시 렌더한다. 실험은 합성 데이터로 수행했다. 외부 독자의 독립 검토와 재활 전문가 감수는 대기 중이다.

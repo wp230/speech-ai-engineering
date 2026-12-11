@@ -1,0 +1,17 @@
+project:
+  type: book
+book:
+  title: "음성 AI 엔지니어링"
+  subtitle: "디지털 신호처리에서 발화 보조와 재활공학까지 · M1 시범 원고"
+  author: "권현석"
+  chapters: [index.qmd, fft.qmd, ctc.qmd, rate.qmd]
+lang: ko
+format:
+  html:
+    number-sections: false
+  typst:
+    number-sections: false
+    mainfont: "Noto Sans CJK KR"
+jupyter: python3
+execute:
+  error: false
