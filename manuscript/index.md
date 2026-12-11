@@ -22,9 +22,13 @@
 15장 실제 인식기 비교 <recognizers>
 16장 적응 학습과 CER <cer>
 17장 음성 구간과 정렬 <align>
+18장 F0와 공명 <acoustics>
+19장 음소 오류 후보 <phone-errors>
 20장 발화 속도 <rate>
+22장 세션별 발화 기록 <profile>
 28장 서비스 지연 <latency>
 ```
+
 
 
 
