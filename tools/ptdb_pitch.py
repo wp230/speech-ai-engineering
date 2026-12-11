@@ -4,9 +4,9 @@ import csv
 import hashlib
 import sys
 from pathlib import Path
-from urllib.request import urlopen
 
 import numpy as np
+import requests
 import soundfile as sf
 from matplotlib.figure import Figure
 
@@ -23,8 +23,9 @@ def asset(folder, name, hashes, fetch):
     if not path.exists() and fetch:
         kind, speaker, _ = name.split("_")
         group = "FEMALE" if speaker.startswith("F") else "MALE"
-        with urlopen(f"{BASE}/{group}/{kind.upper()}/{speaker}/{name}", timeout=45) as response:
-            data = response.read()
+        response = requests.get(f"{BASE}/{group}/{kind.upper()}/{speaker}/{name}", timeout=45)
+        response.raise_for_status()
+        data = response.content
         if hashlib.sha256(data).hexdigest() != hashes[name]:
             raise ValueError(f"Download checksum mismatch: {name}")
         with path.open("xb") as destination:

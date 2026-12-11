@@ -66,14 +66,14 @@ uv run --locked python tools/measure_rate.py seoul/s13m26m5.flac --span 422.9471
 공식 평가 응답 파일에서 장면 `S08595`, 시스템 `E001`에 해당하는 두 행을 고른다. 목표 문장의 단어 수는 8이고 청자마다 알아들은 단어 수가 별도로 있다. 청자가 무엇을 적었는지는 `response`, 대회가 인정한 정답 단어 수는 `hits`다. 코드가 실행되는 첫 회에는 공개 JSON을 내려받을 네트워크가 필요하다. [고정한 원 응답 파일](https://github.com/claritychallenge/clarity/blob/9df6486fb0bddc7619b3b99f1b3a5c72c109a3ec/recipes/cpc1/test_listener_responses/CPC1.test.json)
 
 ```{.python .input}
-import json
-from urllib.request import urlopen
+import requests
 
 revision = "9df6486fb0bddc7619b3b99f1b3a5c72c109a3ec"
 url = (f"https://raw.githubusercontent.com/claritychallenge/clarity/{revision}/"
        "recipes/cpc1/test_listener_responses/CPC1.test.json")
-with urlopen(url, timeout=30) as response:
-    responses = json.load(response)
+response = requests.get(url, timeout=30)
+response.raise_for_status()
+responses = response.json()
 selected = {r["listener"]: r for r in responses
             if r["scene"] == "S08595" and r["system"] == "E001"}
 assert set(selected) == {"L0239", "L0208"}

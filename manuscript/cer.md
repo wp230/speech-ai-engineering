@@ -45,12 +45,13 @@ print(edits(ref, "국물이 차가워요") / len(normalize(ref)))
 ```{.python .input}
 import csv
 from io import StringIO
-from urllib.request import urlopen
+import requests
 
 rev = "ff34d3ccb9a5e397fa4cb59749494b2b13337e6d"
 url = f"https://raw.githubusercontent.com/team-agent-5/marieum-asr-ft/{rev}/experiments/results.csv"
-with urlopen(url, timeout=30) as response:
-    runs = {r["exp_id"]: r for r in csv.DictReader(StringIO(response.read().decode("utf-8-sig")))}
+response = requests.get(url, timeout=30)
+response.raise_for_status()
+runs = {r["exp_id"]: r for r in csv.DictReader(StringIO(response.content.decode("utf-8-sig")))}
 for key in ["EXP-001", "EXP-004", "EXP-008", "EXP-010", "EXP-005"]:
     print(key, runs[key]["model"], runs[key]["cer_all"])
 base, adapted = (float(runs[k]["cer_all"]) for k in ("EXP-001", "EXP-010"))

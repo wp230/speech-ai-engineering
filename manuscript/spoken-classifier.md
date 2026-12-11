@@ -14,7 +14,7 @@ from hashlib import sha256
 from io import BytesIO
 import os
 from pathlib import Path, PurePosixPath
-from urllib.request import urlopen
+import requests
 from zipfile import ZipFile
 import wave
 
@@ -28,8 +28,9 @@ url = f"https://codeload.github.com/Jakobovski/free-spoken-digit-dataset/zip/{re
 if os.environ.get("SPEECH_FSDD_ZIP"):
     payload = Path(os.environ["SPEECH_FSDD_ZIP"]).read_bytes()
 else:
-    with urlopen(url, timeout=90) as response:
-        payload = response.read()
+    response = requests.get(url, timeout=90)
+    response.raise_for_status()
+    payload = response.content
 assert sha256(payload).hexdigest() == "beaca4fb849cad13103b2cffba913b3d7fdb5f15222da4ddd07187b3c38a757a"
 bank = librosa.filters.mel(sr=8000, n_fft=200, n_mels=24, htk=True, norm=None)
 window = np.hanning(200)
